@@ -24,7 +24,7 @@
  function compare(data,opts){
   if(!cache.has(data))cache.set(data,new Map());const key=JSON.stringify(opts),storage=cache.get(data);if(storage.has(key))return storage.get(key);
   const b=M.monthBounds(opts.month,data.metadata.asOf),day=b.partial?Number(b.to.slice(8)):null,periods=[{key:'now',label:'当月',month:opts.month},{key:'previous',label:'前月',month:monthShift(opts.month,-1)},{key:'year',label:'前年同月',month:monthShift(opts.month,-12)}];const result={day,planned:b.future};
-  for(const p of periods){const available=Number(p.month.slice(0,4))>=data.metadata.minYear;const summary=M.summarize(data,{...opts,month:p.month,day});result[p.key]={...p,available,summary,metrics:metrics(summary),normal:{ordinary:snapshots(data,opts,p.month,day,'ordinary'),term:snapshots(data,opts,p.month,day,'term')}};}
+  for(const p of periods){const available=Number(p.month.slice(0,4))>=(data.metadata.comparisonMinYear??data.metadata.minYear);const summary=M.summarize(data,{...opts,month:p.month,day});result[p.key]={...p,available,summary,metrics:metrics(summary),normal:{ordinary:snapshots(data,opts,p.month,day,'ordinary'),term:snapshots(data,opts,p.month,day,'term')}};}
   for(const key of ['previous','year']){result[key].campaignPaired=pairRates(result.now.summary.campaignRateRows,result[key].summary.campaignRateRows,false);result[key].normalPaired={ordinary:pairRates(result.now.normal.ordinary,result[key].normal.ordinary,true),term:pairRates(result.now.normal.term,result[key].normal.term,true)};}
   if(storage.size>500)storage.clear();storage.set(key,result);return result;
  }

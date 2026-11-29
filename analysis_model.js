@@ -39,12 +39,12 @@
   }
   const bankCount=rs=>new Set(rs.map(r=>r.bank)).size;
   function buildData(campaign,history,release={},builtOn=''){
-    const asOf=iso(release.updated_at)||iso(campaign.metadata?.updated_at)||builtOn,year=Number(asOf.slice(0,4)),minYear=year-2,maxYear=year+1;
+    const asOf=iso(release.updated_at)||iso(campaign.metadata?.updated_at)||builtOn,year=Number(asOf.slice(0,4)),minYear=year-2,comparisonMinYear=minYear-1,maxYear=year+1;
     const nation=new Set(history.filter(r=>r.ranking_scope==='NATIONWIDE_ONLY'||r.prefecture_aggregation_eligible==='0').map(r=>r.institution_name));
     const offers=new Map(),missing={campaignStart:0,excludedCampaign:0,unusableNormal:0};
     for(const r of campaign.records||[]){
       if((r.history_only&&!r.preserve_historical_analytics)||r.currency&&!/^(JPY|YEN|円)$/i.test(r.currency)||!r.currency&&/外貨|米ドル|豪ドル|NZドル|人民元|ユーロ/.test(text(r.campaign_name))||r.tax_basis==='AFTER_TAX'||r.ranking_eligible===false&&r.record_classification==='NORMAL_CONDITIONAL_LEGACY_HISTORY'){missing.excludedCampaign++;continue;}
-      const start=iso(r.campaign_start_date);if(!start){missing.campaignStart++;continue;}if(Number(start.slice(0,4))<minYear||Number(start.slice(0,4))>maxYear)continue;
+      const start=iso(r.campaign_start_date);if(!start){missing.campaignStart++;continue;}if(Number(start.slice(0,4))<comparisonMinYear||Number(start.slice(0,4))>maxYear)continue;
       const type=institutionType(r.institution_type,r.institution_name),end=iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
       if(!offers.has(key))offers.set(key,{id:offers.size,bank:r.institution_name,type,region:region(r,type,nation.has(r.institution_name)),name:r.campaign_name,start,end,variants:[]});
       let rate=campaignRate(r);if(rate!==null&&(rate<0||rate>10||r.tax_basis==='AFTER_TAX'))rate=null;
@@ -71,7 +71,7 @@
     const normals=[...normalMap.values()],byKey=new Map();
     for(const n of normals){if(!byKey.has(n.key))byKey.set(n.key,[]);byKey.get(n.key).push(n);}
     for(const n of normals)if(n.revision){const prior=byKey.get(n.key).filter(p=>p!==n&&(p.revision||p.observed)<n.revision).sort((a,b)=>(b.revision||b.observed).localeCompare(a.revision||a.observed));if(prior.length){n.priorRate=prior[0].rate;n.priorDate=prior[0].revision||prior[0].observed;}}
-    return {metadata:{schemaVersion:2,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
+    return {metadata:{schemaVersion:2,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,comparisonMinYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
   }
   function monthBounds(month,asOf){const [y,m]=month.split('-').map(Number),last=new Date(Date.UTC(y,m,0)).toISOString().slice(0,10);return {from:month+'-01',to:month===asOf.slice(0,7)?asOf:last,future:month>asOf.slice(0,7),partial:month===asOf.slice(0,7)&&asOf!==last};}
   function amountScore(r){const s=norm(r.amount);return /100万円以下|100万円まで/.test(s)?0:/300万円未満|SMALL_LT_3M/.test(s)?1:/未満|以下/.test(s)?2:/GENERAL_OR_UNSPECIFIED|一般|指定なし/.test(s)||!s?3:4;}
