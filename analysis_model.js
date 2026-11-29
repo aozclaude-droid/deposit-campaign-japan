@@ -48,7 +48,8 @@
       const type=institutionType(r.institution_type,r.institution_name),end=iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
       if(!offers.has(key))offers.set(key,{id:offers.size,bank:r.institution_name,type,region:region(r,type,nation.has(r.institution_name)),name:r.campaign_name,start,end,variants:[]});
       let rate=campaignRate(r);if(rate!==null&&(rate<0||rate>10||r.tax_basis==='AFTER_TAX'))rate=null;
-      const v={term:termMonths(r),rate,raw:text(r.interest_rate),from:iso(r.rate_effective_from)||iso(r.rate_confirmed_from)||start,to:iso(r.rate_valid_to)||end,revision:iso(r.rate_effective_from),conditions:unique([r.rate_condition,r.eligibility_conditions,r.deposit_amount].map(text).filter(Boolean)).join('／'),url:text(r.product_url)};
+      const stage=number(r.renewal_stage)||1,comparable=stage<=1&&r.deposit_stage!=='AUTOMATIC_RENEWAL'&&(!['0',0,false].includes(r.ranking_eligible)||r.preserve_historical_analytics===true);
+      const v={term:termMonths(r),rate,raw:text(r.interest_rate),from:iso(r.rate_effective_from)||iso(r.rate_confirmed_from)||start,to:iso(r.rate_valid_to)||end,revision:iso(r.rate_effective_from),conditions:unique([r.rate_condition,r.eligibility_conditions,r.deposit_amount].map(text).filter(Boolean)).join('／'),eligibility:text(r.eligibility_conditions),rateCondition:text(r.rate_condition),depositAmount:text(r.deposit_amount),stage,comparable,url:text(r.product_url)};
       const o=offers.get(key),sig=JSON.stringify(v);if(!o.variants.some(x=>JSON.stringify(x)===sig))o.variants.push(v);
     }
     const normalMap=new Map(),conditionIds=new Map();
@@ -70,7 +71,7 @@
     const normals=[...normalMap.values()],byKey=new Map();
     for(const n of normals){if(!byKey.has(n.key))byKey.set(n.key,[]);byKey.get(n.key).push(n);}
     for(const n of normals)if(n.revision){const prior=byKey.get(n.key).filter(p=>p!==n&&(p.revision||p.observed)<n.revision).sort((a,b)=>(b.revision||b.observed).localeCompare(a.revision||a.observed));if(prior.length){n.priorRate=prior[0].rate;n.priorDate=prior[0].revision||prior[0].observed;}}
-    return {metadata:{schemaVersion:1,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
+    return {metadata:{schemaVersion:2,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
   }
   function monthBounds(month,asOf){const [y,m]=month.split('-').map(Number),last=new Date(Date.UTC(y,m,0)).toISOString().slice(0,10);return {from:month+'-01',to:month===asOf.slice(0,7)?asOf:last,future:month>asOf.slice(0,7),partial:month===asOf.slice(0,7)&&asOf!==last};}
   function amountScore(r){const s=norm(r.amount);return /100万円以下|100万円まで/.test(s)?0:/300万円未満|SMALL_LT_3M/.test(s)?1:/未満|以下/.test(s)?2:/GENERAL_OR_UNSPECIFIED|一般|指定なし/.test(s)||!s?3:4;}
@@ -85,10 +86,12 @@
     }return result;
   }
   function summarize(data,opts){
-    const bounds=monthBounds(opts.month,data.metadata.asOf),term=Number(opts.term||12),basis=opts.basis||'standard',scope=r=>(!opts.type||r.type===opts.type)&&(!opts.region||r.region===opts.region),inMonth=d=>d&&d>=bounds.from&&d<=bounds.to;
+    const bounds=monthBounds(opts.month,data.metadata.asOf),term=Number(opts.term||12),basis=opts.basis||'standard',scope=r=>(!opts.type||r.type===opts.type)&&(!opts.region||r.region===opts.region);
+    if(opts.day){const last=Number(bounds.to.slice(8));bounds.to=opts.month+'-'+String(Math.min(Number(opts.day),last)).padStart(2,'0');}
+    const inMonth=d=>d&&d>=bounds.from&&d<=bounds.to;
     const offers=data.offers.filter(scope),launches=offers.filter(o=>inMonth(o.start));
     const revisions=offers.flatMap(o=>o.variants.filter(v=>inMonth(v.revision)&&v.revision!==o.start).map(v=>({offer:o,date:v.revision})));const revisionsUnique=new Map(revisions.map(r=>[r.offer.id+'|'+r.date,r]));
-    const bankRates=new Map();for(const o of launches)for(const v of o.variants){if(v.term!==term||v.rate===null||v.from>bounds.to||v.to&&v.to<bounds.from)continue;const p=bankRates.get(o.bank);if(!p||v.rate>p.rate)bankRates.set(o.bank,{bank:o.bank,rate:v.rate,offer:o,variant:v});}
+    const bankRates=new Map();for(const o of launches)for(const v of o.variants){if(v.comparable===false||v.term!==term||v.rate===null||v.from>bounds.to||v.to&&v.to<bounds.from)continue;const p=bankRates.get(o.bank);if(!p||v.rate>p.rate)bankRates.set(o.bank,{bank:o.bank,rate:v.rate,offer:o,variant:v});}
     const normal=data.normals.filter(r=>scope(r)&&(r.family==='ordinary'||r.term===term));
     function normalStats(family){const all=normal.filter(r=>r.family===family&&(basis==='maximum'||r.role==='standard')),revised=all.filter(r=>inMonth(r.revision)),observed=all.filter(r=>inMonth(r.observed)&&(!r.revision||r.revision<=bounds.to)&&(!r.validTo||r.validTo>=bounds.from)),rr=selectRows(revised,basis,'revision'),or=selectRows(observed,basis,'observed');const comparable=rr.filter(r=>r.priorRate!==undefined);return{revised,observed,revisedSelected:rr,observedSelected:or,revisionBanks:bankCount(rr),observationBanks:bankCount(or),up:comparable.filter(r=>r.rate>r.priorRate+1e-9).length,down:comparable.filter(r=>r.rate<r.priorRate-1e-9).length,flat:comparable.filter(r=>Math.abs(r.rate-r.priorRate)<1e-9).length,comparableBanks:comparable.length,unknownPrior:rr.filter(r=>r.priorRate===undefined).length,average:or.length?or.reduce((s,r)=>s+r.rate,0)/or.length:null};}
     return{bounds,launches,launchBanks:bankCount(launches),launchProducts:launches.length,campaignRateRows:[...bankRates.values()],campaignAverage:bankRates.size?[...bankRates.values()].reduce((s,r)=>s+r.rate,0)/bankRates.size:null,campaignRevisions:[...revisionsUnique.values()],ordinary:normalStats('ordinary'),term:normalStats('term')};
