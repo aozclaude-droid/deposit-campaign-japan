@@ -70,7 +70,7 @@
   }
   function select(rows, options={}) {
     const today=options.today || todayInJapan(), basis=options.basis || "maximum", kind=options.family || "ordinary", term=Number(options.termMonths);
-    const clean=withoutSuperseded(rows), groups=new Map();
+    const clean=withoutSuperseded(rows.filter(r=>active(r,today))), groups=new Map();
     for (const r of clean) {
       if (!active(r,today) || (kind==="ordinary" ? !ordinary(r) : !fixed(r) || !matchesTerm(r,term))) continue;
       const key=text(r.institution_name);
@@ -81,7 +81,7 @@
     const result=[];
     for (const rs of groups.values()) {
       const variants=latestVariants(rs);
-      const stds=options.standardRows ? latestVariants(withoutSuperseded(options.standardRows).filter(r=>text(r.institution_name)===text(rs[0].institution_name) && active(r,today) && standard(r) && (kind==="ordinary"?ordinary(r):fixed(r)&&matchesTerm(r,term)))) : variants.filter(standard);
+      const stds=options.standardRows ? latestVariants(withoutSuperseded(options.standardRows.filter(r=>active(r,today))).filter(r=>text(r.institution_name)===text(rs[0].institution_name) && active(r,today) && standard(r) && (kind==="ordinary"?ordinary(r):fixed(r)&&matchesTerm(r,term)))) : variants.filter(standard);
       const newest=stds.reduce((d,r)=>snapshotDate(r)>d?snapshotDate(r):d,"");
       const std=stds.filter(r=>snapshotDate(r)===newest).sort((a,b)=>amountScore(a)-amountScore(b) || Number(b.rate_percent)-Number(a.rate_percent))[0] || null;
       // A current, independently checked condition remains valid even if the

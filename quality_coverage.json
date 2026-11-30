@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:59:52+09:00",
+  "generated_at": "2026-11-30T23:21:16+09:00",
   "population": 1017,
   "latest_complete_session": "collect_20261031_113741",
   "summary": [
@@ -7,11 +7,11 @@
       "industry": "JA",
       "population": 483,
       "url_configured": 477,
-      "normal_fetch": 478,
+      "normal_fetch": 479,
       "structured_success": 479,
-      "production_recorded": 380,
+      "production_recorded": 381,
       "unacquired": 4,
-      "inaccessible": 5
+      "inaccessible": 4
     },
     {
       "industry": "その他の銀行",
@@ -37,11 +37,11 @@
       "industry": "信用組合",
       "population": 143,
       "url_configured": 142,
-      "normal_fetch": 139,
+      "normal_fetch": 140,
       "structured_success": 142,
       "production_recorded": 132,
       "unacquired": 1,
-      "inaccessible": 4
+      "inaccessible": 3
     },
     {
       "industry": "信用金庫",
@@ -432,13 +432,13 @@
       "industry": "信用組合",
       "prefecture": "北海道",
       "url_configured": true,
-      "normal_fetch": false,
+      "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": true,
       "ordinary_recorded": false,
       "unacquired": false,
-      "inaccessible": true
+      "inaccessible": false
     },
     {
       "institution_name": "函館商工信用組合",
@@ -1188,8 +1188,8 @@
       "url_configured": true,
       "normal_fetch": true,
       "structured_success": true,
-      "production_recorded": false,
-      "campaign_recorded": false,
+      "production_recorded": true,
+      "campaign_recorded": true,
       "ordinary_recorded": false,
       "unacquired": false,
       "inaccessible": false
@@ -1813,7 +1813,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -1839,7 +1839,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -6103,7 +6103,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -9289,7 +9289,7 @@
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": true,
-      "ordinary_recorded": false,
+      "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
     },
@@ -12821,13 +12821,13 @@
       "industry": "JA",
       "prefecture": "鹿児島県",
       "url_configured": true,
-      "normal_fetch": false,
+      "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": false,
       "ordinary_recorded": true,
       "unacquired": false,
-      "inaccessible": true
+      "inaccessible": false
     },
     {
       "institution_name": "JA鹿児島いずみ",

@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.11.28.6";
+const APP_VERSION = "2026.11.30.1";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -53,39 +53,99 @@ const REGION_ALIASES = new Map([
 function canonicalRegion(region, prefecture) {
   return PREFECTURE_REGION.get(text(prefecture).trim()) || REGION_ALIASES.get(text(region).trim()) || text(region).trim();
 }
-const DATA_URL = "campaign_all.json?v=20261128-6";
-const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261128-6";
+const DATA_URL = "campaign_all.json?v=20261130-1";
+const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261130-1";
 const LATEST_UPDATE = {
-  "publishedOn": "2026-11-28",
-  "label": "2026年11月28日 追加照査の確定情報を反映",
-  "expectedTotalRecords": 17716,
-  "addedStartIndex": 17709,
-  "addedCount": 4,
-  "updatedCount": 1,
+  "publishedOn": "2026-11-30",
+  "label": "2026年11月30日 全国巡回の確定情報を反映",
+  "expectedTotalRecords": 17836,
+  "addedStartIndex": 17713,
+  "addedCount": 120,
+  "updatedCount": 15,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 3,
-  "ordinaryBaseAddedCount": 34,
-  "baseHistoryTotalCount": 32722,
-  "reviewedInstitutionCount": 9,
+  "ordinaryBaseAddedCount": 550,
+  "baseHistoryTotalCount": 33272,
+  "reviewedInstitutionCount": 1017,
   "withheldInstitutionCount": 0,
   "segmentLabel": "全国・キャンペーン／普通預金／通常定期預金",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "キャンペーン条件を追加",
-  "leadText": "残る候補を追加照査し、公式資料の金利・商品条件を再確認。確定した通常金利を履歴へ追加し、旧条件・原本を保持しています。 JAアルプスの大口定期7年は、ユーザー確認により原文の誤記を年0.85％へ補正して収録しました。",
-  "compactText": "キャンペーン追加4条件・既存更新1条件／通常金利追加34条件",
+  "leadText": "全国巡回で公式資料を比較し、新規キャンペーン・金利改定・受付終了を照合。通常の普通預金・定期預金は通常金利データベースへ反映し、旧条件は履歴に残しています。",
+  "compactText": "キャンペーン追加120条件・既存更新15条件／通常金利追加550条件",
   "featuredInstitutions": [
-    "石巻商工信用組合",
-    "福井県医師信用組合"
+    "JAあいおい",
+    "JAあいち尾東",
+    "JAつがる弘前",
+    "JAはくい",
+    "JAみどり",
+    "JA上川中央",
+    "JA福井県",
+    "JA鈴鹿",
+    "しまなみ信用金庫",
+    "三井住友信託銀行",
+    "伊予銀行",
+    "倉吉信用金庫",
+    "十六銀行",
+    "大同信用組合",
+    "大阪厚生信用金庫",
+    "岐阜商工信用組合",
+    "新発田信用金庫",
+    "東京スター銀行",
+    "東北銀行",
+    "津山信用金庫",
+    "熊本県信用組合",
+    "青森みちのく銀行",
+    "高知信用金庫",
+    "鶴岡信用金庫"
   ],
   "ordinaryAddedInstitutions": [
-    "JAさがみ",
-    "JA北さつま",
-    "中国労働金庫",
-    "徳島大正銀行",
-    "近畿産業信用組合"
+    "JAあきた白神",
+    "JAあさひかわ",
+    "JAつがるにしきた",
+    "JA上伊那",
+    "JA佐野",
+    "JA大潟村",
+    "JA岡山",
+    "JA津安芸",
+    "オリックス銀行",
+    "上越信用金庫",
+    "仙北信用組合",
+    "北國銀行",
+    "北門信用金庫",
+    "埼玉信用組合",
+    "大同信用組合",
+    "宮古信用金庫",
+    "広島銀行",
+    "日高信用金庫",
+    "東京スター銀行",
+    "東濃信用金庫",
+    "沖縄県労働金庫",
+    "空知信用金庫",
+    "紀陽銀行",
+    "結城信用金庫",
+    "西武信用金庫",
+    "諏訪信用金庫",
+    "那須信用組合",
+    "静清信用金庫",
+    "鶴岡信用金庫"
   ],
   "updatedRecordKeys": [
-    "豊和銀行␟2026/27がんばれ大分トリニータ応援定期預金␟2026-09-01␟2027-01-29␟1年␟店頭表示金利＋0.40％␟新規でのお預入れのほか、現在お預入れ中の定期預金（満期解約分含む）に10万円以上をご増額いただいた場合␟https://www.howabank.co.jp/post-23180/"
+    "津山信用金庫␟くらし応援 定期預金キャンペーン␟2026-10-01␟2026-11-30␟1年␟年0.80％␟年0.80％（税引前）␟https://www.shinkin.co.jp/tsuyama/_news/contents/21225/kurashiouen.pdf",
+    "津山信用金庫␟くらし応援 定期預金キャンペーン␟2026-10-01␟2026-11-30␟1年␟年1.00％␟年1.00％（税引前）␟https://www.shinkin.co.jp/tsuyama/_news/contents/21225/kurashiouen.pdf",
+    "津山信用金庫␟くらし応援 定期預金キャンペーン␟2026-10-01␟2026-11-30␟1年␟年1.20％␟年1.20％（税引前）␟https://www.shinkin.co.jp/tsuyama/_news/contents/21225/kurashiouen.pdf",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟1年␟年1.300%␟お預け入れ金額100万円以上300万円未満␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟1年␟年1.700%␟お預け入れ金額300万円以上␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟2年␟年1.400%␟お預け入れ金額100万円以上300万円未満␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟2年␟年1.750%␟お預け入れ金額300万円以上␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟3年␟年1.500%␟お預け入れ金額100万円以上300万円未満␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟3年␟年1.850%␟お預け入れ金額300万円以上␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟4年␟年1.500%␟お預け入れ金額100万円以上300万円未満␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟4年␟年1.850%␟お預け入れ金額300万円以上␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟5年␟年1.550%␟お預け入れ金額100万円以上300万円未満␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "大同信用組合␟新店オープン記念定期預金␟2026-11-24␟2026-11-29␟5年␟年1.850%␟お預け入れ金額300万円以上␟https://www.daido.shinkumi.jp/new_open1124.html",
+    "JA福井県␟ありがとう！感謝の金利アップ定期貯金 ～ 期間限定 いっしょに にこ ２５ (*^▽^*) ～␟2026-10-05␟2026-11-30␟1年␟1.25%（税引後：0.996%）␟約定利率：１．２５％（税引後：０．９９６％） 自動継続時には、「スーパー定期貯金（期間１年）」の店頭金利を当該満期日まで適用します。␟https://www.ja-fukuiken.or.jp/uploads/2026/09/jafukui-topics-1533-2282.pdf",
+    "JA福井県␟感謝の金利アップ定期␟2026-10-05␟2026-11-30␟1年␟1.25%␟約定金利 年1.25%（税引後 年0.996%）␟https://www.ja-fukuiken.or.jp/uploads/2026/10/jafukui-topics-1533-2282.pdf"
   ]
 };
 let TODAY_ISO = localIso(new Date());
