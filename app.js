@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.11.30.1";
+const APP_VERSION = "2026.11.30.2";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -53,8 +53,8 @@ const REGION_ALIASES = new Map([
 function canonicalRegion(region, prefecture) {
   return PREFECTURE_REGION.get(text(prefecture).trim()) || REGION_ALIASES.get(text(region).trim()) || text(region).trim();
 }
-const DATA_URL = "campaign_all.json?v=20261130-1";
-const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261130-1";
+const DATA_URL = "campaign_all.json?v=20261130-2";
+const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261130-2";
 const LATEST_UPDATE = {
   "publishedOn": "2026-11-30",
   "label": "2026年11月30日 全国巡回の確定情報を反映",
@@ -70,9 +70,9 @@ const LATEST_UPDATE = {
   "withheldInstitutionCount": 0,
   "segmentLabel": "全国・キャンペーン／普通預金／通常定期預金",
   "segmentMetricLabel": "巡回対象の金融機関",
-  "primaryMetricLabel": "キャンペーン条件を追加",
+  "primaryMetricLabel": "キャンペーン明細を追加",
   "leadText": "全国巡回で公式資料を比較し、新規キャンペーン・金利改定・受付終了を照合。通常の普通預金・定期預金は通常金利データベースへ反映し、旧条件は履歴に残しています。",
-  "compactText": "キャンペーン追加120条件・既存更新15条件／通常金利追加550条件",
+  "compactText": "キャンペーン追加120条件・既存更新15条件／通常金利追加550条件（将来適用を含む）・キャンペーン継続参照8明細を含む",
   "featuredInstitutions": [
     "JAあいおい",
     "JAあいち尾東",

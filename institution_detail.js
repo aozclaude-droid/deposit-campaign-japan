@@ -779,7 +779,7 @@ function renderInstitutionDetail() {
   if (!name) return;
   const campaigns = institutionDetailCampaignRows(name);
   const baseRows = institutionDetailBaseRows(name);
-  const sample = campaigns[0] || baseRows[0] || {};
+  const sample = campaigns.find(r=>r.institution_metadata_source === "NATIONWIDE_MASTER_20261130") || campaigns[0] || baseRows[0] || {};
   document.querySelector("#institutionDetailTitle").textContent = name;
   document.querySelector("#institutionDetailMeta").textContent = [sample.prefecture, sample.region, sample.institution_type || sample.institution_type_normalized || sample.institution_type_raw].filter(Boolean).join(" / ");
   institutionDetailRenderSummary(name, campaigns, baseRows);
