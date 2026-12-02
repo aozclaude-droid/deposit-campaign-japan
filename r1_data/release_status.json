@@ -1,16 +1,16 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261203-1",
+  "release_version": "20261203-2",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
   "history_linked_campaign_count": 44,
-  "base_rate_history_record_count": 36217,
+  "base_rate_history_record_count": 36246,
   "base_rate_institution_count": 771,
   "bank_ordinary_institution_count": 115,
   "source_final_freeze_status": "PASS_DATED_ADDITIONS_WITH_SEPARATE_EVIDENCE_INSUFFICIENT_LEDGER",
   "shinkin_ordinary_institution_count": 244,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "credit_union_ordinary_institution_count": 108,
   "ja_ordinary_institution_count": 165,
   "base_rate_full_review_date": "2026-11-19",
@@ -120,5 +120,9 @@
     "rate_percent": "0.85",
     "date": "2026-11-28",
     "basis": "EXPLICIT_USER_INSTRUCTION"
+  },
+  "aozora_correction": {
+    "normal_conditions_added": 29,
+    "legacy_campaign_rows_retained_as_history": 5
   }
 }

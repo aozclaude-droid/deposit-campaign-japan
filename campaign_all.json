@@ -88,7 +88,7 @@
       "2026-12-02全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。"
     ],
     "ordinary_records_moved_to_base_rate_history": 31,
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-03",
     "latest_publication_id": "NATIONWIDE_OFFICIAL_REVIEW_20261202",
     "latest_added_records": 671,
     "ordinary_campaign_events_file": "r1_data/ordinary_campaign_events.json",
@@ -97,7 +97,8 @@
     "kyoei_legacy_pending_rows": 0,
     "history_cleanup_publication": "LEGACY_HISTORY_CLEANUP_20261122",
     "history_cleanup_archived_rows": 1766,
-    "history_cleanup_institutions": 131
+    "history_cleanup_institutions": 131,
+    "base_rate_correction": "AOZORA_CORRECTION_20261203"
   },
   "records": [
     {
@@ -184083,7 +184084,19 @@
       "deposit_amount": "50万円以上1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/net/",
       "status": "開催中",
-      "review_notes": "終了日未設定"
+      "review_notes": "終了日未設定",
+      "history_only": true,
+      "ranking_eligible": false,
+      "review_required": false,
+      "record_classification": "NORMAL_RATE_LEGACY_HISTORY",
+      "normal_rate_record_ids": [
+        "AOZORA1203_38ca32a6deec68a43efd545c",
+        "AOZORA1203_785b911f8b95faf35379f64a",
+        "AOZORA1203_0d1b4bb9463944e355cdc3f8",
+        "AOZORA1203_9cbb2c927a15b7b749c9d824",
+        "AOZORA1203_ae9bffd518805ed620d1d7ef"
+      ],
+      "history_disposition_reason": "BANK The 定期は常設のネット支店通常金利。12月1日掲載の現行利率を通常金利履歴へ収録し、旧掲載利率は原文履歴として保持。"
     },
     {
       "region": "東京",
@@ -184101,7 +184114,19 @@
       "deposit_amount": "50万円以上1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/net/",
       "status": "開催中",
-      "review_notes": "終了日未設定"
+      "review_notes": "終了日未設定",
+      "history_only": true,
+      "ranking_eligible": false,
+      "review_required": false,
+      "record_classification": "NORMAL_RATE_LEGACY_HISTORY",
+      "normal_rate_record_ids": [
+        "AOZORA1203_38ca32a6deec68a43efd545c",
+        "AOZORA1203_785b911f8b95faf35379f64a",
+        "AOZORA1203_0d1b4bb9463944e355cdc3f8",
+        "AOZORA1203_9cbb2c927a15b7b749c9d824",
+        "AOZORA1203_ae9bffd518805ed620d1d7ef"
+      ],
+      "history_disposition_reason": "BANK The 定期は常設のネット支店通常金利。12月1日掲載の現行利率を通常金利履歴へ収録し、旧掲載利率は原文履歴として保持。"
     },
     {
       "region": "東京",
@@ -184119,7 +184144,19 @@
       "deposit_amount": "50万円以上1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/net/",
       "status": "開催中",
-      "review_notes": "終了日未設定"
+      "review_notes": "終了日未設定",
+      "history_only": true,
+      "ranking_eligible": false,
+      "review_required": false,
+      "record_classification": "NORMAL_RATE_LEGACY_HISTORY",
+      "normal_rate_record_ids": [
+        "AOZORA1203_38ca32a6deec68a43efd545c",
+        "AOZORA1203_785b911f8b95faf35379f64a",
+        "AOZORA1203_0d1b4bb9463944e355cdc3f8",
+        "AOZORA1203_9cbb2c927a15b7b749c9d824",
+        "AOZORA1203_ae9bffd518805ed620d1d7ef"
+      ],
+      "history_disposition_reason": "BANK The 定期は常設のネット支店通常金利。12月1日掲載の現行利率を通常金利履歴へ収録し、旧掲載利率は原文履歴として保持。"
     },
     {
       "region": "東京",
@@ -184137,7 +184174,19 @@
       "deposit_amount": "50万円以上1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/net/",
       "status": "開催中",
-      "review_notes": "終了日未設定"
+      "review_notes": "終了日未設定",
+      "history_only": true,
+      "ranking_eligible": false,
+      "review_required": false,
+      "record_classification": "NORMAL_RATE_LEGACY_HISTORY",
+      "normal_rate_record_ids": [
+        "AOZORA1203_38ca32a6deec68a43efd545c",
+        "AOZORA1203_785b911f8b95faf35379f64a",
+        "AOZORA1203_0d1b4bb9463944e355cdc3f8",
+        "AOZORA1203_9cbb2c927a15b7b749c9d824",
+        "AOZORA1203_ae9bffd518805ed620d1d7ef"
+      ],
+      "history_disposition_reason": "BANK The 定期は常設のネット支店通常金利。12月1日掲載の現行利率を通常金利履歴へ収録し、旧掲載利率は原文履歴として保持。"
     },
     {
       "region": "東京",
@@ -184155,7 +184204,19 @@
       "deposit_amount": "50万円以上1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/net/",
       "status": "開催中",
-      "review_notes": "終了日未設定"
+      "review_notes": "終了日未設定",
+      "history_only": true,
+      "ranking_eligible": false,
+      "review_required": false,
+      "record_classification": "NORMAL_RATE_LEGACY_HISTORY",
+      "normal_rate_record_ids": [
+        "AOZORA1203_38ca32a6deec68a43efd545c",
+        "AOZORA1203_785b911f8b95faf35379f64a",
+        "AOZORA1203_0d1b4bb9463944e355cdc3f8",
+        "AOZORA1203_9cbb2c927a15b7b749c9d824",
+        "AOZORA1203_ae9bffd518805ed620d1d7ef"
+      ],
+      "history_disposition_reason": "BANK The 定期は常設のネット支店通常金利。12月1日掲載の現行利率を通常金利履歴へ収録し、旧掲載利率は原文履歴として保持。"
     },
     {
       "region": "東京",

@@ -53,26 +53,26 @@ const REGION_ALIASES = new Map([
 function canonicalRegion(region, prefecture) {
   return PREFECTURE_REGION.get(text(prefecture).trim()) || REGION_ALIASES.get(text(region).trim()) || text(region).trim();
 }
-const DATA_URL = "campaign_all.json?v=20261203-1";
-const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-1";
+const DATA_URL = "campaign_all.json?v=20261203-2";
+const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-2";
 const LATEST_UPDATE = {
-  "publishedOn": "2026-12-02",
-  "label": "2026年12月2日 全国巡回の確定情報を反映",
+  "publishedOn": "2026-12-03",
+  "label": "12月2日全国巡回＋12月3日あおぞら銀行通常金利の補正",
   "expectedTotalRecords": 18507,
   "addedStartIndex": 17833,
   "addedCount": 671,
-  "updatedCount": 140,
+  "updatedCount": 145,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 3,
-  "ordinaryBaseAddedCount": 2695,
-  "baseHistoryTotalCount": 36217,
+  "ordinaryBaseAddedCount": 2724,
+  "baseHistoryTotalCount": 36246,
   "reviewedInstitutionCount": 1017,
   "withheldInstitutionCount": 0,
   "segmentLabel": "全国・キャンペーン／普通預金／通常定期預金",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "キャンペーン明細を追加",
   "leadText": "全国巡回で公式資料を比較し、新規キャンペーン・金利改定・受付終了を照合。通常の普通預金・定期預金は通常金利データベースへ反映し、旧条件は履歴に残しています。",
-  "compactText": "キャンペーン追加671条件・既存更新140条件／通常金利追加2695条件（将来適用を含む）・募集期間・金利条件の異なる版は履歴を保存",
+  "compactText": "キャンペーン追加671条件・既存更新140条件／通常金利追加2695条件（将来適用を含む）・募集期間・金利条件の異なる版は履歴を保存／あおぞら銀行BANK・有人店舗29条件を追加照合",
   "featuredInstitutions": [
     "JAあいち中央",
     "JAあいち豊田",
@@ -261,6 +261,7 @@ const LATEST_UPDATE = {
     "SBI新生銀行",
     "SBJ銀行",
     "auじぶん銀行",
+    "あおぞら銀行",
     "おかやま信用金庫",
     "しずおか焼津信用金庫",
     "たちばな信用金庫",
@@ -557,7 +558,12 @@ const LATEST_UPDATE = {
     "東北銀行␟うん【運】がつながる定期預金キャンペーン␟2026-12-01␟2027-04-09␟2年␟年1.35％␟税引前年率。当行流動性預金からの振替。預入時に第32回または第33回「運だめし」を保有し連動優遇＋年0.05％。公式PDF2ページの全体と金利表を画像照合。税引前年率。金額・資金区分・連動優遇の4×2条件を別行化。1年後と満期日に利払。␟https://www.tohoku-bank.co.jp/showimage/pdf?fileNo=2010",
     "東北銀行␟うん【運】がつながる定期預金キャンペーン␟2026-12-01␟2027-04-09␟2年␟年1.35％␟税引前年率。当行ではじめて口座開設・他金融機関からの預け替え資金。連動優遇なし。公式PDF2ページの全体と金利表を画像照合。税引前年率。金額・資金区分・連動優遇の4×2条件を別行化。1年後と満期日に利払。␟https://www.tohoku-bank.co.jp/showimage/pdf?fileNo=2010",
     "東北銀行␟うん【運】がつながる定期預金キャンペーン␟2026-12-01␟2027-04-09␟2年␟年1.4％␟税引前年率。当行ではじめて口座開設・他金融機関からの預け替え資金。預入時に第32回または第33回「運だめし」を保有し連動優遇＋年0.05％。公式PDF2ページの全体と金利表を画像照合。税引前年率。金額・資金区分・連動優遇の4×2条件を別行化。1年後と満期日に利払。␟https://www.tohoku-bank.co.jp/showimage/pdf?fileNo=2010",
-    "十六銀行␟冬の定期預金キャンペーン2026␟2026-12-01␟2027-01-29␟1年␟年1.2％␟税引前年率。窓口コース。新たな資金。公式裏面画像の表を視認し列対応を確認。窓口の新規資金は開始日以降の他金融機関振込・現金・給与賞与等。既存預金や十六FG商品の解約償還資金は対象外。アプリATM欄には窓口コースの50万円下限・500万円上限を転記しない。各コース200億円。␟https://www.juroku.co.jp/campaign/files/teiki_winter_2612_ura.webp"
+    "十六銀行␟冬の定期預金キャンペーン2026␟2026-12-01␟2027-01-29␟1年␟年1.2％␟税引前年率。窓口コース。新たな資金。公式裏面画像の表を視認し列対応を確認。窓口の新規資金は開始日以降の他金融機関振込・現金・給与賞与等。既存預金や十六FG商品の解約償還資金は対象外。アプリATM欄には窓口コースの50万円下限・500万円上限を転記しない。各コース200億円。␟https://www.juroku.co.jp/campaign/files/teiki_winter_2612_ura.webp",
+    "あおぞら銀行␟あおぞら銀行 BANK The 定期␟2026-06-19␟␟1年␟1.20％␟␟https://www.aozorabank.co.jp/bank/products/net/",
+    "あおぞら銀行␟あおぞら銀行 BANK The 定期␟2026-06-19␟␟2年␟1.30％␟␟https://www.aozorabank.co.jp/bank/products/net/",
+    "あおぞら銀行␟あおぞら銀行 BANK The 定期␟2026-06-19␟␟3年␟1.40％␟␟https://www.aozorabank.co.jp/bank/products/net/",
+    "あおぞら銀行␟あおぞら銀行 BANK The 定期␟2026-06-19␟␟5年␟1.50％␟␟https://www.aozorabank.co.jp/bank/products/net/",
+    "あおぞら銀行␟あおぞら銀行 BANK The 定期␟2026-06-19␟␟6か月␟1.00％␟␟https://www.aozorabank.co.jp/bank/products/net/"
   ]
 };
 let TODAY_ISO = localIso(new Date());
