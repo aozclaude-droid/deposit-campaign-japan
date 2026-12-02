@@ -779,7 +779,7 @@ function renderInstitutionDetail() {
   if (!name) return;
   const campaigns = institutionDetailCampaignRows(name);
   const baseRows = institutionDetailBaseRows(name);
-  const sample = campaigns.find(r=>r.institution_metadata_source === "NATIONWIDE_MASTER_20261130") || campaigns[0] || baseRows[0] || {};
+  const sample = campaigns.find(r=>String(r.institution_metadata_source||"").startsWith("NATIONWIDE_MASTER_")) || campaigns[0] || baseRows[0] || {};
   document.querySelector("#institutionDetailTitle").textContent = name;
   document.querySelector("#institutionDetailMeta").textContent = [sample.prefecture, sample.region, sample.institution_type || sample.institution_type_normalized || sample.institution_type_raw].filter(Boolean).join(" / ");
   institutionDetailRenderSummary(name, campaigns, baseRows);
@@ -874,12 +874,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener("deposit-data-ready", () => {
-  const requested = new URL(window.location.href).searchParams.get("institution");
+  const requestedRaw = new URL(window.location.href).searchParams.get("institution"); const requested = requestedRaw === "住信SBIネット銀行" ? "ドコモSMTBネット銀行" : requestedRaw;
   if (requested) openInstitutionDetail(requested, { updateUrl: false, scroll: false });
 });
 
 window.addEventListener("popstate", () => {
-  const requested = new URL(window.location.href).searchParams.get("institution");
+  const requestedRaw = new URL(window.location.href).searchParams.get("institution"); const requested = requestedRaw === "住信SBIネット銀行" ? "ドコモSMTBネット銀行" : requestedRaw;
   if (requested) openInstitutionDetail(requested, { updateUrl: false, scroll: false });
   else closeInstitutionDetail({ updateUrl: false, scroll: false });
 });
