@@ -2,6 +2,7 @@
 'use strict';
 const M=window.DepositAnalysis,I=window.DepositInsights,$=s=>document.querySelector(s),BLUE='#0f5499',GRAY='#c8c8c8',INK='#333333',MUTED='#666666',GRID='#e5e5e5';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=v=>Number(v).toLocaleString('ja-JP'),num=(v,n=3)=>v==null?'—':Number(v).toFixed(n).replace(/(\.\d*?[1-9])0+$|\.0+$/,'$1'),rate=v=>v==null?'比較データなし':num(v)+'％',pt=v=>v==null?'比較不可':(v>0?'+':'')+num(v)+'ポイント',term=v=>Number(v)%12?`${v}か月`:`${v/12}年`,month=v=>`${Number(v.slice(5))}月`,longMonth=v=>`${v.slice(0,4)}年${month(v)}`,mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+let tiborMonthly=null,tiborDaily=null;
 let data,opts,c,current,page=0,comparison='previous',family='campaign',group='type',defaultMonth,renderTimer;
 const labels={newFunds:'新規資金',newCustomer:'新規口座・初回取引',pension:'年金',online:'ネット・アプリ・ATM',age:'年齢',investment:'投資信託等とのセット',membership:'組合員・会員'};
 function sourceURL(value){try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
@@ -51,7 +52,7 @@ function timeline(){
  let b='';[0,.5,1].forEach(v=>{const yy=y(max*v);b+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="${GRID}"/>`+txt(left-7,yy+4,fmt(max*v),{anchor:'end',size:12,color:MUTED});});
  series.forEach((s,i)=>{const xx=left+step*(i+.5),tip=`${longMonth(s.month)}${s.partial?'（途中）':s.future?'（予定）':''}\n募集開始：${s.count}商品\n前年同月：${s.before==null?'比較データなし':s.before+'商品'}\nクリック・Enterでこの月を分析`;let rect='';if(s.before!=null)rect+=`<rect x="${xx-bw/2}" y="${y(s.before)}" width="${bw}" height="${ph*s.before/max}" fill="${GRAY}"/>`;
   rect+=`<rect x="${xx-bw*.30}" y="${y(s.count)}" width="${bw*.60}" height="${ph*s.count/max}" fill="${s.future?'white':BLUE}"${s.future?` stroke="${BLUE}"`:''}/><rect x="${xx-step/2+1}" y="${top}" width="${step-2}" height="${ph+20}" fill="transparent"/>`;b+=hit(tip,rect,`role="button" data-month="${s.month}" aria-label="${esc(tip)}"`);
-  if(w>440||i%2===0||i===11)b+=txt(xx,h-bottom+22,month(s.month)+(s.partial?'*':s.future?'予':''),{size:12,color:i===11?BLUE:MUTED,anchor:'middle',bold:i===11});
+  if(w>440||(i%2===0&&i!==10)||i===11)b+=txt(xx,h-bottom+22,month(s.month)+(s.partial?'*':s.future?'予':''),{size:12,color:i===11?BLUE:MUTED,anchor:'middle',bold:i===11});
  });
  const last=series.at(-1),lastX=left+step*11.5;b+=txt(w-right,16,`${longMonth(last.month)} ${fmt(last.count)}商品`,{size:13,color:BLUE,anchor:'end',bold:true});b+=txt(w-right,34,`前年同月 ${last.before==null?'比較不可':fmt(last.before)+'商品'}`,{size:12,color:MUTED,anchor:'end'});
  $('#timeSeriesCount').innerHTML=svg(w,h,b,'募集開始商品の月別推移。青が各月、灰色が前年同月。棒は0起点。');
@@ -60,6 +61,7 @@ function timeline(){
  detail('#countData',['募集開始月','商品数','前年同月の商品数'],series.map(s=>[s.month+(s.partial?'（途中）':s.future?'（予定）':''),s.count,s.before??'比較不可']),'原本の募集開始日を使用。年限・金額帯別の明細を商品単位に統合。増減は実際の預入件数や販売額ではなく、保存資料で確認できた募集開始商品数。棒は0起点。');
  const pts=series.map(s=>{const rs=family==='campaign'?s.c.now.summary.campaignRateRows:s.c.now.normal[family];return {...s,value:s.future&&family!=='campaign'?null:mean(rs.map(r=>r.rate)),n:s.future&&family!=='campaign'?0:rs.length};}),valid=pts.filter(p=>p.value!=null),lw=chartWidth('#timeSeriesLine'),lh=270,l=46,r=90,t=30,bot=48,lpw=lw-l-r,lph=lh-t-bot;
  const name=family==='campaign'?`${term(opts.term)}キャンペーン`:family==='ordinary'?'普通預金':`通常${term(opts.term)}定期`;
+ $('#tiborSpreadPanel').hidden=family!=='term';if(family==='term'){renderTermTibor(pts,name);return;}
  $('#lineClaim').textContent=valid.length?`${name}の掲載水準を追う。`:'金利の時系列は比較資料が不足。';$('#lineScope').textContent='各金融機関の代表金利の平均・税引前年率％';
  if(!valid.length)empty('#timeSeriesLine','金利未確認はゼロに置き換えません。');else{
   const min=Math.max(0,Math.min(...valid.map(s=>s.value))-.06),max=Math.max(...valid.map(s=>s.value))+.06,x=i=>l+i/11*lpw,ly=v=>lh-bot-(v-min)/(max-min||1)*lph;let z='';[0,.5,1].forEach(v=>{const yy=ly(min+v*(max-min));z+=`<line x1="${l}" y1="${yy}" x2="${lw-r+10}" y2="${yy}" stroke="${GRID}"/>`+txt(l-7,yy+4,num(min+v*(max-min),2),{anchor:'end',size:12,color:MUTED});});let segments='',connected=false;
@@ -70,6 +72,42 @@ function timeline(){
  $('#lineChartNote').textContent=family==='campaign'?'募集開始商品の同一年限・各先最高金利の平均。各月の対象先・商品構成は異なります。':'各月末（途中月は確認日）までの履歴で再構成。対象先の入替を含む掲載平均です。同条件での差は下段に表示。';
  detail('#lineData',['月','平均・年率％','対象金融機関'],pts.map(p=>[p.month,num(p.value,6),p.n]),'各月の代表金利を金融機関ごとに1つ選び、均等平均。欠損を0として補完せず、改定日不明の情報を過去へさかのぼらせません。折れ線の縦軸は必ずしも0起点ではありません。');
 }
+function renderTermTibor(points,name){
+ const numeric=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+ const monthly=new Map((tiborMonthly?.records||[]).filter(r=>/^\d{4}-\d{2}$/.test(r.month||'')&&numeric(r.three_month)).map(r=>[r.month,r]));
+ const series=points.map(p=>{
+  const source=p.future?null:monthly.get(p.month),days=(tiborDaily?.records||[]).filter(r=>String(r.date||'').slice(0,7)===p.month&&numeric(r.three_month)).map(r=>r.date).sort(),benchmark=source?Number(source.three_month):null;
+  return {month:p.month,deposit:p.value,tibor:benchmark,spread:p.value!=null&&benchmark!=null?p.value-benchmark:null,institutions:p.n,observations:source?.daily_observations??null,tiborStart:days[0]||null,tiborEnd:days.at(-1)||null,depositThrough:p.c.now.summary.bounds.to,future:p.future};
+ });
+ window.depositAnalysisTiborSeries=Object.freeze(series.map(r=>Object.freeze({...r})));
+ const hasDeposit=series.some(p=>p.deposit!=null),compared=series.filter(p=>p.spread!=null),latest=compared.at(-1),w=chartWidth('#timeSeriesLine'),h=290,left=46,right=w<400?112:128,top=32,bottom=48,pw=w-left-right,ph=h-top-bottom,x=i=>left+(i+.5)/12*pw;
+ $('#lineClaim').textContent=`${name}と3M TIBORの差を見る。`;
+ $('#lineScope').textContent='通常定期の掲載平均と3か月日本円TIBOR・税引前年率％';
+ if(!hasDeposit)empty('#timeSeriesLine','選択年限の通常定期金利を確認できません。');else{
+  const values=series.flatMap(p=>[p.deposit,p.tibor]).filter(v=>v!=null),min=Math.max(0,Math.min(...values)-.08),max=Math.max(...values)+.08,y=v=>h-bottom-(v-min)/(max-min||1)*ph;let out='';
+  [0,.5,1].forEach(v=>{const yy=y(min+v*(max-min));out+=`<line x1="${left}" y1="${yy}" x2="${w-right+6}" y2="${yy}" stroke="${GRID}"/>`+txt(left-7,yy+4,num(min+v*(max-min),2),{size:12,color:MUTED,anchor:'end'});});
+  const lines=[{key:'deposit',label:name,color:BLUE,dash:''},{key:'tibor',label:'3M TIBOR',color:'#777777',dash:' stroke-dasharray="5 4"'}],endLabels=[];
+  for(const line of lines){let d='',connected=false;series.forEach((p,i)=>{if(p[line.key]==null){connected=false;return;}d+=(connected?'L':'M')+x(i)+' '+y(p[line.key])+' ';connected=true;});if(d)out+=`<path d="${d}" fill="none" stroke="${line.color}" stroke-width="${line.key==='deposit'?3:2}"${line.dash}/>`;
+   series.forEach((p,i)=>{if(p[line.key]==null)return;const tip=`${longMonth(p.month)}\n${name}：${p.deposit==null?'未確認':rate(p.deposit)}（${p.institutions}先）\n3M TIBOR：${p.tibor==null?'未収録':rate(p.tibor)}\nスプレッド：${p.spread==null?'比較不可':pt(p.spread)}${p.tiborEnd?'\nTIBORは'+p.tiborEnd+'まで・'+p.observations+'公表日平均':''}`;out+=hit(tip,`<circle cx="${x(i)}" cy="${y(p[line.key])}" r="3" fill="${line.color}"/><circle cx="${x(i)}" cy="${y(p[line.key])}" r="12" fill="transparent"/>`);});
+   const i=series.findLastIndex(p=>p[line.key]!=null);if(i>=0)endLabels.push({line,i,pointY:y(series[i][line.key]),labelY:y(series[i][line.key]),value:series[i][line.key]});
+  }
+  if(endLabels.length===2&&Math.abs(endLabels[0].labelY-endLabels[1].labelY)<42){const sorted=[...endLabels].sort((a,b)=>a.labelY-b.labelY),mid=(sorted[0].labelY+sorted[1].labelY)/2;sorted[0].labelY=mid-24;sorted[1].labelY=mid+24;}
+  for(const label of endLabels){const yy=Math.min(h-bottom-24,Math.max(top+6,label.labelY));out+=`<line x1="${x(label.i)+4}" y1="${label.pointY}" x2="${w-right+10}" y2="${yy}" stroke="${label.line.color}" stroke-width="1"/>`;out+=txt(w-right+14,yy,label.line.label,{size:12,color:label.line.color,bold:true});out+=txt(w-right+14,yy+18,`${rate(label.value)} / ${month(series[label.i].month)}`,{size:12,color:label.line.color});}
+  [0,3,6,9,11].forEach(i=>{if(w<400&&i===9)return;out+=txt(x(i),h-14,month(series[i].month),{size:12,color:MUTED,anchor:'middle'});});$('#timeSeriesLine').innerHTML=svg(w,h,out,`${name}の月末掲載平均と3か月日本円TIBORの月別公表日平均。金利は同じ年率％の軸。未収録月は補完しない。`);
+ }
+ $('#lineChartNote').textContent=`青は${name}の月末（途中月は確認日）までの履歴で再構成した各先代表金利の均等平均。灰色破線は3M TIBORの当月公表日平均。${tiborMonthly?.metadata?.period_end?'TIBOR収録は'+(tiborDaily?.metadata?.period_end||tiborMonthly.metadata.period_end)+'まで。':'TIBORデータを取得できませんでした。'} 預金とTIBORは年限が異なり、同じ期間の商品同士の比較ではありません。`;
+ $('#spreadTitle').textContent=`${name} − 3M TIBOR`;
+ $('#spreadSummary').innerHTML=latest?`<strong>${latest.spread<0?'−':latest.spread>0?'+':''}${num(Math.abs(latest.spread))}<small>ポイント</small></strong><span>${esc(longMonth(latest.month))}の比較${latest.month!==opts.month?'（選択月はTIBOR未収録）':''}</span>`:'<span>両方の金利が確認できる月がなく、スプレッドは算出できません。</span>';
+ if(!latest)empty('#tiborSpreadChart','TIBORの未収録月を前月値やゼロで補いません。');else{
+  const sw=chartWidth('#tiborSpreadChart'),sh=210,l=46,r=sw<400?112:128,t=26,b=44,ppw=sw-l-r,pph=sh-t-b,minRaw=Math.min(0,...compared.map(p=>p.spread)),maxRaw=Math.max(0,...compared.map(p=>p.spread)),lo=minRaw<0?-niceMax(-minRaw):0,hi=maxRaw>0?niceMax(maxRaw):0,sy=v=>sh-b-(v-lo)/(hi-lo||1)*pph,step=ppw/12;let out='';
+  const ticks=[lo,0,hi].filter((v,i,a)=>a.indexOf(v)===i);for(const v of ticks)out+=`<line x1="${l}" y1="${sy(v)}" x2="${sw-r}" y2="${sy(v)}" stroke="${v===0?'#888888':GRID}" stroke-width="${v===0?1.3:1}"/>`+txt(l-7,sy(v)+4,num(v,2),{size:12,color:MUTED,anchor:'end'});
+  series.forEach((p,i)=>{const xx=l+step*(i+.5);if(p.spread!=null){const bw=Math.min(23,step*.65),yy=Math.min(sy(0),sy(p.spread)),height=Math.abs(sy(p.spread)-sy(0));out+=hit(`${longMonth(p.month)}\n${name} ${rate(p.deposit)} − 3M TIBOR ${rate(p.tibor)}\n金利差 ${pt(p.spread)}`,`<rect x="${xx-bw/2}" y="${yy}" width="${bw}" height="${height}" fill="${BLUE}"/><rect x="${xx-step/2}" y="${t}" width="${step}" height="${pph}" fill="transparent"/>`,`data-spread-month="${p.month}" data-spread="${p.spread}"`);}if(sw>440||(i%2===0&&i!==10)||i===11)out+=txt(xx,sh-16,month(p.month),{size:12,color:MUTED,anchor:'middle'});});$('#tiborSpreadChart').innerHTML=svg(sw,sh,out,`${name}から3M TIBORを引いた金利差、単位は％ポイント。0を基点にした棒。負の棒はTIBORを下回る。未収録は空欄。`);
+ }
+ const dates=latest?.tiborEnd?` 比較月のTIBORは${latest.tiborStart}〜${latest.tiborEnd}の${latest.observations}公表日分、預金水準は${latest.depositThrough}までの資料に基づきます。`:'';
+ $('#spreadNote').innerHTML=esc('差＝通常定期の掲載平均 − 3M TIBOR公表日平均。負の値はTIBORを下回る水準。未収録月は空欄で、前月値を繰り越しません。'+dates)+' <a href="https://www.jbatibor.or.jp/rate/log.html" target="_blank" rel="noopener">TIBOR公式出典 ↗</a>';
+ detail('#lineData',['月',name+'・年率％','対象先','3M TIBOR・年率％','金利差・ポイント','TIBOR公表日数','TIBOR収録最終日'],series.map(p=>[p.month,num(p.deposit,6),p.institutions,num(p.tibor,6),num(p.spread,6),p.observations??'—',p.tiborEnd||'—']),'通常定期は各月の金融機関別代表金利の均等平均。TIBORは収録済みの3か月日本円TIBOR月次公表日平均。丸める前の値を引いて差を計算。上段は金利（年率％）、下段は金利差（％ポイント）で軸を分離し、2軸グラフにはしません。TIBOR未収録・預金未確認・将来月は差を計算しません。TIBOR出典：https://www.jbatibor.or.jp/rate/log.html');
+}
+
 function conditions(){
  const n=c.now.metrics,p=c[comparison].metrics;
  const ts=[['1年以内','short'],['1年超〜3年','medium'],['3年超','long']].map(([label,key])=>({label,key,before:p.knownTerms?p[key].share:null,after:n.knownTerms?n[key].share:null}));
@@ -115,7 +153,7 @@ function render(){
 function chooseMonth(m){$('#yearSelect').value=m.slice(0,4);$('#monthSelect').value=m.slice(5,7);render();$('#monthlyReview').scrollIntoView({behavior:'smooth'});}
 async function json(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(`データ取得 ${r.status}`);return window.DepositHistory.read(r);}
 async function start(){try{
- const [compiled,release]=await Promise.all([json('r1_data/deposit_analysis.json?v=20261203-6'),json('r1_data/release_status.json?analysis='+Date.now())]);data=compiled;
+ const [compiled,release,tibor,tiborDays]=await Promise.all([json('r1_data/deposit_analysis.json?v=20261203-6'),json('r1_data/release_status.json?analysis='+Date.now()),json('tibor_monthly.json?v=20261203-7').catch(()=>null),json('tibor_daily.json?v=20261203-7').catch(()=>null)]);data=compiled;tiborMonthly=tibor;tiborDaily=tiborDays;
  if(compiled.metadata.schemaVersion!==3||release.release_version!==compiled.metadata.releaseVersion||release.campaign_record_count!==compiled.metadata.campaignRawCount||release.base_rate_history_record_count!==compiled.metadata.normalRawCount){$('#dataStatus').textContent='最新の収録データから再集計しています…';const [campaign,history]=await Promise.all([json('campaign_all.json?analysis='+release.release_version),json('r1_data/base_rate_history.json?analysis='+release.release_version)]);data=M.buildData(campaign,history,release,new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date()));}
  defaultMonth=I.monthShift(data.metadata.asOf.slice(0,7),-1);const q=new URLSearchParams(location.search);
  $('#yearSelect').innerHTML=Array.from({length:data.metadata.maxYear-data.metadata.minYear+1},(_,i)=>`<option value="${data.metadata.minYear+i}">${data.metadata.minYear+i}年</option>`).join('');$('#monthSelect').innerHTML=Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">${i+1}月</option>`).join('');$('#typeSelect').insertAdjacentHTML('beforeend',data.types.map(t=>`<option>${esc(t)}</option>`).join(''));$('#regionSelect').insertAdjacentHTML('beforeend',data.regions.map(t=>`<option>${esc(t)}</option>`).join(''));
