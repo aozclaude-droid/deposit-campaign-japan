@@ -4,12 +4,12 @@
     "series": "JBA Japanese Yen TIBOR daily observations",
     "unit": "percent_per_annum",
     "period_start": "2015-01-05",
-    "period_end": "2026-11-13",
-    "record_count": 2895,
+    "period_end": "2026-12-03",
+    "record_count": 2911,
     "created_at": "2026-11-14T16:51:29+09:00",
     "source_page": "https://www.jbatibor.or.jp/rate/log.html",
     "current_month_page": "https://www.jbatibor.or.jp/rate/",
-    "methodology": "Official daily Japanese Yen TIBOR observations. Campaign comparisons use the observation on the campaign start date; when the date is not a publication day, the immediately preceding published business-day observation is used.",
+    "methodology": "Official Japanese Yen TIBOR daily observations; current-year and current-month official PDFs joined by date. Previous observations retained; official corrections versioned separately. Only 1M, 3M, 6M, 12M retained.",
     "notice": "Reference comparison only. JBA TIBOR Administration states that parties wishing to redistribute the source information should contact the administrator.",
     "source_files": [
       {
@@ -85,12 +85,6 @@
         "daily_rows_used": 243
       },
       {
-        "source_type": "annual_history",
-        "year": 2026,
-        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
-        "daily_rows_used": 180
-      },
-      {
         "source_type": "current_month",
         "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261027.pdf",
         "daily_rows_used": 18
@@ -99,8 +93,30 @@
         "source_type": "current_month",
         "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261113.pdf",
         "daily_rows_used": 9
+      },
+      {
+        "source_type": "annual_history",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
+        "source_sha256": "37a4b2d072741c35570da03460d09189e6606359547a05a88344b5b9ddfff882",
+        "daily_rows_used": 220,
+        "first_date": "2026-01-05",
+        "last_date": "2026-11-30"
+      },
+      {
+        "source_type": "current_month",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261203.pdf",
+        "source_sha256": "f2b3219fedf0fd49a76954abdc08a8398b668d3c5ba8693e9e8d276418e0fcd6",
+        "daily_rows_used": 3,
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-03"
       }
-    ]
+    ],
+    "updated_at": "2026-12-03T23:59:15+09:00",
+    "latest_official_publication_date": "2026-12-03",
+    "latest_fetch_manifest": "TIBOR_LATEST_20261203",
+    "publication_version": "20261203-8"
   },
   "records": [
     {
@@ -20306,6 +20322,27 @@
       "twelve_month": 1.62391
     },
     {
+      "date": "2026-10-28",
+      "one_month": 1.40618,
+      "three_month": 1.71891,
+      "six_month": 1.88091,
+      "twelve_month": 1.62391
+    },
+    {
+      "date": "2026-10-29",
+      "one_month": 1.40618,
+      "three_month": 1.75118,
+      "six_month": 1.90591,
+      "twelve_month": 1.63391
+    },
+    {
+      "date": "2026-10-30",
+      "one_month": 1.40618,
+      "three_month": 1.75118,
+      "six_month": 1.90591,
+      "twelve_month": 1.63391
+    },
+    {
       "date": "2026-11-02",
       "one_month": 1.40618,
       "three_month": 1.75645,
@@ -20367,6 +20404,97 @@
       "three_month": 1.78673,
       "six_month": 1.92591,
       "twelve_month": 1.63391
+    },
+    {
+      "date": "2026-11-16",
+      "one_month": 1.41982,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-17",
+      "one_month": 1.41982,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-18",
+      "one_month": 1.41982,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-19",
+      "one_month": 1.41982,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-20",
+      "one_month": 1.41982,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-24",
+      "one_month": 1.42336,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-25",
+      "one_month": 1.42336,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-26",
+      "one_month": 1.42336,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-27",
+      "one_month": 1.42336,
+      "three_month": 1.85073,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-11-30",
+      "one_month": 1.45636,
+      "three_month": 1.85291,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-12-01",
+      "one_month": 1.48136,
+      "three_month": 1.85509,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-12-02",
+      "one_month": 1.50136,
+      "three_month": 1.86909,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
+    },
+    {
+      "date": "2026-12-03",
+      "one_month": 1.51182,
+      "three_month": 1.88209,
+      "six_month": 1.97591,
+      "twelve_month": 1.73391
     }
   ]
 }

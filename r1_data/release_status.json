@@ -146,5 +146,11 @@
     "normal_added": 2,
     "campaign_added": 3,
     "installment_formula_added": 1
-  }
+  },
+  "tibor_updated_at": "2026-12-03T23:59:15+09:00",
+  "tibor_daily_period_end": "2026-12-03",
+  "tibor_daily_record_count": 2911,
+  "tibor_monthly_period_end": "2026-12",
+  "tibor_monthly_record_count": 144,
+  "tibor_data_version": "20261203-8"
 }
