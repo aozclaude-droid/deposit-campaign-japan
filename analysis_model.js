@@ -37,6 +37,10 @@
     const raw=norm(r.interest_rate);if(/[+＋←]|上乗せ|税引後/.test(raw))return null;
     const matches=[...raw.matchAll(/(\d+(?:\.\d+)?)\s*[%％]/g)];return matches.length===1?Number(matches[0][1]):null;
   }
+  function userConfirmedHighRate(r,rate){
+    const p=r.high_rate_user_confirmation;
+    return p&&p.basis==='EXPLICIT_USER_INSTRUCTION_AND_OFFICIAL_SCREENSHOTS'&&r.correction_basis===p.basis&&r.currency==='JPY'&&['PRE_TAX','BEFORE_TAX'].includes(r.tax_basis)&&Number(p.rate_percent)===rate&&['institution_name','campaign_name','term_months','minimum_deposit_yen','maximum_deposit_yen'].every(k=>r[k]!=null&&r[k]===p[k])&&p.source_url===r.product_url&&p.source_sha256===r.source_sha256&&Array.isArray(p.evidence_sha256)&&p.evidence_sha256.every(h=>/^[0-9a-f]{64}$/.test(h))&&new Set(p.evidence_sha256).size>=2&&p.evidence_sha256.includes(r.source_sha256);
+  }
   const bankCount=rs=>new Set(rs.map(r=>r.bank)).size;
   function buildData(campaign,history,release={},builtOn=''){
     const asOf=iso(release.updated_at)||iso(campaign.metadata?.updated_at)||builtOn,year=Number(asOf.slice(0,4)),minYear=year-2,comparisonMinYear=minYear-1,maxYear=year+1;
@@ -47,7 +51,7 @@
       const start=iso(r.campaign_start_date);if(!start){missing.campaignStart++;continue;}if(Number(start.slice(0,4))<comparisonMinYear||Number(start.slice(0,4))>maxYear)continue;
       const type=institutionType(r.institution_type,r.institution_name),end=iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
       if(!offers.has(key))offers.set(key,{id:offers.size,bank:r.institution_name,type,region:region(r,type,nation.has(r.institution_name)),name:r.campaign_name,start,end,variants:[]});
-      let rate=campaignRate(r);if(rate!==null&&(rate<0||rate>10||r.tax_basis==='AFTER_TAX'))rate=null;
+      let rate=campaignRate(r);if(rate!==null&&(rate<0||rate>10&&!userConfirmedHighRate(r,rate)||r.tax_basis==='AFTER_TAX'))rate=null;
       const stage=number(r.renewal_stage)||1,comparable=stage<=1&&r.deposit_stage!=='AUTOMATIC_RENEWAL'&&(!['0',0,false].includes(r.ranking_eligible)||r.preserve_historical_analytics===true);
       const v={term:termMonths(r),rate,raw:text(r.interest_rate),from:iso(r.rate_effective_from)||iso(r.rate_confirmed_from)||start,to:iso(r.rate_valid_to)||end,revision:iso(r.rate_effective_from),conditions:unique([r.rate_condition,r.eligibility_conditions,r.deposit_amount].map(text).filter(Boolean)).join('／'),eligibility:text(r.eligibility_conditions),rateCondition:text(r.rate_condition),depositAmount:text(r.deposit_amount),stage,comparable,url:text(r.product_url)};
       const o=offers.get(key),sig=JSON.stringify(v);if(!o.variants.some(x=>JSON.stringify(x)===sig))o.variants.push(v);
@@ -71,7 +75,7 @@
     const normals=[...normalMap.values()],byKey=new Map();
     for(const n of normals){if(!byKey.has(n.key))byKey.set(n.key,[]);byKey.get(n.key).push(n);}
     for(const n of normals)if(n.revision){const prior=byKey.get(n.key).filter(p=>p!==n&&(p.revision||p.observed)<n.revision).sort((a,b)=>(b.revision||b.observed).localeCompare(a.revision||a.observed));if(prior.length){n.priorRate=prior[0].rate;n.priorDate=prior[0].revision||prior[0].observed;}}
-    return {metadata:{schemaVersion:2,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,comparisonMinYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
+    return {metadata:{schemaVersion:3,builtOn,asOf,releaseVersion:release.release_version||'',campaignRawCount:campaign.records.length,normalRawCount:history.length,offerCount:offers.size,normalEvidenceCount:normals.length,minYear,comparisonMinYear,maxYear,missing,scope:'収録済み公式資料に基づく記述統計。販売額・実際の預入件数ではない。'},offers:[...offers.values()],normals,types:TYPES,regions:REGIONS};
   }
   function monthBounds(month,asOf){const [y,m]=month.split('-').map(Number),last=new Date(Date.UTC(y,m,0)).toISOString().slice(0,10);return {from:month+'-01',to:month===asOf.slice(0,7)?asOf:last,future:month>asOf.slice(0,7),partial:month===asOf.slice(0,7)&&asOf!==last};}
   function amountScore(r){const s=norm(r.amount);return /100万円以下|100万円まで/.test(s)?0:/300万円未満|SMALL_LT_3M/.test(s)?1:/未満|以下/.test(s)?2:/GENERAL_OR_UNSPECIFIED|一般|指定なし/.test(s)||!s?3:4;}
