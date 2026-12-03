@@ -955,7 +955,7 @@
     try {
       const response = await fetch(R1_HISTORY_URL, { cache: "no-store" });
       if (!response.ok) throw new Error(`base_rate_history.json: HTTP ${response.status}`);
-      const json = await response.json();
+      const json = await window.DepositHistory.read(response);
       R1.historyRows = extractR1Rows(json);
       R1.historyReady = true;
       R1.historyError = R1.historyRows.length ? "" : "base_rate_history.json に読み取り可能な明細配列がありません。";

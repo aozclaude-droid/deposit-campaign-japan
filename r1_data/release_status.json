@@ -1,12 +1,12 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261203-2",
+  "release_version": "20261203-5",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
   "history_linked_campaign_count": 44,
-  "base_rate_history_record_count": 36246,
-  "base_rate_institution_count": 771,
+  "base_rate_history_record_count": 45113,
+  "base_rate_institution_count": 810,
   "bank_ordinary_institution_count": 115,
   "source_final_freeze_status": "PASS_DATED_ADDITIONS_WITH_SEPARATE_EVIDENCE_INSUFFICIENT_LEDGER",
   "shinkin_ordinary_institution_count": 244,
@@ -27,7 +27,7 @@
   "base_rate_pending_campaign_candidates": 0,
   "base_rate_latest_standard_rows_added": 16,
   "base_rate_latest_reference_rows_added": 275,
-  "campaign_record_count": 18504,
+  "campaign_record_count": 19107,
   "campaign_resumed_review_added": 5,
   "campaign_resumed_review_date": "2026-11-20",
   "base_rate_final_individual_review_completed": true,
@@ -41,12 +41,12 @@
   "base_rate_comparison_snapshot_records": 7826,
   "base_rate_reference_reclassification_unexamined": 0,
   "campaign_event_record_count": 3,
-  "campaign_visible_record_count": 18507,
-  "campaign_last_release": "2026-12-02",
+  "campaign_visible_record_count": 19110,
+  "campaign_last_release": "2026-12-03",
   "campaign_new_offers_added": 100,
   "campaign_new_institutions_added": 84,
   "campaign_new_condition_rows_added": 272,
-  "campaign_last_release_version": "20261203-1",
+  "campaign_last_release_version": "20261203-5",
   "normal_term_added_institutions": 5,
   "normal_term_added_records": 190,
   "normal_term_updated_on": "2026-11-22",
@@ -108,11 +108,11 @@
     "normal_added": 146
   },
   "nationwide_review": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "institutions": 1017,
-    "campaign_added": 671,
-    "campaign_updated": 140,
-    "normal_added": 2695
+    "campaign_added": 593,
+    "campaign_updated": 133,
+    "normal_added": 3958
   },
   "last_user_rate_correction": {
     "institution": "JAアルプス",
@@ -124,5 +124,27 @@
   "aozora_correction": {
     "normal_conditions_added": 29,
     "legacy_campaign_rows_retained_as_history": 5
+  },
+  "mizuho_user_pdf_review": {
+    "date": "2026-12-03",
+    "source_as_of": "2026-11-30",
+    "normal_conditions": 73,
+    "campaign_balance_bands": 7,
+    "old_inclusive_campaign_rows_archived": 2,
+    "source_sha256": "0d18ba6e61b9b521c5dfe6a45d8558abf98058a0b36de4f9cb9a5353b2130d7d",
+    "auto_fetch_recovered": false
+  },
+  "current_human_review_count": 15,
+  "user_four_corrections": {
+    "date": "2026-12-03",
+    "institutions": [
+      "会津商工信用組合",
+      "朝日信用金庫",
+      "興能信用金庫",
+      "熊本銀行"
+    ],
+    "normal_added": 2,
+    "campaign_added": 3,
+    "installment_formula_added": 1
   }
 }

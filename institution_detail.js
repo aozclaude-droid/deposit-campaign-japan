@@ -435,6 +435,16 @@ function institutionDetailRenderChart(campaigns, baseRows) {
 }
 
 // Match only a known single tenor: never spread a range or ambiguous multi-rate table.
+function institutionDetailVerifiedHighCampaignRate(row, rate) {
+  const proof = row.high_rate_user_confirmation;
+  if (!proof || proof.basis !== 'EXPLICIT_USER_INSTRUCTION_AND_OFFICIAL_SCREENSHOTS' || row.correction_basis !== proof.basis) return false;
+  if (row.currency !== 'JPY' || !['PRE_TAX','BEFORE_TAX'].includes(row.tax_basis) || Number(proof.rate_percent) !== rate) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(proof.confirmed_on || '')) return false;
+  if (!['institution_name','campaign_name','term_months','minimum_deposit_yen','maximum_deposit_yen'].every(k => row[k] != null && row[k] === proof[k])) return false;
+  const hashes = proof.evidence_sha256;
+  return proof.source_url === row.product_url && proof.source_sha256 === row.source_sha256 && Array.isArray(hashes) && hashes.every(h => /^[0-9a-f]{64}$/.test(h)) && new Set(hashes).size >= 2 && hashes.includes(row.source_sha256);
+}
+
 function institutionDetailCampaignMatrixGroups(campaigns, today) {
   const groups = new Map();
   const terms = new Map();
@@ -449,7 +459,7 @@ function institutionDetailCampaignMatrixGroups(campaigns, today) {
     if (/AFTER_TAX|税引後/i.test(row.tax_basis || '') || row.ranking_eligible === false || row.ranking_eligible === 'false' || row.ranking_eligible === '0' || Number(row.renewal_stage || 1) > 1) continue;
     if (!row.currency && /外貨|米ドル|豪ドル|NZドル|ユーロ|南アフリカランド/.test([row.product_type,row.campaign_name,row.interest_rate].join(' '))) continue;
     const rate = selectedRateValue(row, 'maximum');
-    if (!Number.isFinite(rate) || rate < 0 || rate > 10) { unmatched++; continue; }
+    if (!Number.isFinite(rate) || rate < 0 || (rate > 10 && !institutionDetailVerifiedHighCampaignRate(row, rate))) { unmatched++; continue; }
     let term = {key:'ordinary',label:'普通預金',order:0,months:null};
     if (!/^普通/.test(row.product_type)) {
       const parsed = parseTermDurations(String(row.term || '').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/箇月/g,'か月'));
@@ -470,7 +480,7 @@ function institutionDetailCampaignMatrixGroups(campaigns, today) {
 }
 
 function institutionDetailCampaignMatrixCondition(row) {
-  return [row.campaign_name,row.deposit_amount,row.eligibility_conditions,row.rate_condition].filter(Boolean).join(' / ');
+  return [row.campaign_name,row.deposit_amount,row.eligibility_conditions,row.rate_condition,row.maximum_rate_condition].filter(Boolean).join(' / ');
 }
 
 function institutionDetailRenderMatrixCampaignEvidence(column, targetSelector = '#institutionCurrentRateEvidence', bankName = '') {
@@ -589,7 +599,7 @@ function institutionDetailRenderCampaignTable(campaigns) {
   document.querySelector("#institutionCampaignCount").textContent = `${fmt(sorted.length)}明細。条件・年限・金利が異なるものは別行です。`;
   document.querySelector("#institutionCampaignBody").innerHTML = sorted.length ? sorted.map((row) => {
     const period = `${row.campaign_start_date || "開始日不明"} ～ ${row.campaign_end_date || "終了日未設定"}`;
-    const conditions = [row.rate_condition, row.eligibility_conditions, row.deposit_amount, row.review_notes].filter(Boolean).join(" / ");
+    const conditions = [row.rate_condition, row.eligibility_conditions, row.maximum_rate_condition, row.deposit_amount, row.review_notes].filter(Boolean).join(" / ");
     return `<tr data-campaign-key="${esc(institutionDetailCampaignKey(row))}"><td data-label="状況"><span class="tag ${statusClass(row.status)}">${esc(row.status || "要確認")}</span></td><td data-label="商品区分">${esc(row.product_type)}</td><td data-label="商品・キャンペーン名">${esc(row.campaign_name)}</td><td data-label="募集・適用期間">${esc(period)}</td><td data-label="年限">${esc(row.term || "—")}</td><td data-label="金利" class="rate">${esc(row.interest_rate || "—")}</td><td data-label="条件" class="review-text">${esc(conditions || "—")}</td><td data-label="公式資料">${institutionDetailUrl(row.product_url)}</td></tr>`;
   }).join("") : `<tr><td colspan="8" class="table-empty">キャンペーン明細はありません。</td></tr>`;
 }

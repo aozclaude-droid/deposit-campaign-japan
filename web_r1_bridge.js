@@ -89,6 +89,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
   }
 
   async function loadJson(name) {
+    if (name === "base_rate_history.json") return window.DepositHistory.read(await fetch(`${R1.dataRoot}/${name}`, {cache:"no-store"}));
     const res = await fetch(`${R1.dataRoot}/${name}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     return res.json();
