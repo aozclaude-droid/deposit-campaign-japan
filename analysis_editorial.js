@@ -138,7 +138,7 @@ function render(){
  leading();timeline();conditions();groups();spotlights();normals();evidence();
  $('#methodCounts').textContent=`元データ：キャンペーン${fmt(data.metadata.campaignRawCount)}明細、通常金利履歴${fmt(data.metadata.normalRawCount)}明細。開始日不明${fmt(data.metadata.missing.campaignStart)}明細は月別募集開始から除外。対象外の商品・履歴${fmt(data.metadata.missing.excludedCampaign)}明細、通常金利で比較条件を満たさない${fmt(data.metadata.missing.unusableNormal)}明細を集計対象外として記録。元のJSONは変更していません。`;
  const q=new URLSearchParams({year:opts.month.slice(0,4),month:opts.month.slice(5),term:opts.term,basis:opts.basis,compare:comparison});if(opts.type)q.set('type',opts.type);if(opts.region)q.set('region',opts.region);history.replaceState(null,'',location.pathname+'?'+q+location.hash);
- window.depositAnalysisEditorial=Object.freeze({get data(){return data;},get options(){return opts;},get comparison(){return c;},get claim(){return $('#leadClaim').textContent;}});
+ window.depositAnalysisEditorial=Object.freeze({get data(){return data;},get options(){return opts;},get comparison(){return c;},get claim(){return $('#leadClaim').textContent;}});window.dispatchEvent(new CustomEvent('deposit-analysis-render'));
 }
 function chooseMonth(m){$('#yearSelect').value=m.slice(0,4);$('#monthSelect').value=m.slice(5,7);render();$('#monthlyReview').scrollIntoView({behavior:'smooth'});}
 async function json(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(`データ取得 ${r.status}`);return window.DepositHistory.read(r);}
