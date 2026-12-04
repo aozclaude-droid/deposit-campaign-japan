@@ -4,9 +4,9 @@
     "region": "全国",
     "created_at": "2026-11-14T15:01:31+09:00",
     "source_file": "campaign_all.json",
-    "record_count": 19107,
+    "record_count": 19110,
     "institution_count": 976,
-    "campaign_count": 7086,
+    "campaign_count": 7088,
     "review_count": 9732,
     "date_min": "2008-08-02",
     "date_max": "2029-03-30",
@@ -86,11 +86,12 @@
       "2026-11-28全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。",
       "2026-11-30全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。",
       "2026-12-02全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。",
-      "2026-12-03：旧確認待ち1,624件と全国の抽出0件を再照査。確定した商品・条件・通常金利を反映し、旧原本と旧金利を保持。"
+      "2026-12-03：旧確認待ち1,624件と全国の抽出0件を再照査。確定した商品・条件・通常金利を反映し、旧原本と旧金利を保持。",
+      "2026-12-04：早期終了6企画・7先を照合。既存18明細を更新し未収録3明細を追加。campaign_end_dateは検索用の実際の終了日、campaign_planned_end_dateは当初予定、campaign_actual_end_dateは公式確認済み終了日。変更前の記録はcampaign_end_historyへ保存。通常金利とTIBORは変更なし。"
     ],
     "ordinary_records_moved_to_base_rate_history": 31,
-    "updated_at": "2026-12-03",
-    "latest_publication_id": "USER_FOUR_CORRECTIONS_20261203",
+    "updated_at": "2026-12-04",
+    "latest_publication_id": "EARLY_CLOSURE_20261204",
     "latest_added_records": 3,
     "ordinary_campaign_events_file": "r1_data/ordinary_campaign_events.json",
     "ordinary_campaign_event_count": 3,
@@ -99,7 +100,9 @@
     "history_cleanup_publication": "LEGACY_HISTORY_CLEANUP_20261122",
     "history_cleanup_archived_rows": 1766,
     "history_cleanup_institutions": 131,
-    "base_rate_correction": "AOZORA_CORRECTION_20261203"
+    "base_rate_correction": "AOZORA_CORRECTION_20261203",
+    "latest_updated_records": 18,
+    "campaign_end_schema_version": "1.0"
   },
   "records": [
     {
@@ -1252,7 +1255,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -1270,7 +1308,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -1288,7 +1361,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "全国総点検AI照査 source_id=04f41369df4551c3 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -1474,15 +1582,50 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年1.8%（税引前） [税引後1.434%]",
       "rate_condition": "預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）。預入原資が当行グループを除く他金融機関からの預け替え資金（過去3か月以内に他金融機関から預け替えまたは払出しをした資金）。全店の窓口（東京・豊洲・名古屋・大阪・神戸支店を除く）。",
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上（1円単位）",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad"
+      "status": "終了済み",
+      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -1492,15 +1635,50 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "3年",
       "interest_rate": "年2.0%（税引前） [税引後1.593%]",
       "rate_condition": "預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）。預入原資が当行グループを除く他金融機関からの預け替え資金（過去3か月以内に他金融機関から預け替えまたは払出しをした資金）。全店の窓口（東京・豊洲・名古屋・大阪・神戸支店を除く）。",
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上（1円単位）",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad"
+      "status": "終了済み",
+      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -1510,15 +1688,50 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "5年",
       "interest_rate": "年2.2%（税引前） [税引後1.753%]",
       "rate_condition": "預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）。預入原資が当行グループを除く他金融機関からの預け替え資金（過去3か月以内に他金融機関から預け替えまたは払出しをした資金）。全店の窓口（東京・豊洲・名古屋・大阪・神戸支店を除く）。",
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上（1円単位）",
       "product_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad"
+      "status": "終了済み",
+      "review_notes": "残明細一括AI照査・原資料確認 source_id=8b881091540e7bad | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -2105,15 +2318,50 @@
       "product_type": "定期預金",
       "campaign_name": "プラチナ定期預金",
       "campaign_start_date": "2026-10-01",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-28",
       "term": "10年",
       "interest_rate": "年3.00%",
       "rate_condition": "税引前年3.00%（税引後年2.390%）。半年複利。初回満期日前に解約された場合は当行所定の中途解約利率を適用。",
       "eligibility_conditions": "個人のお客さま。取扱店舗：福岡支店、アクト支店を除く全店舗の店頭窓口およびさいきょうスマホバンキング（スマホバンキングは総合口座定期預金、通帳式定期預金をお持ちのお客さまに限る）。",
       "deposit_amount": "300万円以上1億円以内（単位1円）",
       "product_url": "https://www.saikyobank.co.jp/personal/campaign/platinum/inc/img_02.jpg",
-      "status": "開催中",
-      "review_notes": "募集総額300億円（うち、さいきょうスマホバンキング募集総額100億円）。募集総額に到達次第、取り扱い終了。満期後の適用金利は自動継続後のスーパー定期店頭表示金利。 | 残明細一括AI照査・原資料確認 source_id=4cce105aba985576"
+      "status": "終了済み",
+      "review_notes": "募集総額300億円（うち、さいきょうスマホバンキング募集総額100億円）。募集総額に到達次第、取り扱い終了。満期後の適用金利は自動継続後のスーパー定期店頭表示金利。 | 残明細一括AI照査・原資料確認 source_id=4cce105aba985576 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-28。募集金額到達予定による終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-28",
+      "campaign_end_reason": "募集金額到達予定による終了",
+      "campaign_end_announcement_date": "2026-10-26",
+      "campaign_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/202610261.pdf",
+      "campaign_planned_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260930.pdf",
+      "campaign_end_source_sha256": "96ba0942cb18733ecd111fd34f04d6a98f4c258fcfc7458b4db9ddcab8896fe8",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_saikyo10",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.saikyobank.co.jp/personal/campaign/platinum/inc/img_02.jpg",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260930.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-28",
+          "announced_on": "2026-10-26",
+          "reason": "募集金額到達予定による終了",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/202610261.pdf",
+          "source_sha256": "96ba0942cb18733ecd111fd34f04d6a98f4c258fcfc7458b4db9ddcab8896fe8",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22191,7 +22439,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "1年預入は他金融機関からの預け替え資金限定。 | 全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "1年預入は他金融機関からの預け替え資金限定。 | 全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22209,7 +22492,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22227,7 +22545,42 @@
       "deposit_amount": "1預金者あたり10万円以上5,000万円以内かつ1口あたり10万円以上",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/",
       "status": "終了済み",
-      "review_notes": "全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完"
+      "review_notes": "全国総点検AI照査 source_id=f3d461c128fff9f6 | 開始日を同一キャンペーンの関連公式資料から補完 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-16",
+          "status": "終了済み",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22387,15 +22740,15 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年１．８％（税引前） [税引後１．４３４％]",
       "rate_condition": "預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）",
       "deposit_amount": "１預金者あたり１０万円以上５，０００万円以内かつ１口あたり１０万円以上（１円単位）",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a",
+      "status": "終了済み",
+      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
       "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261002_8.pdf",
       "source_sha256": "2ccef9b4c006fc7ee4a96aaacfd2e2c7fffdee2750e05332d416c3c05f673d7b",
       "source_reviewed_on": "2026-12-03",
@@ -22410,7 +22763,42 @@
         "end_date": "HIGH",
         "eligibility": "HIGH",
         "amount": "AS_PUBLISHED_NOT_INFERRED"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22420,15 +22808,15 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "3年",
       "interest_rate": "年２．０％（税引前） [税引後１．５９３％]",
       "rate_condition": "預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）",
       "deposit_amount": "１預金者あたり１０万円以上５，０0０万円以内かつ１口あたり１０万円以上（１円単位）",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a",
+      "status": "終了済み",
+      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
       "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261002_8.pdf",
       "source_sha256": "2ccef9b4c006fc7ee4a96aaacfd2e2c7fffdee2750e05332d416c3c05f673d7b",
       "source_reviewed_on": "2026-12-03",
@@ -22443,7 +22831,42 @@
         "end_date": "HIGH",
         "eligibility": "HIGH",
         "amount": "AS_PUBLISHED_NOT_INFERRED"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -22453,15 +22876,15 @@
       "product_type": "定期預金",
       "campaign_name": "ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "5年",
       "interest_rate": "年２．２％（税引前） [税引後１．７５３％]",
       "rate_condition": "預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）",
       "eligibility_conditions": "個人のお客さま（個人事業主の方を含みます）",
       "deposit_amount": "１預金者あたり１０万円以上５，０００万円以内かつ１口あたり１０万円以上（１円単位）",
       "product_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-      "status": "開催中",
-      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a",
+      "status": "終了済み",
+      "review_notes": "全店の窓口（東京支店を除く）で取り扱い。スマホポータルアプリ、ATM、ダイレクトバンキングサービスによる取扱不可。募集総額300億円に到達次第終了。 | 残明細一括AI照査・原資料確認 source_id=a4efdc6c239a6e4a | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
       "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261002_8.pdf",
       "source_sha256": "2ccef9b4c006fc7ee4a96aaacfd2e2c7fffdee2750e05332d416c3c05f673d7b",
       "source_reviewed_on": "2026-12-03",
@@ -22476,7 +22899,42 @@
         "end_date": "HIGH",
         "eligibility": "HIGH",
         "amount": "AS_PUBLISHED_NOT_INFERRED"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -46200,15 +46658,50 @@
       "product_type": "定期預金",
       "campaign_name": "YMFG設立20周年感謝キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "1.8%",
       "rate_condition": "当初預入期間の特約金利（税引前年1.8%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。",
       "eligibility_conditions": "個人のお客さま（個人事業主を含む）。預入原資は同行グループ会社を除く他金融機関からの預け替え資金限定（受付日を基準として過去3ヶ月以内に他の金融機関から預け替えまたは払出しをした資金）。店頭窓口限定（スマート支店、ATM、WEB・アプリ不可）。",
       "deposit_amount": "10万円以上1億円以内（1口あたり10万円以上）",
       "product_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-      "status": "開催中",
-      "review_notes": "税引後金利：年1.434%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7"
+      "status": "終了済み",
+      "review_notes": "税引後金利：年1.434%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "九州・沖縄",
@@ -46218,15 +46711,50 @@
       "product_type": "定期預金",
       "campaign_name": "YMFG設立20周年感謝キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "3年",
       "interest_rate": "2.0%",
       "rate_condition": "当初預入期間の特約金利（税引前年2.0%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。",
       "eligibility_conditions": "個人のお客さま（個人事業主を含む）。預け替え資金およびその他資金が対象。店頭窓口限定（スマート支店、ATM、WEB・アプリ不可）。",
       "deposit_amount": "10万円以上1億円以内（1口あたり10万円以上）",
       "product_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-      "status": "開催中",
-      "review_notes": "税引後金利：年1.593%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7"
+      "status": "終了済み",
+      "review_notes": "税引後金利：年1.593%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "九州・沖縄",
@@ -46236,15 +46764,50 @@
       "product_type": "定期預金",
       "campaign_name": "YMFG設立20周年感謝キャンペーン定期預金",
       "campaign_start_date": "2026-10-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-16",
       "term": "5年",
       "interest_rate": "2.2%",
       "rate_condition": "当初預入期間の特約金利（税引前年2.2%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。",
       "eligibility_conditions": "個人のお客さま（個人事業主を含む）。預け替え資金およびその他資金が対象。店頭窓口限定（スマート支店、ATM、WEB・アプリ不可）。",
       "deposit_amount": "10万円以上1億円以内（1口あたり10万円以上）",
       "product_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-      "status": "開催中",
-      "review_notes": "税引後金利：年1.753%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7"
+      "status": "終了済み",
+      "review_notes": "税引後金利：年1.753%。募集総額300億円に到達次第終了。 | 全国総点検AI照査 source_id=379107b3dca5cff7 | 早期終了を公式発表で照合。当初予定2026-12-30、実際の終了2026-10-16。募集額到達見込みによる終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "募集額到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-09",
+      "campaign_end_source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "campaign_planned_end_source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "campaign_end_source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_ymfg20",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "announced_on": "2026-10-09",
+          "reason": "募集額到達見込みによる終了",
+          "source_url": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+          "source_sha256": "62cde3a04492d382abe7e3bc4eaf10d8840f175f42bfccfeb0fbbc4f8047ea5a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "九州・沖縄",
@@ -183666,7 +184229,42 @@
       "deposit_amount": "1万円以上1円単位,募集総額2000億円",
       "product_url": "https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
       "status": "終了済み",
-      "review_notes": "終了日を原文の早期終了・延長等の記載から採用"
+      "review_notes": "終了日を原文の早期終了・延長等の記載から採用 | 早期終了を公式発表で照合。当初予定2026-05-31、実際の終了2026-04-15。預入総額上限到達による終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-05-31",
+      "campaign_actual_end_date": "2026-04-15",
+      "campaign_end_reason": "預入総額上限到達による終了",
+      "campaign_end_announcement_date": "2026-04-15",
+      "campaign_end_source_url": "https://www.jibunbank.co.jp/announcement/2026/0415_01.html?cid=topinfo",
+      "campaign_planned_end_source_url": "https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
+      "campaign_end_source_sha256": "1792b73fa52494ec144439f245d29b7ce75b209b443fa9323028c5b86d63fab8",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_au_spring",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-04-15",
+          "status": "終了済み",
+          "source_url": "https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-05-31",
+          "source_url": "https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-04-15",
+          "announced_on": "2026-04-15",
+          "reason": "預入総額上限到達による終了",
+          "source_url": "https://www.jibunbank.co.jp/announcement/2026/0415_01.html?cid=topinfo",
+          "source_sha256": "1792b73fa52494ec144439f245d29b7ce75b209b443fa9323028c5b86d63fab8",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "東京",
@@ -297913,7 +298511,7 @@
       "product_type": "定期預金",
       "campaign_name": "日新信用金庫 夏の特別定期預金（ナツトク）2026",
       "campaign_start_date": "2026-06-01",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-07-31",
       "term": "1年",
       "interest_rate": "1.00％",
       "rate_condition": "",
@@ -297921,7 +298519,42 @@
       "deposit_amount": "10万円以上、募集総額到達時終了",
       "product_url": "https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html",
       "status": "終了済み",
-      "review_notes": "手動訂正[auto_20260727_075855_0622] 添付資料「32_日新信用金庫_キャンペーン.pdf」に基づく近畿地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_02_081 元ファイル:manual_corrections_batch_20260726_02.csv] 訂正日:2026-07-26 根拠URL:https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html"
+      "review_notes": "手動訂正[auto_20260727_075855_0622] 添付資料「32_日新信用金庫_キャンペーン.pdf」に基づく近畿地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_02_081 元ファイル:manual_corrections_batch_20260726_02.csv] 訂正日:2026-07-26 根拠URL:https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html | 早期終了を公式発表で照合。当初予定2026-09-30、実際の終了2026-07-31。募集総額到達による終了。発表日と実際の終了日は別項目で保存。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-07-31",
+      "campaign_end_reason": "募集総額到達による終了",
+      "campaign_end_announcement_date": "2026-07-30",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/nisshin/_news/contents/21323.html",
+      "campaign_planned_end_source_url": "https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html",
+      "campaign_end_source_sha256": "02e4011845d3cc2757a8329ac2389bcf9baa74a0fc15cc98ff64e61f5877d3d5",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_nisshin_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-07-31",
+          "announced_on": "2026-07-30",
+          "reason": "募集総額到達による終了",
+          "source_url": "https://www.shinkin.co.jp/nisshin/_news/contents/21323.html",
+          "source_sha256": "02e4011845d3cc2757a8329ac2389bcf9baa74a0fc15cc98ff64e61f5877d3d5",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     },
     {
       "region": "近畿",
@@ -463283,6 +463916,195 @@
         ],
         "basis": "EXPLICIT_USER_INSTRUCTION_AND_OFFICIAL_SCREENSHOTS"
       }
+    },
+    {
+      "region": "中国",
+      "prefecture": "山口県",
+      "institution_name": "西京銀行",
+      "institution_type": "地方銀行",
+      "product_type": "定期預金",
+      "campaign_name": "プラチナ定期預金（3年・5年）",
+      "campaign_start_date": "2026-08-03",
+      "campaign_end_date": "2026-08-21",
+      "term": "3年",
+      "interest_rate": "年1.60％",
+      "rate_condition": "税引前年率、初回満期まで。半年複利。継続後は同一期間のスーパー定期店頭金利。",
+      "eligibility_conditions": "新たな資金で預け入れる個人。福岡支店・アクト支店を除く店頭窓口。スマホ取扱開始日は別案内のため推測しない。",
+      "deposit_amount": "300万円以上1億円以内（1円単位）",
+      "product_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+      "status": "終了済み",
+      "review_notes": "当初商品概要と公式の早期終了発表を照合して履歴に追加。 | 早期終了を公式発表で照合。当初予定2026-09-30、実際の終了2026-08-21。募集金額到達による終了。発表日と実際の終了日は別項目で保存。",
+      "term_months": 36,
+      "applied_rate": 1.6,
+      "currency": "JPY",
+      "tax_basis": "PRE_TAX",
+      "publication_id": "EARLY_CLOSURE_20261204",
+      "source_sha256": "a75cdc64150541e7f1c72a476e4d40433e63a02cd60e0f8495f53ceab8ab86a9",
+      "source_review_status": "OFFICIAL_START_AND_CLOSURE_RECONCILED",
+      "source_reviewed_on": "2026-12-04",
+      "ranking_eligible": true,
+      "campaign_capacity_yen": 30000000000,
+      "campaign_capacity_group": "saikyo_summer",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-21",
+      "campaign_end_reason": "募集金額到達による終了",
+      "campaign_end_announcement_date": "2026-08-18",
+      "campaign_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260818.pdf",
+      "campaign_planned_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+      "campaign_end_source_sha256": "7bcb0124d19a454544cbb6322228fb3e4f73922ab4ddc99d5911892af5085982",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_saikyo_summer",
+      "campaign_end_history": [
+        {
+          "event": "ORIGINAL_SOURCE_TERMS",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-21",
+          "announced_on": "2026-08-18",
+          "reason": "募集金額到達による終了",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260818.pdf",
+          "source_sha256": "7bcb0124d19a454544cbb6322228fb3e4f73922ab4ddc99d5911892af5085982",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
+    },
+    {
+      "region": "中国",
+      "prefecture": "山口県",
+      "institution_name": "西京銀行",
+      "institution_type": "地方銀行",
+      "product_type": "定期預金",
+      "campaign_name": "プラチナ定期預金（3年・5年）",
+      "campaign_start_date": "2026-08-03",
+      "campaign_end_date": "2026-08-21",
+      "term": "5年",
+      "interest_rate": "年2.00％",
+      "rate_condition": "税引前年率、初回満期まで。半年複利。継続後は同一期間のスーパー定期店頭金利。",
+      "eligibility_conditions": "新たな資金で預け入れる個人。福岡支店・アクト支店を除く店頭窓口。スマホ取扱開始日は別案内のため推測しない。",
+      "deposit_amount": "300万円以上1億円以内（1円単位）",
+      "product_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+      "status": "終了済み",
+      "review_notes": "当初商品概要と公式の早期終了発表を照合して履歴に追加。 | 早期終了を公式発表で照合。当初予定2026-09-30、実際の終了2026-08-21。募集金額到達による終了。発表日と実際の終了日は別項目で保存。",
+      "term_months": 60,
+      "applied_rate": 2.0,
+      "currency": "JPY",
+      "tax_basis": "PRE_TAX",
+      "publication_id": "EARLY_CLOSURE_20261204",
+      "source_sha256": "a75cdc64150541e7f1c72a476e4d40433e63a02cd60e0f8495f53ceab8ab86a9",
+      "source_review_status": "OFFICIAL_START_AND_CLOSURE_RECONCILED",
+      "source_reviewed_on": "2026-12-04",
+      "ranking_eligible": true,
+      "campaign_capacity_yen": 30000000000,
+      "campaign_capacity_group": "saikyo_summer",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-21",
+      "campaign_end_reason": "募集金額到達による終了",
+      "campaign_end_announcement_date": "2026-08-18",
+      "campaign_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260818.pdf",
+      "campaign_planned_end_source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+      "campaign_end_source_sha256": "7bcb0124d19a454544cbb6322228fb3e4f73922ab4ddc99d5911892af5085982",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_saikyo_summer",
+      "campaign_end_history": [
+        {
+          "event": "ORIGINAL_SOURCE_TERMS",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-21",
+          "announced_on": "2026-08-18",
+          "reason": "募集金額到達による終了",
+          "source_url": "https://www.saikyobank.co.jp/personal/information/docs/20260818.pdf",
+          "source_sha256": "7bcb0124d19a454544cbb6322228fb3e4f73922ab4ddc99d5911892af5085982",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
+    },
+    {
+      "region": "九州・沖縄",
+      "prefecture": "沖縄県",
+      "institution_name": "沖縄海邦銀行",
+      "institution_type": "地方銀行",
+      "product_type": "定期預金",
+      "campaign_name": "シーズン定期預金「秋定期預金」",
+      "campaign_start_date": "2026-10-09",
+      "campaign_end_date": "2026-10-29",
+      "term": "1年",
+      "interest_rate": "年1.10％",
+      "rate_condition": "税引前年率、初回満期まで。満期後は1年の元金自動継続、継続日の店頭基準金利。",
+      "eligibility_conditions": "個人、一括預入。証書式・総合口座定期。当行既存定期預金を中途解約しての預け替えは対象外。",
+      "deposit_amount": "100万円以上1,000万円未満・1万円単位。同一預金者の合計も1,000万円未満。",
+      "product_url": "https://www.kaiho-bank.co.jp/pdf/kitei/38_yokin.pdf",
+      "status": "終了済み",
+      "review_notes": "当初商品概要と公式の早期終了発表を照合して履歴に追加。 | 早期終了を公式発表で照合。当初予定2026-11-30、実際の終了2026-10-29。募集総額到達による終了。発表日と実際の終了日は別項目で保存。",
+      "term_months": 12,
+      "applied_rate": 1.1,
+      "currency": "JPY",
+      "tax_basis": "PRE_TAX",
+      "publication_id": "EARLY_CLOSURE_20261204",
+      "source_sha256": "354846ceed5d8960f58b831583f5ade9bedae51119350662995cfb9502cf14f2",
+      "source_review_status": "OFFICIAL_START_AND_CLOSURE_RECONCILED",
+      "source_reviewed_on": "2026-12-04",
+      "ranking_eligible": true,
+      "campaign_capacity_yen": 5000000000,
+      "campaign_capacity_group": "kaiho_autumn",
+      "campaign_planned_end_date": "2026-11-30",
+      "campaign_actual_end_date": "2026-10-29",
+      "campaign_end_reason": "募集総額到達による終了",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.kaiho-bank.co.jp/information/post/hkopbj3cacj/",
+      "campaign_planned_end_source_url": "https://www.kaiho-bank.co.jp/pdf/kitei/38_yokin.pdf",
+      "campaign_end_source_sha256": "9b79558288b85bb31470ebcf1a082baefb3161ebc502d56370ad19815387c795",
+      "campaign_closure_event_id": "EARLY_CLOSURE_20261204_kaiho_autumn",
+      "campaign_end_history": [
+        {
+          "event": "ORIGINAL_SOURCE_TERMS",
+          "end_date": "2026-11-30",
+          "source_url": "https://www.kaiho-bank.co.jp/pdf/kitei/38_yokin.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-11-30",
+          "source_url": "https://www.kaiho-bank.co.jp/pdf/kitei/38_yokin.pdf",
+          "recorded_on": "2026-12-04"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-29",
+          "announced_on": null,
+          "reason": "募集総額到達による終了",
+          "source_url": "https://www.kaiho-bank.co.jp/information/post/hkopbj3cacj/",
+          "source_sha256": "9b79558288b85bb31470ebcf1a082baefb3161ebc502d56370ad19815387c795",
+          "recorded_on": "2026-12-04",
+          "publication_id": "EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "last_closure_update_id": "EARLY_CLOSURE_20261204"
     }
   ]
 }

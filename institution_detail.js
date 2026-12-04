@@ -600,7 +600,7 @@ function institutionDetailRenderCampaignTable(campaigns) {
   document.querySelector("#institutionCampaignBody").innerHTML = sorted.length ? sorted.map((row) => {
     const period = `${row.campaign_start_date || "開始日不明"} ～ ${row.campaign_end_date || "終了日未設定"}`;
     const conditions = [row.rate_condition, row.eligibility_conditions, row.maximum_rate_condition, row.deposit_amount, row.review_notes].filter(Boolean).join(" / ");
-    return `<tr data-campaign-key="${esc(institutionDetailCampaignKey(row))}"><td data-label="状況"><span class="tag ${statusClass(row.status)}">${esc(row.status || "要確認")}</span></td><td data-label="商品区分">${esc(row.product_type)}</td><td data-label="商品・キャンペーン名">${esc(row.campaign_name)}</td><td data-label="募集・適用期間">${esc(period)}</td><td data-label="年限">${esc(row.term || "—")}</td><td data-label="金利" class="rate">${esc(row.interest_rate || "—")}</td><td data-label="条件" class="review-text">${esc(conditions || "—")}</td><td data-label="公式資料">${institutionDetailUrl(row.product_url)}</td></tr>`;
+    return `<tr data-campaign-key="${esc(institutionDetailCampaignKey(row))}"><td data-label="状況"><span class="tag ${statusClass(row.status)}">${esc(row.status || "要確認")}</span></td><td data-label="商品区分">${esc(row.product_type)}</td><td data-label="商品・キャンペーン名">${esc(row.campaign_name)}</td><td data-label="募集・適用期間">${window.DepositCampaignLifecycle.periodHtml(row)}</td><td data-label="年限">${esc(row.term || "—")}</td><td data-label="金利" class="rate">${esc(row.interest_rate || "—")}</td><td data-label="条件" class="review-text">${esc(conditions || "—")}</td><td data-label="公式資料">${institutionDetailUrl(row.product_url)}</td></tr>`;
   }).join("") : `<tr><td colspan="8" class="table-empty">キャンペーン明細はありません。</td></tr>`;
 }
 

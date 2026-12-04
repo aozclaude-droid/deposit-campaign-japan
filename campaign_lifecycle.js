@@ -1,0 +1,10 @@
+(function(root){
+'use strict';
+const text=v=>String(v??'').trim(),esc=v=>text(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),valid=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s))&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+function effectiveEnd(r){return valid(r.campaign_actual_end_date)?r.campaign_actual_end_date:text(r.campaign_end_date);}
+function plannedEnd(r){return valid(r.campaign_planned_end_date)?r.campaign_planned_end_date:'';}
+function url(value){try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
+function endHtml(r){const actual=valid(r.campaign_actual_end_date)?r.campaign_actual_end_date:'',planned=plannedEnd(r);if(!actual)return esc(r.campaign_end_date||'未設定');const labels={PREVIOUS_RECORD:'更新前の保存値',ORIGINAL_SOURCE_TERMS:'当初商品概要の条件',ORIGINAL_PLANNED_END:'当初予定',EARLY_CLOSED:'公式の終了発表'},source=url(r.campaign_end_source_url);return `<div class="campaign-ending" data-closure-event="${esc(r.campaign_closure_event_id)}"><strong>実終了 ${esc(actual)}</strong><span>当初予定 ${esc(planned||'未確認')}</span>${r.campaign_end_reason?`<span>${esc(r.campaign_end_reason)}</span>`:''}<details><summary>発表・終了日の履歴</summary><p>発表日 ${esc(r.campaign_end_announcement_date||'日付未確認')}。実際の受付終了日とは区別しています。</p>${source?`<p><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">公式の終了発表</a></p>`:''}<ul>${(Array.isArray(r.campaign_end_history)?r.campaign_end_history:[]).map(h=>`<li>${esc(labels[h.event]||h.event)}：${esc(h.end_date||'未設定')}${h.status?' / '+esc(h.status):''}</li>`).join('')}</ul></details></div>`;}
+function periodHtml(r){return valid(r.campaign_actual_end_date)?`<span class="campaign-start">開始 ${esc(r.original_campaign_start_date||r.campaign_start_date||'不明')}</span>${endHtml(r)}`:esc(`${r.campaign_start_date||'開始日不明'} ～ ${r.campaign_end_date||'終了日未設定'}`);}
+root.DepositCampaignLifecycle=Object.freeze({effectiveEnd,plannedEnd,endHtml,periodHtml});
+})(typeof window!=='undefined'?window:globalThis);

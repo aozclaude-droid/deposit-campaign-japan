@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.03.3";
+const APP_VERSION = "2026.12.04.5";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -53,36 +53,56 @@ const REGION_ALIASES = new Map([
 function canonicalRegion(region, prefecture) {
   return PREFECTURE_REGION.get(text(prefecture).trim()) || REGION_ALIASES.get(text(region).trim()) || text(region).trim();
 }
-const DATA_URL = "campaign_all.json?v=20261203-5";
+const DATA_URL = "campaign_all.json?v=20261204-5";
 const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-5";
 const LATEST_UPDATE = {
-  "publishedOn": "2026-12-03",
-  "label": "2026年12月3日 利用者確認による4先の条件を反映",
-  "expectedTotalRecords": 19110,
-  "addedStartIndex": 19104,
+  "publishedOn": "2026-12-04",
+  "label": "2026年12月4日 早期終了6企画の予定日・実終了日を反映",
+  "expectedTotalRecords": 19113,
+  "addedStartIndex": 19107,
   "addedCount": 3,
-  "updatedCount": 0,
+  "updatedCount": 18,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 3,
-  "ordinaryBaseAddedCount": 2,
+  "ordinaryBaseAddedCount": 0,
   "baseHistoryTotalCount": 45113,
-  "reviewedInstitutionCount": 4,
+  "reviewedInstitutionCount": 7,
   "withheldInstitutionCount": 0,
-  "segmentLabel": "会津商工・朝日・興能・熊本",
-  "segmentMetricLabel": "今回照合した金融機関",
-  "primaryMetricLabel": "貯蓄預金の残高別条件を追加",
-  "leadText": "利用者確認と提供された公式画面から、金額区分・上乗せ幅・こどもNISA定期の条件を確定しました。",
-  "compactText": "キャンペーン3条件、相続定期2金額区分、納税積金の上乗せ式を反映。",
+  "segmentLabel": "募集額到達による早期終了",
+  "segmentMetricLabel": "公式発表を照合した金融機関",
+  "primaryMetricLabel": "当初予定と実終了を分離",
+  "leadText": "募集額到達・到達見込みによる早期終了6企画を公式発表で照合。当初予定日を履歴に残して実終了日を反映しました。",
+  "compactText": "既存18明細の終了情報を更新し、未収録3明細を履歴に追加。新しい開催中キャンペーンの追加ではありません。",
   "featuredInstitutions": [
-    "会津商工信用組合",
-    "朝日信用金庫",
-    "興能信用金庫",
-    "熊本銀行"
+    "山口銀行",
+    "もみじ銀行",
+    "北九州銀行",
+    "西京銀行",
+    "auじぶん銀行",
+    "日新信用金庫",
+    "沖縄海邦銀行"
   ],
-  "ordinaryAddedInstitutions": [
-    "会津商工信用組合"
-  ],
-  "updatedRecordKeys": []
+  "ordinaryAddedInstitutions": [],
+  "updatedRecordKeys": [
+    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%（税引前）[税引後1.434%]␟【特約金利（当初預入期間）】※1年は「当行グループ会社を除く他金融機関からの預け替え資金」のみお取扱い可能です。※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
+    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%（税引前）[税引後1.593%]␟【特約金利（当初預入期間）】※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
+    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%（税引前）[税引後1.753%]␟【特約金利（当初預入期間）】※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
+    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟年1.8%（税引前） [税引後1.434%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟年2.0%（税引前） [税引後1.593%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟年2.2%（税引前） [税引後1.753%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%（税引前）[税引後1.434%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
+    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%（税引前）[税引後1.593%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
+    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%（税引前）[税引後1.753%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
+    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟1年␟年１．８％（税引前） [税引後１．４３４％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟3年␟年２．０％（税引前） [税引後１．５９３％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟5年␟年２．２％（税引前） [税引後１．７５３％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
+    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%␟当初預入期間の特約金利（税引前年1.8%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%␟当初預入期間の特約金利（税引前年2.0%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%␟当初預入期間の特約金利（税引前年2.2%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
+    "西京銀行␟プラチナ定期預金␟2026-10-01␟2026-10-28␟10年␟年3.00%␟税引前年3.00%（税引後年2.390%）。半年複利。初回満期日前に解約された場合は当行所定の中途解約利率を適用。␟https://www.saikyobank.co.jp/personal/campaign/platinum/inc/img_02.jpg",
+    "auじぶん銀行␟auじぶん銀行 春の3ヶ月もの円定期預金キャンペーン␟2026-03-02␟2026-04-15␟3か月␟1.00％␟␟https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
+    "日新信用金庫␟日新信用金庫 夏の特別定期預金（ナツトク）2026␟2026-06-01␟2026-07-31␟1年␟1.00％␟␟https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html"
+  ]
 };
 let TODAY_ISO = localIso(new Date());
 const DATE_ISSUE_PAGE_SIZE = 50;
@@ -1063,14 +1083,14 @@ function institutionTypeOptions({ includeOnline = true } = {}) {
   return [...ordered, ...unexpected];
 }
 function normalizeRecord(record, index) {
-  const fields = ["region","prefecture","institution_name","institution_type","product_type","campaign_name","campaign_start_date","rate_effective_from","rate_valid_to","rate_confirmed_from","rate_date_basis","term","interest_rate","applied_rate","standard_rate","maximum_rate","bonus_margin","tax_basis","achievement_state","currency","tiered_rate","amount_band","ranking_rate","rate_condition","eligibility_conditions","deposit_amount","product_url","status","review_notes","source_reviewed_on","maximum_rate_condition","existing_high_rate_reconfirmed","official_offer_end_date","institution_metadata_source","source_sha256","rate_risk_class","requires_investment_purchase","renewal_stage","ranking_eligible","source_document_id"];
+  const fields = ["region","prefecture","institution_name","institution_type","product_type","campaign_name","campaign_start_date","rate_effective_from","rate_valid_to","rate_confirmed_from","rate_date_basis","term","interest_rate","applied_rate","standard_rate","maximum_rate","bonus_margin","tax_basis","achievement_state","currency","tiered_rate","amount_band","ranking_rate","rate_condition","eligibility_conditions","deposit_amount","product_url","status","review_notes","source_reviewed_on","maximum_rate_condition","existing_high_rate_reconfirmed","official_offer_end_date","institution_metadata_source","source_sha256","rate_risk_class","requires_investment_purchase","renewal_stage","ranking_eligible","source_document_id","campaign_planned_end_date","campaign_actual_end_date","campaign_end_reason","campaign_end_announcement_date","campaign_end_source_url","campaign_planned_end_source_url","campaign_end_source_sha256","campaign_closure_event_id","campaign_end_verified_on"];
   const normalized = { _index: index, history_only:record.history_only === true, preserve_historical_analytics:record.preserve_historical_analytics === true, review_required:record.review_required, record_classification:record.record_classification || "" };
   fields.forEach((f) => { normalized[f] = text(record[f]); });
   // Keep the exact user-confirmed evidence attached to the visible campaign.
   ["high_rate_user_confirmation","correction_basis","term_months","minimum_deposit_yen","maximum_deposit_yen"].forEach(k => { normalized[k] = record[k]; });
   normalized.region = canonicalRegion(normalized.region, normalized.prefecture);
   normalized.institution_type = canonicalInstitutionType(normalized.institution_type, normalized.institution_name);
-  normalized.campaign_end_date = record.campaign_end_date == null ? "" : text(record.campaign_end_date);
+  normalized.campaign_end_date = window.DepositCampaignLifecycle.effectiveEnd(record);
   // Official rate-version validity window. Raw recruitment dates remain in JSON.
   if (normalized.rate_effective_from || normalized.rate_valid_to) {
     normalized.original_campaign_start_date = normalized.campaign_start_date;
@@ -1078,6 +1098,7 @@ function normalizeRecord(record, index) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(normalized.rate_effective_from) && (!normalized.campaign_start_date || normalized.rate_effective_from > normalized.campaign_start_date)) normalized.campaign_start_date = normalized.rate_effective_from;
     if (/^\d{4}-\d{2}-\d{2}$/.test(normalized.rate_valid_to) && (!normalized.campaign_end_date || normalized.rate_valid_to < normalized.campaign_end_date)) normalized.campaign_end_date = normalized.rate_valid_to;
   }
+  normalized.campaign_end_history = Array.isArray(record.campaign_end_history) ? record.campaign_end_history : [];
   normalized._sourceStatus = normalized.status;
   normalized.status = effectiveStatus(normalized);
   normalized._statusDerived = normalized.status !== normalized._sourceStatus;
@@ -1167,13 +1188,13 @@ function renderLatestUpdate() {
   $("#latestUpdateCompact").innerHTML = `<div class="latest-update-summary-text">
     <strong>${LATEST_UPDATE.compactText || `${LATEST_UPDATE.segmentLabel}${fmt(LATEST_UPDATE.ordinaryBaseAddedCount)}先・${fmt(LATEST_UPDATE.ordinaryBaseAddedCount)}明細を普通預金金利履歴へ追加`}</strong>
   </div><div class="latest-update-region-list" aria-label="今回の整理内容">
-    <span>今回追加 ${fmt(new Set(added.map(row => row.institution_name)).size)}金融機関・${fmt(new Set(added.map(row => row.source_document_id || [row.institution_name,row.campaign_name].join("|"))).size)}募集情報</span>
+    <span>未収録履歴の追加 ${fmt(new Set(added.map(row => row.institution_name)).size)}金融機関・${fmt(new Set(added.map(row => row.source_document_id || [row.institution_name,row.campaign_name].join("|"))).size)}募集情報</span>
     <span>通常金利・常設優遇 ${fmt(LATEST_UPDATE.ordinaryBaseAddedCount || 0)}条件を収録</span>
     <span>対象金融機関：${(LATEST_UPDATE.featuredInstitutions || latestInstitutionItems.map(([institution]) => institution)).slice(0,5).map(esc).join("、")}${(LATEST_UPDATE.featuredInstitutions || []).length > 5 ? " ほか" : ""}</span>
   </div>`;
 
   const detailsToggle = $("#latestUpdateDetailsToggle");
-  if (detailsToggle) detailsToggle.textContent = `新しく追加した金融機関（${fmt(latestInstitutionItems.length)}機関）を表示`;
+  if (detailsToggle) detailsToggle.textContent = `今回反映した金融機関（${fmt(latestInstitutionItems.length)}先）を表示`;
 
   $("#latestUpdateList").innerHTML = latestInstitutionItems.map(([institution, institutionRecords]) => {
     const campaigns = [...new Set(institutionRecords.map((record) => record.campaign_name).filter(Boolean))];
@@ -1701,7 +1722,10 @@ function showTooltip(event, group) {
   const entries = [
     ["金融機関名", group.institution], ["都道府県", group.prefecture], ["金融機関種別", group.institutionType],
     ["商品区分", group.productType], ["キャンペーン名", group.campaign], ["開始日", group.start || "不明"],
-    ["終了日", group.end || "未設定"], ["年限", summarizeUnique(rows.map((r) => r.term))],
+    ["終了日（募集・適用）", group.end || "未設定"],
+    ["実際の募集終了日", summarizeUnique(rows.map(r=>r.campaign_actual_end_date)) || "—"],
+    ["当初募集予定終了日", summarizeUnique(rows.map(r=>r.campaign_planned_end_date)) || "—"],
+    ["終了理由", summarizeUnique(rows.map(r=>r.campaign_end_reason)) || "—"], ["年限", summarizeUnique(rows.map((r) => r.term))],
     ["想定満期", summarizeUnique(rows.map((r) => r.estimated_maturity_period || "推定不可"))],
     ["金利", summarizeUnique(rows.map((r) => r.interest_rate))], ["金利条件", summarizeUnique(rows.map((r) => r.rate_condition))],
     ["対象者・条件", summarizeUnique(rows.map((r) => r.eligibility_conditions), 4)], ["預入金額", summarizeUnique(rows.map((r) => r.deposit_amount), 4)],
@@ -1768,7 +1792,7 @@ function renderDateIssues() {
   $("#dateIssuePrev").disabled = state.dateIssuePage <= 1;
   $("#dateIssueNext").disabled = state.dateIssuePage >= totalPages;
   $("#dateIssueBody").innerHTML = page.length ? page.map((r) => `<tr>
-    <td data-label="金融機関名">${esc(r.institution_name)}</td><td data-label="キャンペーン名">${esc(r.campaign_name)}</td><td data-label="開始日">${esc(r.campaign_start_date || "不明")}</td><td data-label="終了日">${esc(r.campaign_end_date || "未設定")}</td>
+    <td data-label="金融機関名">${esc(r.institution_name)}</td><td data-label="キャンペーン名">${esc(r.campaign_name)}</td><td data-label="開始日">${esc(r.campaign_start_date || "不明")}</td><td data-label="終了日">${window.DepositCampaignLifecycle.endHtml(r)}</td>
     <td data-label="開催状況"><span class="tag ${statusClass(r.status)}">${esc(r.status || "要確認")}</span></td><td data-label="要確認事項" class="review-text">${esc([dateIssueReason(r), r.review_notes].filter(Boolean).join(" / "))}</td>
   </tr>`).join("") : `<tr class="empty-row"><td colspan="6" class="table-empty">日付要確認データはありません。</td></tr>`;
 }
@@ -1810,7 +1834,7 @@ function detailRowHtml(r) {
   const url = r.product_url ? `<a class="url-link" href="${esc(r.product_url)}" target="_blank" rel="noopener noreferrer">開く ↗</a>` : "—";
   return `<tr>
     <td data-label="地域">${esc(r.region)}</td><td data-label="都道府県">${esc(r.prefecture)}</td><td data-label="金融機関名"><button type="button" class="institution-table-link institution-detail-trigger" data-institution="${esc(r.institution_name)}">${esc(r.institution_name)}</button></td><td data-label="金融機関種別">${esc(r.institution_type)}</td><td data-label="商品区分">${esc(r.product_type)}</td>
-    <td data-label="キャンペーン名">${esc(r.campaign_name)}</td><td data-label="開始日">${esc(r.campaign_start_date || "不明")}</td><td data-label="終了日">${esc(r.campaign_end_date || "未設定")}</td><td data-label="預入期間・年限">${esc(r.term)}</td>
+    <td data-label="キャンペーン名">${esc(r.campaign_name)}</td><td data-label="開始日">${esc(r.campaign_start_date || "不明")}</td><td data-label="終了日">${window.DepositCampaignLifecycle.endHtml(r)}</td><td data-label="預入期間・年限">${esc(r.term)}</td>
     <td data-label="想定満期期間" class="maturity-text ${r.estimated_maturity_period ? "" : "unavailable"}" title="${esc(r.maturity_estimation_note)}">${esc(r.estimated_maturity_period || "推定不可")}</td>
     <td data-label="預金金利" class="rate">${esc(r.interest_rate)}</td><td data-label="金利条件">${esc(r.rate_condition)}</td><td data-label="対象者・条件">${esc(r.eligibility_conditions)}</td><td data-label="預入金額">${esc(r.deposit_amount)}</td>
     <td data-label="開催状況"><span class="tag ${statusClass(r.status)}">${esc(r.status || "要確認")}</span></td><td data-label="要確認事項" class="review-text">${esc(r.review_notes)}</td><td data-label="商品URL">${url}</td>

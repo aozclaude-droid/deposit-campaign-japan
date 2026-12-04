@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "version": 1,
+    "updated_at": "2026-12-04",
+    "program_count": 6,
+    "institution_count": 7,
+    "notes": [
+      "実際の終了日は当初予定日と別に保存。将来の再取得でも同一募集期間の早期終了を元の予定日へ戻さない。"
+    ]
+  },
+  "events": [
+    {
+      "id": "ymfg20",
+      "banks": [
+        "山口銀行",
+        "もみじ銀行",
+        "北九州銀行"
+      ],
+      "type": "地方銀行",
+      "region": "中国",
+      "name": "YMFG設立20周年感謝キャンペーン定期",
+      "start": "2026-10-02",
+      "plannedEnd": "2026-12-30",
+      "actualEnd": "2026-10-16",
+      "announced": "2026-10-09",
+      "reason": "募集額到達見込みによる終了",
+      "target": 1100,
+      "targetNote": "山口500・もみじ300・北九州300億円の当初募集枠合計。実際の販売額ではない。",
+      "rates": "1年1.80％（新規資金）／3年2.00％／5年2.20％",
+      "sourceStart": "https://www.ymfg.co.jp/files/d6fbfed53c104a350810212f0c463cc4c46dcda2d2b6c2ded19e7bc33c862099",
+      "sourceEnd": "https://www.momijibank.co.jp/portal/news/assets_news/news_20261009_3.pdf",
+      "note": "3行共同企画として1件。新規受付終了は10月16日。10月9日は発表日。",
+      "actualDays": 15,
+      "plannedDays": 90,
+      "daysEarly": 75
+    },
+    {
+      "id": "saikyo_summer",
+      "banks": [
+        "西京銀行"
+      ],
+      "type": "地方銀行",
+      "region": "中国",
+      "name": "プラチナ定期預金（3年・5年）",
+      "start": "2026-08-03",
+      "plannedEnd": "2026-09-30",
+      "actualEnd": "2026-08-21",
+      "announced": "2026-08-18",
+      "reason": "募集金額到達による終了",
+      "target": 300,
+      "targetNote": "当初募集枠。実際の販売額の厳密な計数ではない。",
+      "rates": "3年1.60％／5年2.00％",
+      "sourceStart": "https://www.saikyobank.co.jp/personal/information/docs/202608033.pdf",
+      "sourceEnd": "https://www.saikyobank.co.jp/personal/information/docs/20260818.pdf",
+      "note": "店頭・スマホで開始日が異なる。受付日数は企画の初回発売8月3日から計算。",
+      "actualDays": 19,
+      "plannedDays": 59,
+      "daysEarly": 40
+    },
+    {
+      "id": "saikyo10",
+      "banks": [
+        "西京銀行"
+      ],
+      "type": "地方銀行",
+      "region": "中国",
+      "name": "プラチナ定期預金（10年）",
+      "start": "2026-10-01",
+      "plannedEnd": "2026-12-30",
+      "actualEnd": "2026-10-28",
+      "announced": "2026-10-26",
+      "reason": "募集金額到達予定による終了",
+      "target": 300,
+      "targetNote": "当初募集枠、うちスマホ100億円。実際の販売額ではない。",
+      "rates": "10年3.00％",
+      "sourceStart": "https://www.saikyobank.co.jp/personal/information/docs/20260930.pdf",
+      "sourceEnd": "https://www.saikyobank.co.jp/personal/information/docs/202610261.pdf",
+      "note": "10年商品は中期3・5年とは区別する。",
+      "actualDays": 28,
+      "plannedDays": 91,
+      "daysEarly": 63
+    },
+    {
+      "id": "kaiho_autumn",
+      "banks": [
+        "沖縄海邦銀行"
+      ],
+      "type": "地方銀行",
+      "region": "九州・沖縄",
+      "name": "シーズン定期預金「秋定期預金」",
+      "start": "2026-10-09",
+      "plannedEnd": "2026-11-30",
+      "actualEnd": "2026-10-29",
+      "announced": null,
+      "reason": "募集総額到達による終了",
+      "target": 50,
+      "targetNote": "公式資料の募集枠。実際の販売額の厳密な計数ではない。",
+      "rates": "1年1.10％",
+      "sourceStart": "https://www.kaiho-bank.co.jp/pdf/kitei/38_yokin.pdf",
+      "sourceEnd": "https://www.kaiho-bank.co.jp/information/post/hkopbj3cacj/",
+      "note": "商品概要の当初期間と終了告知を照合。告知の掲載日を推測しない。",
+      "actualDays": 21,
+      "plannedDays": 53,
+      "daysEarly": 32
+    },
+    {
+      "id": "au_spring",
+      "banks": [
+        "auじぶん銀行"
+      ],
+      "type": "ネット銀行",
+      "region": "全国向け",
+      "name": "春の3か月もの円定期預金キャンペーン",
+      "start": "2026-03-02",
+      "plannedEnd": "2026-05-31",
+      "actualEnd": "2026-04-15",
+      "announced": "2026-04-15",
+      "reason": "預入総額上限到達による終了",
+      "target": 2000,
+      "targetNote": "公式が預入総額上限2,000億円への到達を発表。",
+      "rates": "3か月1.00％",
+      "sourceStart": "https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
+      "sourceEnd": "https://www.jibunbank.co.jp/announcement/2026/0415_01.html?cid=topinfo",
+      "note": "開始は前年度。2026年度内の終了事例として含む。年度内募集開始件数には加算しない。",
+      "actualDays": 45,
+      "plannedDays": 91,
+      "daysEarly": 46
+    },
+    {
+      "id": "nisshin_summer",
+      "banks": [
+        "日新信用金庫"
+      ],
+      "type": "信用金庫",
+      "region": "近畿",
+      "name": "夏の特別定期預金（ナツトク）2026",
+      "start": "2026-06-01",
+      "plannedEnd": "2026-09-30",
+      "actualEnd": "2026-07-31",
+      "announced": "2026-07-30",
+      "reason": "募集総額到達による終了",
+      "target": null,
+      "targetNote": "この終了告知で募集額は確認できず。",
+      "rates": "1年・3年（終了告知に金利の記載なし）",
+      "sourceStart": "https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html",
+      "sourceEnd": "https://www.shinkin.co.jp/nisshin/_news/contents/21323.html",
+      "note": "収録済みの当初募集期間と公式終了告知を照合。",
+      "actualDays": 61,
+      "plannedDays": 122,
+      "daysEarly": 61
+    }
+  ]
+}
