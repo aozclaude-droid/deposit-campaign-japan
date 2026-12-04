@@ -58,7 +58,9 @@ function institutionDetailUrl(url) {
   return url ? `<a class="url-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">開く ↗</a>` : "—";
 }
 
+const institutionFullHistories = new Map();
 function institutionDetailBaseRows(name) {
+  if (institutionFullHistories.has(name)) return institutionFullHistories.get(name);
   return state.baseRateHistory.filter((row) => institutionDetailText(row.institution_name).trim() === name);
 }
 
@@ -808,6 +810,22 @@ function institutionDetailSetQuery(name) {
   history.pushState({ institution: name }, "", url);
 }
 
+async function institutionDetailEnsureData(name) {
+  let notice=document.querySelector('#institutionRateLoading');
+  if(!notice){notice=document.createElement('p');notice.id='institutionRateLoading';notice.className='muted';notice.setAttribute('role','status');document.querySelector('#institutionSummaryGrid')?.insertAdjacentElement('beforebegin',notice);}
+  notice.hidden=false;notice.textContent='通常金利の履歴とTIBORを読み込み中…';
+  try {
+    const [rows,current] = await Promise.all([window.DepositData.institutionHistory(name),window.DepositData.current(),ensureBaseRateView(),institutionDetailLoadTibor()]);
+    institutionFullHistories.set(name,filterSupersededBaseRateRowsV20261119(rows));
+    window.DepositCurrentRates = Object.freeze({rows:current,loaded:true});
+    if (institutionDetailState.institution === name) renderInstitutionDetail();
+    if (institutionDetailState.institution === name) notice.hidden=true;
+  } catch(error) {
+    if(institutionDetailState.institution === name){
+      notice.textContent=`通常金利の履歴を読み込めません。金融機関を開き直して再試行してください。${error.message}`;
+    }
+  }
+}
 function openInstitutionDetail(name, options = {}) {
   if (!name) return;
   if (institutionDetailState.institution !== name) {
@@ -819,6 +837,7 @@ function openInstitutionDetail(name, options = {}) {
   document.body.classList.add("institution-detail-mode");
   document.querySelector("#institutionDetailPanel")?.classList.remove("hidden");
   renderInstitutionDetail();
+  institutionDetailEnsureData(name);
   if (options.updateUrl !== false) institutionDetailSetQuery(name);
   if (options.scroll !== false) document.querySelector("#institutionDetailPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -831,11 +850,14 @@ function closeInstitutionDetail(options = {}) {
   if (options.scroll !== false) document.querySelector("#ganttPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function institutionDetailLoadTibor() {
+let institutionTiborPromise;
+function institutionDetailLoadTibor() {
+  if (!institutionTiborPromise) institutionTiborPromise = institutionDetailFetchTibor();
+  return institutionTiborPromise;
+}
+async function institutionDetailFetchTibor() {
   const load = async (url) => {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    return window.DepositData.json(url);
   };
   try {
     const [monthly, daily] = await Promise.all([load(INSTITUTION_TIBOR_URL), load(INSTITUTION_TIBOR_DAILY_URL)]);
@@ -844,6 +866,7 @@ async function institutionDetailLoadTibor() {
     institutionDetailState.tiborDailyMetadata = daily.metadata || {};
     institutionDetailState.tiborDailyRecords = Array.isArray(daily.records) ? daily.records : [];
   } catch (error) {
+    institutionTiborPromise = null;
     institutionDetailState.tiborMetadata = {};
     institutionDetailState.tiborRecords = [];
     institutionDetailState.tiborDailyMetadata = {};
@@ -853,7 +876,6 @@ async function institutionDetailLoadTibor() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  institutionDetailLoadTibor();
   document.querySelector("#institutionDetailClose")?.addEventListener("click", () => closeInstitutionDetail());
   document.querySelector("#institutionSeriesSelect")?.addEventListener("change", (event) => {
     institutionDetailState.seriesKey = event.target.value;

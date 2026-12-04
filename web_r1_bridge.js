@@ -89,10 +89,9 @@ function filterSupersededBaseRateRowsV20261119(rows) {
   }
 
   async function loadJson(name) {
-    if (name === "base_rate_history.json") return window.DepositHistory.read(await fetch(`${R1.dataRoot}/${name}`, {cache:"no-store"}));
-    const res = await fetch(`${R1.dataRoot}/${name}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    return res.json();
+    if (name === "base_rate_history.json") return ensureBaseRateView();
+    if (name === "current_default_ranking.json") return window.DepositData.current();
+    return window.DepositData.json(`${R1.dataRoot}/${name}`);
   }
 
   function ensureShell() {
@@ -1002,7 +1001,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 
   function renderR1AnalyticsMatrix() {
     const host = $("#r1AnalyticsMatrixBody");
-    if (!host || !R1.loaded) return;
+    if (!host || !R1.loaded || state.activeView !== "analytics") return;
     const filters = matrixFilters();
     const ordinaryRequested = filters.products.size === 0 || [...filters.products].some(value => ORDINARY_MATRIX_PRODUCTS.has(value));
     const ordinaryOnly = filters.products.size > 0 && [...filters.products].every(value => ORDINARY_MATRIX_PRODUCTS.has(value));
@@ -1095,7 +1094,15 @@ function filterSupersededBaseRateRowsV20261119(rows) {
     bindExistingAnalyticsR1Sync();
   }
 
+  let loading;
   async function init() {
+    if (state.activeView !== "analytics") return;
+    if (R1.loaded) { initR1AnalyticsMatrixIntegration(); return; }
+    if (loading) return loading;
+    loading = loadAnalytics();
+    try { await loading; } finally { loading = null; }
+  }
+  async function loadAnalytics() {
     ensureShell();
     try {
       const [status, current, history, resolved, historyLinked] = await Promise.all([
@@ -1110,8 +1117,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
       window.DepositCurrentRates = Object.freeze({rows:current, loaded:true});
       document.dispatchEvent(new Event('deposit-current-rates-ready'));
       populateFilters();
-      render();
-      initR1AnalyticsMatrixIntegration();
+      if (state.activeView === "analytics") initR1AnalyticsMatrixIntegration();
     } catch (err) {
       R1.error = String(err?.message || err);
       window.DepositCurrentRates = Object.freeze({rows:[], loaded:false, error:R1.error});
@@ -1123,5 +1129,6 @@ function filterSupersededBaseRateRowsV20261119(rows) {
     }
   }
 
+  document.addEventListener("deposit-view-change", init);
   document.addEventListener("DOMContentLoaded", init);
 })();

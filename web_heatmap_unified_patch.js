@@ -589,6 +589,11 @@
 
   function renderUnified() {
     configureControls();
+    const pendingSummary=q('#heatmapSummary');
+    if (!R1.loaded && q('#heatmapProductFilter')?.value !== 'campaign') {
+      if(pendingSummary)pendingSummary.textContent=R1.error ? '通常金利を取得できません。画面を選び直して再試行してください。' : '通常金利を読み込み中…';
+      return;
+    }
     if (typeof renderJapanTileMap === "function") renderJapanTileMap();
     const mapSvg = q("#japanHeatmap");
     if (mapSvg && !mapSvg.querySelector(".prefecture-label-layer") && typeof buildPrefectureMapLabels === "function") {
@@ -942,30 +947,33 @@
     if (document.body) observer.observe(document.body, { childList: true, subtree: true });
     window.setTimeout(() => observer.disconnect(), 5000);
 
+    document.addEventListener('deposit-view-change', activate);
+    if (state.activeView === 'heatmap') activate();
+  }
+  let loading;
+  async function activate() {
+    if (state.activeView !== 'heatmap') return;
+    if (R1.loaded) { renderUnifiedSafe(); return; }
+    if (loading) return loading;
+    loading = loadRates();
+    try { await loading; } finally { loading = null; }
+  }
+  async function loadRates() {
     try {
-      const response = await fetch(R1_CURRENT_URL, { cache: "no-store" });
-      if (!response.ok) throw new Error(`current_default_ranking.json: HTTP ${response.status}`);
-      const json = await response.json();
-      R1.rows = extractR1Rows(json);
-      R1.error = R1.rows.length ? "" : "current_default_ranking.json に読み取り可能な明細配列がありません。";
-    } catch (error) {
-      R1.error = String(error?.message || error);
-    }
-
-    try {
-      const response = await fetch(R1_HISTORY_URL, { cache: "no-store" });
-      if (!response.ok) throw new Error(`base_rate_history.json: HTTP ${response.status}`);
-      const json = await window.DepositHistory.read(response);
-      R1.historyRows = extractR1Rows(json);
+      [R1.rows, R1.historyRows] = await Promise.all([window.DepositData.current(), ensureBaseRateView()]);
       R1.historyReady = true;
-      R1.historyError = R1.historyRows.length ? "" : "base_rate_history.json に読み取り可能な明細配列がありません。";
+      R1.error = R1.historyError = '';
     } catch (error) {
+      R1.error = R1.historyError = String(error.message || error);
       R1.historyReady = false;
-      R1.historyError = String(error?.message || error);
+      const summary=q('#heatmapSummary');
+      if(summary)summary.textContent='通常金利を取得できません。画面を選び直して再試行してください。';
+      return;
     }
 
     R1.loaded = true;
-    logR1Diagnostics();
+    // Diagnostics are opt-in to avoid extra full scans on every activation.
+    if (new URLSearchParams(location.search).has("debugRates")) logR1Diagnostics();
 
     installOverrides();
     configureControls(appUiReady());

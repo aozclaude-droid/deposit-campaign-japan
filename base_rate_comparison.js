@@ -78,10 +78,19 @@
       if (!groups.has(key)) groups.set(key,[]);
       groups.get(key).push(r);
     }
+    const standardGroups=new Map();
+    if (options.standardRows) {
+      for (const r of withoutSuperseded(options.standardRows.filter(r=>active(r,today)))) {
+        if (!active(r,today) || !standard(r) || (kind==="ordinary" ? !ordinary(r) : !fixed(r) || !matchesTerm(r,term))) continue;
+        const key=text(r.institution_name);
+        if (!standardGroups.has(key)) standardGroups.set(key,[]);
+        standardGroups.get(key).push(r);
+      }
+    }
     const result=[];
     for (const rs of groups.values()) {
       const variants=latestVariants(rs);
-      const stds=options.standardRows ? latestVariants(withoutSuperseded(options.standardRows.filter(r=>active(r,today))).filter(r=>text(r.institution_name)===text(rs[0].institution_name) && active(r,today) && standard(r) && (kind==="ordinary"?ordinary(r):fixed(r)&&matchesTerm(r,term)))) : variants.filter(standard);
+      const stds=options.standardRows ? latestVariants(standardGroups.get(text(rs[0].institution_name)) || []) : variants.filter(standard);
       const newest=stds.reduce((d,r)=>snapshotDate(r)>d?snapshotDate(r):d,"");
       const std=stds.filter(r=>snapshotDate(r)===newest).sort((a,b)=>amountScore(a)-amountScore(b) || Number(b.rate_percent)-Number(a.rate_percent))[0] || null;
       // A current, independently checked condition remains valid even if the

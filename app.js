@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.04.6";
+const APP_VERSION = "2026.12.05.1";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -55,6 +55,15 @@ function canonicalRegion(region, prefecture) {
 }
 const DATA_URL = "campaign_all.json?v=20261204-6";
 const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-5";
+let baseRateViewPromise;
+function ensureBaseRateView() {
+  if (!baseRateViewPromise) baseRateViewPromise = window.DepositData.historyView().then(rows => {
+    state.baseRateHistory = filterSupersededBaseRateRowsV20261119(rows);
+    document.dispatchEvent(new Event('deposit-base-view-ready'));
+    return state.baseRateHistory;
+  }).catch(error => { baseRateViewPromise = null; throw error; });
+  return baseRateViewPromise;
+}
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-04",
   "label": "2026年12月4日 全国の公式終了告知を反映",
@@ -281,6 +290,8 @@ function setActiveView(view, options = {}) {
     }
   }
 
+  document.dispatchEvent(new CustomEvent('deposit-view-change', {detail:{view:nextView}}));
+  if (nextView !== "timeline") ensureBaseRateView().catch(error => showWarning(`通常金利データを読み込めません。再度画面を選択してください。${error.message}`));
   if (scroll) {
     window.requestAnimationFrame(() => {
       $("#workspaceTabsShell")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1278,19 +1289,16 @@ function renderMetadataHistory() {
 
 async function loadData() {
   try {
-    const [response,baseHistoryResponse,eventsResponse] = await Promise.all([
-      fetch(DATA_URL, { cache: "no-store" }),
-      fetch(BASE_RATE_HISTORY_URL, { cache: "no-store" }),
-      fetch("r1_data/ordinary_campaign_events.json?v=20261120-4", { cache: "no-store" })
+    const [response,eventsResponse] = await Promise.all([
+      fetch(DATA_URL, { cache: "no-cache" }),
+      fetch("r1_data/ordinary_campaign_events.json?v=20261120-4", { cache: "no-cache" })
     ]);
     if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
     if (!eventsResponse.ok) throw new Error("普通預金キャンペーン情報を読み込めません");
-    if (!baseHistoryResponse.ok) throw new Error(`base_rate_history.json: HTTP ${baseHistoryResponse.status} ${baseHistoryResponse.statusText}`);
     let payload;
     try {
       payload = await response.json();
-      const baseHistoryPayload = await window.DepositHistory.read(baseHistoryResponse);
-      state.baseRateHistory = filterSupersededBaseRateRowsV20261119(Array.isArray(baseHistoryPayload) ? baseHistoryPayload : (baseHistoryPayload.records || []));
+
     }
     catch (error) { throw new Error(`JSONの解析に失敗しました: ${error.message}`); }
     if (!payload || !Array.isArray(payload.records)) throw new Error("JSONに records 配列がありません。");
