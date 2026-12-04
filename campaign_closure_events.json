@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "version": 1,
+    "version": 2,
     "updated_at": "2026-12-04",
-    "program_count": 6,
-    "institution_count": 7,
+    "program_count": 30,
+    "institution_count": 26,
     "notes": [
       "実際の終了日は当初予定日と別に保存。将来の再取得でも同一募集期間の早期終了を元の予定日へ戻さない。"
     ]
@@ -148,6 +148,512 @@
       "actualDays": 61,
       "plannedDays": 122,
       "daysEarly": 61
+    },
+    {
+      "id": "ashikaga_app",
+      "banks": [
+        "足利銀行"
+      ],
+      "name": "めぶきフィナンシャルグループ創立10周年記念定期預金キャンペーン 足利銀行アプリ限定",
+      "indices": [
+        15594
+      ],
+      "start": "2026-10-01",
+      "actualEnd": "2026-11-13",
+      "plannedEnd": "2027-01-31",
+      "sourceEnd": "https://www.ashikagabank.co.jp/oshirase/o_836.html",
+      "sourceStart": "https://www.ashikagabank.co.jp/campaign/c_411.html",
+      "announced": "2026-11-16",
+      "reason": "金利環境の変化に伴うアプリ限定受付の終了。窓口プランは継続",
+      "source_sha256": "1f71c96ab84321ff494fa2095528b084385653a4978dbd12fcd33d9c69b54a5b",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "sanshin_smile_plus",
+      "banks": [
+        "三条信用金庫"
+      ],
+      "name": "特別金利定期預金「スマイルplus」",
+      "indices": [
+        18633,
+        18634,
+        18635
+      ],
+      "start": "2026-09-01",
+      "actualEnd": "2026-11-27",
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "sourceStart": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "announced": "2026-11-27",
+      "reason": "募集上限到達による終了",
+      "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "sanshin_smile",
+      "banks": [
+        "三条信用金庫"
+      ],
+      "name": "特別金利定期預金「スマイル」2026aw",
+      "indices": [
+        18636,
+        18637,
+        18638
+      ],
+      "start": "2026-09-01",
+      "actualEnd": "2026-11-27",
+      "plannedEnd": "2027-03-31",
+      "sourceEnd": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "sourceStart": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "announced": "2026-11-27",
+      "reason": "募集上限到達による終了",
+      "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "sawayaka_thanks",
+      "banks": [
+        "さわやか信用金庫"
+      ],
+      "name": "100周年記念定期預金「アニバーサリー100」 感謝",
+      "indices": [
+        9015
+      ],
+      "start": "2026-09-15",
+      "actualEnd": "2026-11-13",
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+      "sourceStart": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+      "announced": null,
+      "reason": "感謝コースの販売枠100億円到達",
+      "source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "sawayaka_future",
+      "banks": [
+        "さわやか信用金庫"
+      ],
+      "name": "100周年記念定期預金「アニバーサリー100」 未来",
+      "indices": [
+        9016
+      ],
+      "start": "2026-09-15",
+      "actualEnd": "2026-11-09",
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+      "sourceStart": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+      "announced": null,
+      "reason": "未来コースの販売枠200億円到達",
+      "source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "kanagawa_premium",
+      "banks": [
+        "かながわ信用金庫"
+      ],
+      "name": "かなしんプレミアム定期預金",
+      "indices": [
+        16775
+      ],
+      "start": "2026-10-01",
+      "actualEnd": "2026-10-23",
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://www.shinkin.co.jp/kanagawa/news/2026/20261023_1.pdf",
+      "sourceStart": "https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
+      "announced": "2026-10-23",
+      "reason": "募集上限到達による終了",
+      "source_sha256": "f5c00477904159fb5e7b03d4dc55c9c45ce71397e918b4992cb4ce2caf4d6adb",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "fukuoka8",
+      "banks": [
+        "福岡県信用組合"
+      ],
+      "name": "合併８周年記念定期預金",
+      "indices": [
+        2338
+      ],
+      "start": "2026-09-01",
+      "actualEnd": "2026-11-06",
+      "plannedEnd": "2026-12-17",
+      "sourceEnd": "https://kenshin-f.jp/wordpress/wp-content/uploads/2026/10/ea0549453f36c27170820047553d3ef9.pdf",
+      "sourceStart": "https://kenshin-f.jp/deposit/lineup/",
+      "announced": "2026-10-30",
+      "reason": "募集80億円到達見込みによる終了",
+      "source_sha256": "2a65e481d318d5118d4273aa14ece3a363bf8bed111db4bc3619ebca9c27f1a8",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "io_power_plus",
+      "banks": [
+        "イオ信用組合"
+      ],
+      "name": "イオ信用組合 イオ・パワープラス",
+      "indices": [
+        11065,
+        11066
+      ],
+      "start": "2026-02-02",
+      "actualEnd": "2026-08-31",
+      "plannedEnd": null,
+      "sourceEnd": "https://www.io-shin.com/news/20260831.html",
+      "sourceStart": "https://www.io-shin.com/deposit/iopowerplus.html",
+      "announced": "2026-08-31",
+      "reason": "公式が商品の取扱終了を告知。終了理由は記載なし",
+      "source_sha256": "105073cc8018edaaf93fedbe75288866c3a3c4d96054193695dc90dbc222b251",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "io_minori",
+      "banks": [
+        "イオ信用組合"
+      ],
+      "name": "イオ信用組合 金利ステップアップ型定期預金 みのり",
+      "indices": [
+        11086,
+        11087,
+        11088
+      ],
+      "start": "2026-07-01",
+      "actualEnd": "2026-12-01",
+      "plannedEnd": null,
+      "sourceEnd": "https://www.io-shin.com/news/20261130_2.html",
+      "sourceStart": "",
+      "announced": "2026-11-30",
+      "reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+      "source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "ehime_mikan",
+      "banks": [
+        "愛媛銀行"
+      ],
+      "name": "ＨａｎｄｙＢａｎｋ限定みかん定期預金",
+      "indices": [
+        4398,
+        18680
+      ],
+      "start": "2026-10-20",
+      "actualEnd": "2026-11-19",
+      "plannedEnd": "2027-09-30",
+      "sourceEnd": "https://www.himegin.co.jp/news/20261118_1.html",
+      "sourceStart": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+      "announced": "2026-11-18",
+      "reason": "募集6億円（300口）到達見込みによる終了",
+      "source_sha256": "8438a7397092d8c530c4141e4d050400f0c5e065fa453804156ba943fc3e0b08",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "hamamatsu_iv",
+      "banks": [
+        "浜松いわた信用金庫"
+      ],
+      "name": "プレミアム金利定期預金Ⅳ",
+      "indices": [
+        16981,
+        16982
+      ],
+      "start": "2026-11-02",
+      "actualEnd": null,
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "sourceStart": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "announced": null,
+      "reason": "公式に取扱終了を明記。実際の終了日は公表されていないため推測しない",
+      "source_sha256": "1f9061f861235ed95c3cacab9886349046bc63918fdfc3dcd18b9dc345f2b9de",
+      "closedBy": "2026-12-04",
+      "classification": "CLOSED_DATE_UNPUBLISHED"
+    },
+    {
+      "id": "shizuchu100",
+      "banks": [
+        "静岡中央銀行"
+      ],
+      "name": "100周年記念定期預金",
+      "indices": [
+        12768,
+        12769,
+        12774,
+        12775
+      ],
+      "start": "2026-10-13",
+      "actualEnd": null,
+      "plannedEnd": "2026-12-30",
+      "sourceEnd": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "sourceStart": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+      "announced": null,
+      "reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+      "source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+      "closedBy": "2026-12-04",
+      "classification": "CLOSED_DATE_UNPUBLISHED"
+    },
+    {
+      "id": "ehime_summer",
+      "banks": [
+        "愛媛銀行"
+      ],
+      "name": "夏のお引越しキャンペーン定期預金 2026",
+      "indices": [
+        4205,
+        4206,
+        4207,
+        4210,
+        4211,
+        4212
+      ],
+      "start": "2026-07-27",
+      "actualEnd": "2026-10-16",
+      "plannedEnd": "2026-10-30",
+      "sourceEnd": "https://www.himegin.co.jp/news/20261015_1.html",
+      "sourceStart": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+      "announced": "2026-10-15",
+      "reason": "増額後の募集300億円到達見込みによる終了",
+      "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "ehime_jennifer",
+      "banks": [
+        "愛媛銀行"
+      ],
+      "name": "ジェニファー&ハヤト応援定期預金",
+      "indices": [
+        4201
+      ],
+      "start": "2026-06-10",
+      "actualEnd": "2026-08-20",
+      "plannedEnd": "2026-09-30",
+      "sourceEnd": "https://www.himegin.co.jp/news/20260817_3.html",
+      "sourceStart": "https://www.himegin.co.jp/news/20260604_1.html",
+      "announced": "2026-08-17",
+      "reason": "募集50億円到達見込みによるアプリ商品の終了",
+      "source_sha256": "7cde75da83668029cf7de8a1bcea6c98dc35e3e216d9dcf1edc335f02441caec",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "okashin_premium3",
+      "banks": [
+        "岡崎信用金庫"
+      ],
+      "name": "おかしんプレミアム定期預金3(ネット支店専用)",
+      "indices": [
+        11991
+      ],
+      "start": "2026-02-02",
+      "actualEnd": "2026-03-13",
+      "plannedEnd": "2026-04-30",
+      "sourceEnd": "https://www.okashin.co.jp/internetstore/pdf/20260313_info_it.pdf",
+      "sourceStart": "",
+      "announced": "2026-03-13",
+      "reason": "募集50億円到達。23時59分に受付終了",
+      "source_sha256": "d83b59574f46b1a3a13e887676c098dcf74a1da00ffca6ebe49c1e9b23729a0e",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "kirayaka_thanks",
+      "banks": [
+        "きらやか銀行"
+      ],
+      "name": "きらやか銀行 20周年記念 おかげさま定期預金",
+      "indices": [
+        3178
+      ],
+      "start": "2026-05-07",
+      "actualEnd": "2026-06-19",
+      "plannedEnd": "2026-06-30",
+      "sourceEnd": "https://www.kirayaka.co.jp/cms/view.php?no=20260617235718",
+      "sourceStart": "https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
+      "announced": "2026-06-17",
+      "reason": "募集上限到達による終了",
+      "source_sha256": "00938b52a3c45af6b627e7d6c33f0c751fab20ddec059835b7e7570cd5c69e07",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "ichii_thanks",
+      "banks": [
+        "いちい信用金庫"
+      ],
+      "name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
+      "indices": [
+        11663,
+        11664,
+        11665,
+        11666,
+        11667,
+        11668
+      ],
+      "start": "2026-04-27",
+      "actualEnd": "2026-08-24",
+      "plannedEnd": "2026-09-30",
+      "sourceEnd": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "sourceStart": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "announced": "2026-08-24",
+      "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "osaka_sukkyanen",
+      "banks": [
+        "大阪信用金庫"
+      ],
+      "name": "大阪信用金庫 すっきゃねん",
+      "indices": [
+        6462,
+        6463
+      ],
+      "start": "2026-01-30",
+      "actualEnd": "2026-03-16",
+      "plannedEnd": "2026-03-31",
+      "sourceEnd": "https://www.osaka-shinkin.co.jp/pdf/imp_news/2026/20260313_news2.pdf",
+      "sourceStart": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+      "announced": "2026-03-13",
+      "reason": "募集1000億円到達による終了",
+      "source_sha256": "efdbc9fba9ef10d2dd53ed31a4dd3bdfd83fcd1d7d5d48cc2d7f3110620f10db",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "77_plan_b",
+      "banks": [
+        "七十七銀行"
+      ],
+      "name": "＜七十七＞「実りの秋！」定期預金金利アップキャンペーン",
+      "indices": [
+        3133,
+        3135
+      ],
+      "start": "2026-09-07",
+      "actualEnd": "2026-09-14",
+      "plannedEnd": "2026-10-30",
+      "sourceEnd": "https://www.77bank.co.jp/pdf/newsrelease/2026/26091401_cp.pdf",
+      "sourceStart": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+      "announced": "2026-09-14",
+      "reason": "プランBのみ募集200億円到達。新規資金プランAは継続",
+      "source_sha256": "171283cf243b5f3f99f3e1cbe16ac3eb7ce908c5d88991e4eab48136a85a0a7a",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "tsuyama_sakura",
+      "banks": [
+        "津山信用金庫"
+      ],
+      "name": "さくら会会員様専用 定期預金キャンペーン",
+      "indices": [
+        451
+      ],
+      "start": "2026-03-02",
+      "actualEnd": "2026-09-30",
+      "plannedEnd": "2026-10-30",
+      "sourceEnd": "https://www.shinkin.co.jp/tsuyama/_news/contents/21223/sakurakai.pdf",
+      "sourceStart": "https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
+      "announced": "2026-09-30",
+      "reason": "さくら会会員専用商品の受付終了。10月開始の別キャンペーンは対象外",
+      "source_sha256": "521ddeb15a7627d843c2256b1e26d074c0b5c0d8a681641eb44010968e32b101",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "aozora_gift_summer",
+      "banks": [
+        "あおぞら銀行"
+      ],
+      "name": "あおぞら銀行 口座開設 BANK The Giftスペシャル定期",
+      "indices": [
+        8853
+      ],
+      "start": "2026-06-16",
+      "actualEnd": "2026-09-03",
+      "plannedEnd": "2026-10-30",
+      "sourceEnd": "https://www.aozorabank.co.jp/bank/products/lp/special/post-08.html",
+      "sourceStart": "https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
+      "announced": null,
+      "reason": "募集800億円到達。口座開設期限9月30日と当初預入期限10月30日を区別",
+      "source_sha256": "312bb9688109f765f55972efc95261a3f6e567fe6efd702f32692e513c54aad5",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "shizugin_ultra_summer",
+      "banks": [
+        "静岡銀行"
+      ],
+      "name": "静岡銀行 インターネット支店ウルトラ金利定期預金",
+      "indices": [
+        12841,
+        12842
+      ],
+      "start": "2026-04-20",
+      "actualEnd": "2026-09-15",
+      "plannedEnd": "2026-09-30",
+      "sourceEnd": "https://shizugin.net/important-info/20260914_HJp/",
+      "sourceStart": "",
+      "announced": "2026-09-14",
+      "reason": "募集上限到達見込みによる受付終了。9月15日23時59分",
+      "source_sha256": "ad3d036eff5652601ea77dda33d4451ae765c9a72f6d6e2594107ff0ec913cc1",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "ja_matsuyama_first",
+      "banks": [
+        "JA松山市"
+      ],
+      "name": "はじめまして定期貯金2026",
+      "indices": [
+        3774,
+        16757
+      ],
+      "start": "2026-09-07",
+      "actualEnd": "2026-10-16",
+      "plannedEnd": "2026-10-30",
+      "sourceEnd": "https://www.ja-matsuyama.or.jp/news/%e3%80%90%e3%81%af%e3%81%98%e3%82%81%e3%81%be%e3%81%97%e3%81%a6%e5%ae%9a%e6%9c%9f%e8%b2%af%e9%87%91%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%e3%80%91%e8%b2%a9%e5%a3%b2%e7%b5%82%e4%ba%86/",
+      "sourceStart": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+      "announced": "2026-10-16",
+      "reason": "公式が販売終了を告知。募集上限到達の理由は明記なし",
+      "source_sha256": "ad406b958a1c9202094e67cf347f38262c5e307a7b101344fae58143a0d27903",
+      "closedBy": null,
+      "classification": "RECRUITMENT_CLOSED"
+    },
+    {
+      "id": "kyoto_summer_period",
+      "banks": [
+        "京都信用金庫"
+      ],
+      "name": "2026 SUMMER 特別金利定期預金",
+      "indices": [
+        13905
+      ],
+      "start": "",
+      "actualEnd": null,
+      "plannedEnd": "2026-09-30",
+      "sourceEnd": "https://www.kyoto-shinkin.co.jp/whatsnew/pdf2026/20260713-1.pdf",
+      "sourceStart": "https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html",
+      "announced": "2026-07-13",
+      "reason": "公式の2026 SUMMER募集期間7月13日〜9月30日を照合。早期終了と断定せず募集期間経過として整理",
+      "source_sha256": "ac72cb8a2f7a9bd070445c7b4183d54ab5fcfd7bc2eb588493d7d861cbe81561",
+      "closedBy": "2026-12-04",
+      "classification": "SCHEDULED_PERIOD_EXPIRED"
     }
   ]
 }

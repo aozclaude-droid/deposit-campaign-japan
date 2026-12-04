@@ -670,7 +670,7 @@ function institutionDetailRenderTimeline(campaigns) {
       if (!end) classes.push("open-ended");
       if (anomaly) classes.push("date-anomaly");
       const rates = [...new Set(group.rows.map((row) => row.interest_rate).filter(Boolean))];
-      const title = `${group.campaign} / ${group.start || "開始日不明"}～${group.end || "終了日未設定"}${rates.length ? ` / ${rates.slice(0, 4).join("・")}` : ""}`;
+      const title = `${group.campaign} / ${group.start || "開始日不明"}～${group.rows.some(r=>r.campaign_end_date_basis==='ACTUAL_DATE_UNPUBLISHED') ? "実終了日未公表（バーは終了確認日までの上限）" : group.end || "終了日未設定"}${rates.length ? ` / ${rates.slice(0, 4).join("・")}` : ""}`;
       bar = `<button type="button" class="${classes.join(" ")}" style="left:${left.toFixed(4)}%;width:${width.toFixed(4)}%" data-campaign-key="${esc(group.key)}" title="${esc(title)}" aria-label="${esc(title)}">${anomaly ? "" : esc(group.campaign)}</button>`;
     }
     html.push(`<div class="gantt-row" data-campaign-key="${esc(group.key)}"><div class="gantt-label" title="${esc(group.campaign)}">${esc(group.campaign)} <span class="muted">${esc(group.productType)}</span></div><div class="timeline" style="width:${chartWidth}px">${bar}</div></div>`);

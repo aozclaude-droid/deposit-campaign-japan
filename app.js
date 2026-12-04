@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.04.5";
+const APP_VERSION = "2026.12.04.6";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -53,55 +53,99 @@ const REGION_ALIASES = new Map([
 function canonicalRegion(region, prefecture) {
   return PREFECTURE_REGION.get(text(prefecture).trim()) || REGION_ALIASES.get(text(region).trim()) || text(region).trim();
 }
-const DATA_URL = "campaign_all.json?v=20261204-5";
+const DATA_URL = "campaign_all.json?v=20261204-6";
 const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-5";
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-04",
-  "label": "2026年12月4日 早期終了6企画の予定日・実終了日を反映",
+  "label": "2026年12月4日 全国の公式終了告知を反映",
   "expectedTotalRecords": 19113,
-  "addedStartIndex": 19107,
-  "addedCount": 3,
-  "updatedCount": 18,
+  "addedStartIndex": 19110,
+  "addedCount": 0,
+  "updatedCount": 50,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 3,
   "ordinaryBaseAddedCount": 0,
   "baseHistoryTotalCount": 45113,
-  "reviewedInstitutionCount": 7,
+  "reviewedInstitutionCount": 19,
   "withheldInstitutionCount": 0,
-  "segmentLabel": "募集額到達による早期終了",
-  "segmentMetricLabel": "公式発表を照合した金融機関",
-  "primaryMetricLabel": "当初予定と実終了を分離",
-  "leadText": "募集額到達・到達見込みによる早期終了6企画を公式発表で照合。当初予定日を履歴に残して実終了日を反映しました。",
-  "compactText": "既存18明細の終了情報を更新し、未収録3明細を履歴に追加。新しい開催中キャンペーンの追加ではありません。",
+  "segmentLabel": "全国の募集終了告知",
+  "segmentMetricLabel": "終了情報を反映した金融機関",
+  "primaryMetricLabel": "当初予定と実終了を区別",
+  "leadText": "公式サイトを全国照査し、19先・24商品群の終了情報を反映。当初予定日と更新前の値を履歴に残しました。",
+  "compactText": "既存50明細を更新。開催中扱いの25明細を終了済みに修正。うち1明細は募集期間経過で、早期終了と断定していません。実終了日未公表の情報は確認日と区別します。",
   "featuredInstitutions": [
-    "山口銀行",
-    "もみじ銀行",
-    "北九州銀行",
-    "西京銀行",
-    "auじぶん銀行",
-    "日新信用金庫",
-    "沖縄海邦銀行"
+    "JA松山市",
+    "あおぞら銀行",
+    "いちい信用金庫",
+    "かながわ信用金庫",
+    "きらやか銀行",
+    "さわやか信用金庫",
+    "イオ信用組合",
+    "七十七銀行",
+    "三条信用金庫",
+    "京都信用金庫",
+    "大阪信用金庫",
+    "岡崎信用金庫",
+    "愛媛銀行",
+    "津山信用金庫",
+    "浜松いわた信用金庫",
+    "福岡県信用組合",
+    "足利銀行",
+    "静岡中央銀行",
+    "静岡銀行"
   ],
   "ordinaryAddedInstitutions": [],
   "updatedRecordKeys": [
-    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%（税引前）[税引後1.434%]␟【特約金利（当初預入期間）】※1年は「当行グループ会社を除く他金融機関からの預け替え資金」のみお取扱い可能です。※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
-    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%（税引前）[税引後1.593%]␟【特約金利（当初預入期間）】※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
-    "山口銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%（税引前）[税引後1.753%]␟【特約金利（当初預入期間）】※特約金利の適用は、預入日からの初回満期日までとします。※自動継続日以降は、継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率とします。※なお、預入金額が1,000万円以上で、かつ単利型の場合は、自由金利型定期預金の店頭表示利率を適用します。␟https://www.yamaguchibank.co.jp/personal/campaign/",
-    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟年1.8%（税引前） [税引後1.434%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟年2.0%（税引前） [税引後1.593%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "山口銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟年2.2%（税引前） [税引後1.753%]␟預け替え資金の場合。特約金利の適用は、預入日から初回満期日までとします。␟https://www.yamaguchibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%（税引前）[税引後1.434%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
-    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%（税引前）[税引後1.593%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
-    "もみじ銀行␟YMFG設立20周年感謝　キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%（税引前）[税引後1.753%]␟特約金利（当初預入期間）。特約金利の適用は預入日からの初回満期日まで。自動継続日以降は継続日の同一預入期間に係る「スーパー定期」、「スーパー定期300」の店頭表示利率を適用（預入金額1,000万円以上かつ単利型の場合は自由金利型定期預金の店頭表示利率）。␟https://www.momijibank.co.jp/personal/campaign/",
-    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟1年␟年１．８％（税引前） [税引後１．４３４％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟3年␟年２．０％（税引前） [税引後１．５９３％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "もみじ銀行␟ＹＭＦＧ設立２０周年感謝 キャンペーン定期預金 （スーパー定期）␟2026-10-02␟2026-10-16␟5年␟年２．２％（税引前） [税引後１．７５３％]␟預入原資が当行グループを除く他金融機関からの預け替え資金（預け替え資金）の場合。特約金利（当初預入期間）␟https://www.momijibank.co.jp/personal/campaign/20anniversary/pdf/manual.pdf",
-    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟1年␟1.8%␟当初預入期間の特約金利（税引前年1.8%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟3年␟2.0%␟当初預入期間の特約金利（税引前年2.0%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-    "北九州銀行␟YMFG設立20周年感謝キャンペーン定期預金␟2026-10-02␟2026-10-16␟5年␟2.2%␟当初預入期間の特約金利（税引前年2.2%）。満期日以後は同一預入期間の「スーパー定期」または「スーパー定期300」の店頭表示金利を適用。␟https://www.kitakyushubank.co.jp/portal/news/assets_news/news_20261002_9.pdf",
-    "西京銀行␟プラチナ定期預金␟2026-10-01␟2026-10-28␟10年␟年3.00%␟税引前年3.00%（税引後年2.390%）。半年複利。初回満期日前に解約された場合は当行所定の中途解約利率を適用。␟https://www.saikyobank.co.jp/personal/campaign/platinum/inc/img_02.jpg",
-    "auじぶん銀行␟auじぶん銀行 春の3ヶ月もの円定期預金キャンペーン␟2026-03-02␟2026-04-15␟3か月␟1.00％␟␟https://www.jibunbank.co.jp/campaign/2026/20260302_yen_deposit/",
-    "日新信用金庫␟日新信用金庫 夏の特別定期預金（ナツトク）2026␟2026-06-01␟2026-07-31␟1年␟1.00％␟␟https://www.nisshin-shinkin.co.jp/kojin/campaign-natsutoku_1.html"
+    "足利銀行␟めぶきフィナンシャルグループ創立10周年記念定期預金キャンペーン 足利銀行アプリ限定␟2026-10-01␟2026-11-13␟1年␟年0.7％（税引後年0.55％）␟足利銀行アプリより、定期預金（10万円以上）を新たにお申込みいただくと初回満期日まで特別金利年0.7％（税引後年0.55％）を適用。満期日以降は継続時点のスーパー定期または大口定期の店頭表示金利が適用されます。␟https://www.ashikagabank.co.jp/campaign/c_411.html",
+    "三条信用金庫␟特別金利定期預金「スマイルplus」␟2026-09-01␟2026-11-27␟1年␟年0.9％␟税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "三条信用金庫␟特別金利定期預金「スマイルplus」␟2026-09-01␟2026-11-27␟3年␟年1.2％␟税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "三条信用金庫␟特別金利定期預金「スマイルplus」␟2026-09-01␟2026-11-27␟5年␟年1.4％␟税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "三条信用金庫␟特別金利定期預金「スマイル」2026aw␟2026-09-01␟2026-11-27␟1年␟年0.85％␟税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "三条信用金庫␟特別金利定期預金「スマイル」2026aw␟2026-09-01␟2026-11-27␟3年␟年1％␟税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "三条信用金庫␟特別金利定期預金「スマイル」2026aw␟2026-09-01␟2026-11-27␟5年␟年1.25％␟税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。␟https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+    "さわやか信用金庫␟100周年記念定期預金「アニバーサリー100」 感謝␟2026-09-15␟2026-11-13␟1年␟年1.00%（税引後 年0.796%）␟固定金利（下記適用金利を初回満期日まで適用します。） 本商品の金利適用期間は、初回満期日までとなります。以後１年毎の自動継続日には、預入金額に応じた１年ものの店頭表示金利を適用します。␟https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+    "さわやか信用金庫␟100周年記念定期預金「アニバーサリー100」 未来␟2026-09-15␟2026-11-09␟1年␟年1.30%（税引後 年1.035%）␟固定金利（下記適用金利を初回満期日まで適用します。） 本商品の金利適用期間は、初回満期日までとなります。以後１年毎の自動継続日には、預入金額に応じた１年ものの店頭表示金利を適用します。␟https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+    "かながわ信用金庫␟かなしんプレミアム定期預金␟2026-10-01␟2026-10-23␟1年␟年1.80％␟固定金利。初回1年間のみ。新規資金限定␟https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
+    "福岡県信用組合␟合併８周年記念定期預金␟2026-09-01␟2026-11-06␟1年␟1.2%␟特別金利 1.2%␟https://kenshin-f.jp/deposit/lineup/",
+    "イオ信用組合␟イオ信用組合 イオ・パワープラス␟2026-02-02␟2026-08-31␟3年␟年1.60％␟新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続␟https://www.io-shin.com/deposit/iopowerplus.html",
+    "イオ信用組合␟イオ信用組合 イオ・パワープラス␟2026-02-02␟2026-08-31␟5年␟年1.80％␟新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続␟https://www.io-shin.com/deposit/iopowerplus.html",
+    "イオ信用組合␟イオ信用組合 金利ステップアップ型定期預金 みのり␟2026-07-01␟2026-12-01␟1年目␟1.50％␟␟",
+    "イオ信用組合␟イオ信用組合 金利ステップアップ型定期預金 みのり␟2026-07-01␟2026-12-01␟2年目␟1.70％␟␟",
+    "イオ信用組合␟イオ信用組合 金利ステップアップ型定期預金 みのり␟2026-07-01␟2026-12-01␟3年目␟2.00％␟␟",
+    "愛媛銀行␟ＨａｎｄｙＢａｎｋ限定みかん定期預金␟2026-10-20␟2026-11-19␟3年␟お預け入れ時のスーパー定期店頭表示金利に、年０．５０％（税引前）上乗せした利率␟初回満期日まで適用。初回満期日以降は、ひめぎんアプリスーパー定期として自動継続し、継続時におけるスーパー定期の店頭表示金利を適用。␟https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+    "愛媛銀行␟HandyBank限定みかん定期預金␟2026-10-20␟2026-11-19␟3年␟店頭表示金利＋年0.5％＝年1.35％（2026-12-03照合）␟税引前年率。店頭表示金利＋年0.5％。公式2頁の3年半年複利、初回スーパー定期＋0.5％を照合。年1回1万円相当柑橘ギフト計3回は非金利特典で利率に足さない。総募集6億円、自動継続後通常アプリ定期。␟https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+    "浜松いわた信用金庫␟プレミアム金利定期預金Ⅳ␟2026-11-02␟2026-12-04␟1年␟年1.200％␟初回満期日まで␟https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+    "浜松いわた信用金庫␟プレミアム金利定期預金Ⅳ␟2026-11-02␟2026-12-04␟3年␟年1.500％␟初回満期日まで␟https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+    "静岡中央銀行␟100周年記念定期預金␟2026-10-13␟2026-12-04␟1年␟年1.6%␟特別金利（初回満期日まで適用）。税引後年1.275%␟https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+    "静岡中央銀行␟100周年記念定期預金␟2026-10-13␟2026-12-04␟3年␟年1.8%␟特別金利（初回満期日まで適用）。税引後年1.434%␟https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+    "静岡中央銀行␟しずちゅう 100周年記念定期預金␟2026-10-13␟2026-12-04␟1年␟年1.6％（税引後 年1.275％）␟初回満期日までは上記金利を適用します。自動継続後の金利は、特別金利が適用されず、自動継続時における「スーパー定期（期間1年・3年）」の店頭表示金利が適用されます。␟https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+    "静岡中央銀行␟しずちゅう 100周年記念定期預金␟2026-10-13␟2026-12-04␟3年␟年1.8％（税引後 年1.434％）␟初回満期日までは上記金利を適用します。自動継続後の金利は、特別金利が適用されず、自動継続時における「スーパー定期（期間1年・3年）」の店頭表示金利が適用されます。␟https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+    "愛媛銀行␟夏のお引越しキャンペーン定期預金 2026␟2026-07-27␟2026-10-16␟1年␟年1.0%␟初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用␟https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+    "愛媛銀行␟夏のお引越しキャンペーン定期預金 2026␟2026-07-27␟2026-10-16␟3か月␟年3.0%␟初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用␟https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+    "愛媛銀行␟夏のお引越しキャンペーン定期預金 2026␟2026-07-27␟2026-10-16␟6か月␟年2.0%␟初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用␟https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+    "愛媛銀行␟愛媛銀行 夏のお引越しキャンペーン定期預金2026␟2026-07-27␟2026-10-16␟1年␟年1.00％␟新たな資金␟https://www.himegin.co.jp/",
+    "愛媛銀行␟愛媛銀行 夏のお引越しキャンペーン定期預金2026␟2026-07-27␟2026-10-16␟3か月␟年3.00％␟新たな資金␟https://www.himegin.co.jp/",
+    "愛媛銀行␟愛媛銀行 夏のお引越しキャンペーン定期預金2026␟2026-07-27␟2026-10-16␟6か月␟年2.00％␟新たな資金␟https://www.himegin.co.jp/",
+    "愛媛銀行␟ジェニファー&ハヤト応援定期預金␟2026-06-10␟2026-08-20␟3か月␟年1.000%␟窓口・ATM・IB不可、ひめぎんアプリでのTrustIdiom登録要、四国八十八カ所支店除く␟https://www.himegin.co.jp/news/20260604_1.html",
+    "岡崎信用金庫␟おかしんプレミアム定期預金3(ネット支店専用)␟2026-02-02␟2026-03-13␟3か月␟2.00％␟␟",
+    "きらやか銀行␟きらやか銀行 20周年記念 おかげさま定期預金␟2026-05-07␟2026-06-19␟3か月␟1.50％␟␟https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟1年␟年0.800％␟通常プラン・窓口／ATM␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟1年␟年0.900％␟メンバーズプラン・窓口␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟3年␟年1.000％␟通常プラン・窓口／ATM␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟3年␟年1.100％␟メンバーズプラン・窓口␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟5年␟年1.300％␟通常プラン・窓口／ATM␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "いちい信用金庫␟いちい信用金庫 創立90周年記念特別金利定期預金「感謝」␟2026-04-27␟2026-08-24␟5年␟年1.400％␟メンバーズプラン・窓口␟https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+    "大阪信用金庫␟大阪信用金庫 すっきゃねん␟2026-01-30␟2026-03-16␟1年␟年1.00％␟␟https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+    "大阪信用金庫␟大阪信用金庫 すっきゃねん␟2026-01-30␟2026-03-16␟3年␟年1.20％␟␟https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+    "七十七銀行␟＜七十七＞「実りの秋！」定期預金金利アップキャンペーン␟2026-09-07␟2026-09-14␟1年␟1.200%␟年率・税引前（プランB）␟https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+    "七十七銀行␟＜七十七＞「実りの秋！」定期預金金利アップキャンペーン␟2026-09-07␟2026-09-14␟6ヵ月␟1.000%␟年率・税引前（プランB）␟https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+    "津山信用金庫␟さくら会会員様専用 定期預金キャンペーン␟2026-03-02␟2026-09-30␟1年␟1.00%␟さくら会会員（新規入会者を含む）かつ当金庫年金受給者、新たに当金庫にお預入れいただいた資金（新規資金）␟https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
+    "あおぞら銀行␟あおぞら銀行 口座開設 BANK The Giftスペシャル定期␟2026-06-16␟2026-09-03␟1年␟1.60％␟␟https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
+    "静岡銀行␟静岡銀行 インターネット支店ウルトラ金利定期預金␟2026-04-20␟2026-09-15␟1年␟0.975％←0.80％␟␟",
+    "静岡銀行␟静岡銀行 インターネット支店ウルトラ金利定期預金␟2026-04-20␟2026-09-15␟3年␟1.125％←0.90％␟␟",
+    "JA松山市␟はじめまして定期貯金2026␟2026-09-07␟2026-10-16␟1年␟年1.2％（税引後年0.956％）␟␟https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+    "JA松山市␟はじめまして定期貯金2026␟2026-09-07␟2026-10-16␟1年␟年1.2％␟初回満期日まで。店頭申込限定␟https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+    "京都信用金庫␟2026 SUMMER 特別金利定期預金␟2026-07-13␟2026-09-30␟␟␟␟https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html"
   ]
 };
 let TODAY_ISO = localIso(new Date());
@@ -1083,7 +1127,7 @@ function institutionTypeOptions({ includeOnline = true } = {}) {
   return [...ordered, ...unexpected];
 }
 function normalizeRecord(record, index) {
-  const fields = ["region","prefecture","institution_name","institution_type","product_type","campaign_name","campaign_start_date","rate_effective_from","rate_valid_to","rate_confirmed_from","rate_date_basis","term","interest_rate","applied_rate","standard_rate","maximum_rate","bonus_margin","tax_basis","achievement_state","currency","tiered_rate","amount_band","ranking_rate","rate_condition","eligibility_conditions","deposit_amount","product_url","status","review_notes","source_reviewed_on","maximum_rate_condition","existing_high_rate_reconfirmed","official_offer_end_date","institution_metadata_source","source_sha256","rate_risk_class","requires_investment_purchase","renewal_stage","ranking_eligible","source_document_id","campaign_planned_end_date","campaign_actual_end_date","campaign_end_reason","campaign_end_announcement_date","campaign_end_source_url","campaign_planned_end_source_url","campaign_end_source_sha256","campaign_closure_event_id","campaign_end_verified_on"];
+  const fields = ["region","prefecture","institution_name","institution_type","product_type","campaign_name","campaign_start_date","rate_effective_from","rate_valid_to","rate_confirmed_from","rate_date_basis","term","interest_rate","applied_rate","standard_rate","maximum_rate","bonus_margin","tax_basis","achievement_state","currency","tiered_rate","amount_band","ranking_rate","rate_condition","eligibility_conditions","deposit_amount","product_url","status","review_notes","source_reviewed_on","maximum_rate_condition","existing_high_rate_reconfirmed","official_offer_end_date","institution_metadata_source","source_sha256","rate_risk_class","requires_investment_purchase","renewal_stage","ranking_eligible","source_document_id","campaign_planned_end_date","campaign_actual_end_date","campaign_end_reason","campaign_end_announcement_date","campaign_end_source_url","campaign_planned_end_source_url","campaign_end_source_sha256","campaign_closure_event_id","campaign_end_verified_on","campaign_end_confirmed_closed","campaign_closed_by_date","campaign_end_date_basis"];
   const normalized = { _index: index, history_only:record.history_only === true, preserve_historical_analytics:record.preserve_historical_analytics === true, review_required:record.review_required, record_classification:record.record_classification || "" };
   fields.forEach((f) => { normalized[f] = text(record[f]); });
   // Keep the exact user-confirmed evidence attached to the visible campaign.
@@ -1722,8 +1766,9 @@ function showTooltip(event, group) {
   const entries = [
     ["金融機関名", group.institution], ["都道府県", group.prefecture], ["金融機関種別", group.institutionType],
     ["商品区分", group.productType], ["キャンペーン名", group.campaign], ["開始日", group.start || "不明"],
-    ["終了日（募集・適用）", group.end || "未設定"],
-    ["実際の募集終了日", summarizeUnique(rows.map(r=>r.campaign_actual_end_date)) || "—"],
+    ["終了日（募集・適用）", rows.some(r=>r.campaign_end_date_basis==='ACTUAL_DATE_UNPUBLISHED') ? "実終了日未公表。バーは終了確認日までの上限を表示" : group.end || "未設定"],
+    ["実際の募集終了日", summarizeUnique(rows.map(r=>r.campaign_actual_end_date)) || (rows.some(r=>r.campaign_end_date_basis==='ACTUAL_DATE_UNPUBLISHED') ? "未公表（終了を確認済み）" : "—")],
+    ["終了確認日（実終了日ではありません）", summarizeUnique(rows.map(r=>r.campaign_closed_by_date)) || "—"],
     ["当初募集予定終了日", summarizeUnique(rows.map(r=>r.campaign_planned_end_date)) || "—"],
     ["終了理由", summarizeUnique(rows.map(r=>r.campaign_end_reason)) || "—"], ["年限", summarizeUnique(rows.map((r) => r.term))],
     ["想定満期", summarizeUnique(rows.map((r) => r.estimated_maturity_period || "推定不可"))],

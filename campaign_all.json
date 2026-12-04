@@ -6,7 +6,7 @@
     "source_file": "campaign_all.json",
     "record_count": 19110,
     "institution_count": 976,
-    "campaign_count": 7088,
+    "campaign_count": 7089,
     "review_count": 9732,
     "date_min": "2008-08-02",
     "date_max": "2029-03-30",
@@ -87,12 +87,13 @@
       "2026-11-30全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。",
       "2026-12-02全国巡回：キャンペーンと通常の普通・定期預金を独立取得。確認した新規条件と金利改定を反映し旧条件・原本を保持。",
       "2026-12-03：旧確認待ち1,624件と全国の抽出0件を再照査。確定した商品・条件・通常金利を反映し、旧原本と旧金利を保持。",
-      "2026-12-04：早期終了6企画・7先を照合。既存18明細を更新し未収録3明細を追加。campaign_end_dateは検索用の実際の終了日、campaign_planned_end_dateは当初予定、campaign_actual_end_dateは公式確認済み終了日。変更前の記録はcampaign_end_historyへ保存。通常金利とTIBORは変更なし。"
+      "2026-12-04：早期終了6企画・7先を照合。既存18明細を更新し未収録3明細を追加。campaign_end_dateは検索用の実際の終了日、campaign_planned_end_dateは当初予定、campaign_actual_end_dateは公式確認済み終了日。変更前の記録はcampaign_end_historyへ保存。通常金利とTIBORは変更なし。",
+      "2026-12-04全国終了照査：24商品群・50明細を更新。当初予定と旧保存値を履歴に保持。実終了日未公表はnullで、campaign_closed_by_dateは終了確認の上限日であり実終了日ではない。通常金利・TIBOR不変。"
     ],
     "ordinary_records_moved_to_base_rate_history": 31,
     "updated_at": "2026-12-04",
-    "latest_publication_id": "EARLY_CLOSURE_20261204",
-    "latest_added_records": 3,
+    "latest_publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+    "latest_added_records": 0,
     "ordinary_campaign_events_file": "r1_data/ordinary_campaign_events.json",
     "ordinary_campaign_event_count": 3,
     "archived_kyoei_legacy_rows": 7,
@@ -101,8 +102,8 @@
     "history_cleanup_archived_rows": 1766,
     "history_cleanup_institutions": 131,
     "base_rate_correction": "AOZORA_CORRECTION_20261203",
-    "latest_updated_records": 18,
-    "campaign_end_schema_version": "1.0"
+    "latest_updated_records": 50,
+    "campaign_end_schema_version": "1.1"
   },
   "records": [
     {
@@ -9181,15 +9182,57 @@
       "product_type": "定期預金",
       "campaign_name": "さくら会会員様専用 定期預金キャンペーン",
       "campaign_start_date": "2026-03-02",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-09-30",
       "term": "1年",
       "interest_rate": "1.00%",
       "rate_condition": "さくら会会員（新規入会者を含む）かつ当金庫年金受給者、新たに当金庫にお預入れいただいた資金（新規資金）",
       "eligibility_conditions": "さくら会会員(新規入会者を含む) ※当金庫年金受給者",
       "deposit_amount": "1口10万円以上1,000万円未満",
       "product_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
-      "status": "開催中",
-      "review_notes": "年限と金利の1対1対応を安全に確定できない; Phase1変更種別: NEW;手動訂正[auto_20260829_170718_0050] Completeness v0.16 operator-reviewed; v0.17.1 current campaign_all collision recheck: EXPLICIT_OPERATOR_DECISION [元ID:v0171_e9b7b49e7c08c8ad_01 元ファイル:manual_corrections_batch_PHASE2_collect_20260818_233549_20260829_170210.csv] 訂正日:2026-08-29 根拠URL:https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf"
+      "status": "終了済み",
+      "review_notes": "年限と金利の1対1対応を安全に確定できない; Phase1変更種別: NEW;手動訂正[auto_20260829_170718_0050] Completeness v0.16 operator-reviewed; v0.17.1 current campaign_all collision recheck: EXPLICIT_OPERATOR_DECISION [元ID:v0171_e9b7b49e7c08c8ad_01 元ファイル:manual_corrections_batch_PHASE2_collect_20260818_233549_20260829_170210.csv] 訂正日:2026-08-29 根拠URL:https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf | 全国終了告知照査：当初予定2026-10-30、実終了2026-09-30。さくら会会員専用商品の受付終了。10月開始の別キャンペーンは対象外。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-09-30",
+      "campaign_end_reason": "さくら会会員専用商品の受付終了。10月開始の別キャンペーンは対象外",
+      "campaign_end_announcement_date": "2026-09-30",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21223/sakurakai.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
+      "campaign_end_source_sha256": "521ddeb15a7627d843c2256b1e26d074c0b5c0d8a681641eb44010968e32b101",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_tsuyama_sakura",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21220/sakurakai_teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-30",
+          "closed_by_date": null,
+          "announced_on": "2026-09-30",
+          "reason": "さくら会会員専用商品の受付終了。10月開始の別キャンペーンは対象外",
+          "source_url": "https://www.shinkin.co.jp/tsuyama/_news/contents/21223/sakurakai.pdf",
+          "source_sha256": "521ddeb15a7627d843c2256b1e26d074c0b5c0d8a681641eb44010968e32b101",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -48534,15 +48577,15 @@
       "product_type": "定期預金",
       "campaign_name": "合併８周年記念定期預金",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2026-12-17",
+      "campaign_end_date": "2026-11-06",
       "term": "1年",
       "interest_rate": "1.2%",
       "rate_condition": "特別金利 1.2%",
       "eligibility_conditions": "ニューマネー限定（2026年７月31日から12月17日までの間に「他の金融機関で保有されているご資金」または「現金で保有しているご資金」から当組合にお預け替えいただいたご資金）",
       "deposit_amount": "50万円以上3,000万円以内（1口のお預入れは50万円以上）",
       "product_url": "https://kenshin-f.jp/deposit/lineup/",
-      "status": "要確認",
-      "review_notes": "募集金額は80億円。;手動訂正[auto_20260913_134042_0004] AIバッチから自動ADD [元ID:v1_369067531331fec0229dcd1bb1d3109c643c9a49862e35ab5c8231735e32539e 元ファイル:manual_corrections_batch_PHASE2_collect_20260831_230438_20260913_133641.csv] 訂正日:2026-09-13 根拠URL:https://kenshin-f.jp/deposit/lineup/。旧商品の公式URLは404、または現行商品一覧に当該名称・金利の掲載なし。現行商品の同一性・現在の新規募集可否を確定できないため過去掲載値を現在の数値ランキングに使用しない",
+      "status": "終了済み",
+      "review_notes": "募集金額は80億円。;手動訂正[auto_20260913_134042_0004] AIバッチから自動ADD [元ID:v1_369067531331fec0229dcd1bb1d3109c643c9a49862e35ab5c8231735e32539e 元ファイル:manual_corrections_batch_PHASE2_collect_20260831_230438_20260913_133641.csv] 訂正日:2026-09-13 根拠URL:https://kenshin-f.jp/deposit/lineup/。旧商品の公式URLは404、または現行商品一覧に当該名称・金利の掲載なし。現行商品の同一性・現在の新規募集可否を確定できないため過去掲載値を現在の数値ランキングに使用しない | 全国終了告知照査：当初予定2026-12-17、実終了2026-11-06。募集80億円到達見込みによる終了。",
       "ranking_eligible": false,
       "review_required": false,
       "source_reviewed_on": "2026-12-03",
@@ -48560,7 +48603,49 @@
         "end_date": "HIGH",
         "eligibility": "HIGH",
         "amount": "AS_PUBLISHED_NOT_INFERRED"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-17",
+      "campaign_actual_end_date": "2026-11-06",
+      "campaign_end_reason": "募集80億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-30",
+      "campaign_end_source_url": "https://kenshin-f.jp/wordpress/wp-content/uploads/2026/10/ea0549453f36c27170820047553d3ef9.pdf",
+      "campaign_planned_end_source_url": "https://kenshin-f.jp/deposit/lineup/",
+      "campaign_end_source_sha256": "2a65e481d318d5118d4273aa14ece3a363bf8bed111db4bc3619ebca9c27f1a8",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_fukuoka8",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-17",
+          "status": "要確認",
+          "source_url": "https://kenshin-f.jp/deposit/lineup/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-17",
+          "source_url": "https://kenshin-f.jp/deposit/lineup/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-06",
+          "closed_by_date": null,
+          "announced_on": "2026-10-30",
+          "reason": "募集80億円到達見込みによる終了",
+          "source_url": "https://kenshin-f.jp/wordpress/wp-content/uploads/2026/10/ea0549453f36c27170820047553d3ef9.pdf",
+          "source_sha256": "2a65e481d318d5118d4273aa14ece3a363bf8bed111db4bc3619ebca9c27f1a8",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "九州・沖縄",
@@ -65143,15 +65228,57 @@
       "product_type": "定期預金",
       "campaign_name": "＜七十七＞「実りの秋！」定期預金金利アップキャンペーン",
       "campaign_start_date": "2026-09-07",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-09-14",
       "term": "1年",
       "interest_rate": "1.200%",
       "rate_condition": "年率・税引前（プランB）",
       "eligibility_conditions": "個人のお客さま。当行口座からのご資金によるお預入れ。「七十七銀行アプリ・インターネットバンキング」または「店頭」でお申込み。（アプリ・ネットバンキングからのお預入れで預入れ額の0.1%相当の「ななポ」を進呈）",
       "deposit_amount": "100万円以上",
       "product_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
-      "status": "開催中",
-      "review_notes": "対象商品：スーパー定期（自由金利型定期（M型）＜単利型＞・自動継続扱い）。プランB募集総額200億円。募集総額に達し次第終了。 | 全国総点検AI照査 source_id=a224b8bb1fb4ae71"
+      "status": "終了済み",
+      "review_notes": "対象商品：スーパー定期（自由金利型定期（M型）＜単利型＞・自動継続扱い）。プランB募集総額200億円。募集総額に達し次第終了。 | 全国総点検AI照査 source_id=a224b8bb1fb4ae71 | 全国終了告知照査：当初予定2026-10-30、実終了2026-09-14。プランBのみ募集200億円到達。新規資金プランAは継続。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-09-14",
+      "campaign_end_reason": "プランBのみ募集200億円到達。新規資金プランAは継続",
+      "campaign_end_announcement_date": "2026-09-14",
+      "campaign_end_source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26091401_cp.pdf",
+      "campaign_planned_end_source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+      "campaign_end_source_sha256": "171283cf243b5f3f99f3e1cbe16ac3eb7ce908c5d88991e4eab48136a85a0a7a",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_77_plan_b",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-14",
+          "closed_by_date": null,
+          "announced_on": "2026-09-14",
+          "reason": "プランBのみ募集200億円到達。新規資金プランAは継続",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26091401_cp.pdf",
+          "source_sha256": "171283cf243b5f3f99f3e1cbe16ac3eb7ce908c5d88991e4eab48136a85a0a7a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "北海道・東北",
@@ -65179,15 +65306,57 @@
       "product_type": "定期預金",
       "campaign_name": "＜七十七＞「実りの秋！」定期預金金利アップキャンペーン",
       "campaign_start_date": "2026-09-07",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-09-14",
       "term": "6ヵ月",
       "interest_rate": "1.000%",
       "rate_condition": "年率・税引前（プランB）",
       "eligibility_conditions": "個人のお客さま。当行口座からのご資金によるお預入れ。「七十七銀行アプリ・インターネットバンキング」または「店頭」でお申込み。（アプリ・ネットバンキングからのお預入れで預入れ額の0.1%相当の「ななポ」を進呈）",
       "deposit_amount": "100万円以上",
       "product_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
-      "status": "開催中",
-      "review_notes": "対象商品：スーパー定期（自由金利型定期（M型）＜単利型＞・自動継続扱い）。プランB募集総額200億円。募集総額に達し次第終了。 | 全国総点検AI照査 source_id=a224b8bb1fb4ae71"
+      "status": "終了済み",
+      "review_notes": "対象商品：スーパー定期（自由金利型定期（M型）＜単利型＞・自動継続扱い）。プランB募集総額200億円。募集総額に達し次第終了。 | 全国総点検AI照査 source_id=a224b8bb1fb4ae71 | 全国終了告知照査：当初予定2026-10-30、実終了2026-09-14。プランBのみ募集200億円到達。新規資金プランAは継続。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-09-14",
+      "campaign_end_reason": "プランBのみ募集200億円到達。新規資金プランAは継続",
+      "campaign_end_announcement_date": "2026-09-14",
+      "campaign_end_source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26091401_cp.pdf",
+      "campaign_planned_end_source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+      "campaign_end_source_sha256": "171283cf243b5f3f99f3e1cbe16ac3eb7ce908c5d88991e4eab48136a85a0a7a",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_77_plan_b",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26090101_campaign.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-14",
+          "closed_by_date": null,
+          "announced_on": "2026-09-14",
+          "reason": "プランBのみ募集200億円到達。新規資金プランAは継続",
+          "source_url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26091401_cp.pdf",
+          "source_sha256": "171283cf243b5f3f99f3e1cbe16ac3eb7ce908c5d88991e4eab48136a85a0a7a",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "北海道・東北",
@@ -66137,7 +66306,7 @@
       "product_type": "定期預金",
       "campaign_name": "きらやか銀行 20周年記念 おかげさま定期預金",
       "campaign_start_date": "2026-05-07",
-      "campaign_end_date": "2026-06-30",
+      "campaign_end_date": "2026-06-19",
       "term": "3か月",
       "interest_rate": "1.50％",
       "rate_condition": "",
@@ -66145,7 +66314,49 @@
       "deposit_amount": "100万円以上",
       "product_url": "https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
       "status": "終了済み",
-      "review_notes": ""
+      "review_notes": "全国終了告知照査：当初予定2026-06-30、実終了2026-06-19。募集上限到達による終了。",
+      "campaign_planned_end_date": "2026-06-30",
+      "campaign_actual_end_date": "2026-06-19",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-06-17",
+      "campaign_end_source_url": "https://www.kirayaka.co.jp/cms/view.php?no=20260617235718",
+      "campaign_planned_end_source_url": "https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
+      "campaign_end_source_sha256": "00938b52a3c45af6b627e7d6c33f0c751fab20ddec059835b7e7570cd5c69e07",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_kirayaka_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-06-30",
+          "status": "終了済み",
+          "source_url": "https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-06-30",
+          "source_url": "https://www.kirayaka.co.jp/kojin/save/safety/okagesama.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-06-19",
+          "closed_by_date": null,
+          "announced_on": "2026-06-17",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.kirayaka.co.jp/cms/view.php?no=20260617235718",
+          "source_sha256": "00938b52a3c45af6b627e7d6c33f0c751fab20ddec059835b7e7570cd5c69e07",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "北海道・東北",
@@ -78345,15 +78556,57 @@
       "product_type": "定期貯金",
       "campaign_name": "はじめまして定期貯金2026",
       "campaign_start_date": "2026-09-07",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年1.2％（税引後年0.956％）",
       "rate_condition": "",
       "eligibility_conditions": "個人の方。新たなご資金（当組合貯金以外）によるお預け入れに限る。すでに契約済みの定期貯金の満期金および普通貯金等からの振替は対象外。ＡＴＭとＪＡネットバンク、ＪＡバンクアプリプラスでのお預け入れは対象外。",
       "deposit_amount": "20万円以上1,000万円未満",
       "product_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
-      "status": "開催中",
-      "review_notes": "募集金額30億円。取扱期間中であってもお申込総額が募集金額の上限に達した場合や諸情勢によりお取扱いを終了することがあります。"
+      "status": "終了済み",
+      "review_notes": "募集金額30億円。取扱期間中であってもお申込総額が募集金額の上限に達した場合や諸情勢によりお取扱いを終了することがあります。 | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。公式が販売終了を告知。募集上限到達の理由は明記なし。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "公式が販売終了を告知。募集上限到達の理由は明記なし",
+      "campaign_end_announcement_date": "2026-10-16",
+      "campaign_end_source_url": "https://www.ja-matsuyama.or.jp/news/%e3%80%90%e3%81%af%e3%81%98%e3%82%81%e3%81%be%e3%81%97%e3%81%a6%e5%ae%9a%e6%9c%9f%e8%b2%af%e9%87%91%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%e3%80%91%e8%b2%a9%e5%a3%b2%e7%b5%82%e4%ba%86/",
+      "campaign_planned_end_source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+      "campaign_end_source_sha256": "ad406b958a1c9202094e67cf347f38262c5e307a7b101344fae58143a0d27903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ja_matsuyama_first",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-16",
+          "reason": "公式が販売終了を告知。募集上限到達の理由は明記なし",
+          "source_url": "https://www.ja-matsuyama.or.jp/news/%e3%80%90%e3%81%af%e3%81%98%e3%82%81%e3%81%be%e3%81%97%e3%81%a6%e5%ae%9a%e6%9c%9f%e8%b2%af%e9%87%91%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%e3%80%91%e8%b2%a9%e5%a3%b2%e7%b5%82%e4%ba%86/",
+          "source_sha256": "ad406b958a1c9202094e67cf347f38262c5e307a7b101344fae58143a0d27903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86274,7 +86527,7 @@
       "product_type": "定期預金",
       "campaign_name": "ジェニファー&ハヤト応援定期預金",
       "campaign_start_date": "2026-06-10",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-20",
       "term": "3か月",
       "interest_rate": "年1.000%",
       "rate_condition": "窓口・ATM・IB不可、ひめぎんアプリでのTrustIdiom登録要、四国八十八カ所支店除く",
@@ -86282,7 +86535,49 @@
       "deposit_amount": "1口1万円以上1,000万円以下(口数制限はありません)",
       "product_url": "https://www.himegin.co.jp/news/20260604_1.html",
       "status": "終了済み",
-      "review_notes": "年限と金利の1対1対応を安全に確定できない; Phase1変更種別: UPDATED;手動訂正[auto_20260829_170718_0038] Completeness v0.16 operator-reviewed; v0.17.1 current campaign_all collision recheck: EXPLICIT_OPERATOR_DECISION [元ID:v0171_3054576beded54e1_01 元ファイル:manual_corrections_batch_PHASE2_collect_20260818_233549_20260829_170210.csv] 訂正日:2026-08-29 根拠URL:https://www.himegin.co.jp/news/20260604_1.html"
+      "review_notes": "年限と金利の1対1対応を安全に確定できない; Phase1変更種別: UPDATED;手動訂正[auto_20260829_170718_0038] Completeness v0.16 operator-reviewed; v0.17.1 current campaign_all collision recheck: EXPLICIT_OPERATOR_DECISION [元ID:v0171_3054576beded54e1_01 元ファイル:manual_corrections_batch_PHASE2_collect_20260818_233549_20260829_170210.csv] 訂正日:2026-08-29 根拠URL:https://www.himegin.co.jp/news/20260604_1.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-20。募集50億円到達見込みによるアプリ商品の終了。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-20",
+      "campaign_end_reason": "募集50億円到達見込みによるアプリ商品の終了",
+      "campaign_end_announcement_date": "2026-08-17",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20260817_3.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/news/20260604_1.html",
+      "campaign_end_source_sha256": "7cde75da83668029cf7de8a1bcea6c98dc35e3e216d9dcf1edc335f02441caec",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_jennifer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.himegin.co.jp/news/20260604_1.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.himegin.co.jp/news/20260604_1.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-20",
+          "closed_by_date": null,
+          "announced_on": "2026-08-17",
+          "reason": "募集50億円到達見込みによるアプリ商品の終了",
+          "source_url": "https://www.himegin.co.jp/news/20260817_3.html",
+          "source_sha256": "7cde75da83668029cf7de8a1bcea6c98dc35e3e216d9dcf1edc335f02441caec",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86346,15 +86641,57 @@
       "product_type": "定期預金",
       "campaign_name": "夏のお引越しキャンペーン定期預金 2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年1.0%",
       "rate_condition": "初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用",
       "eligibility_conditions": "個人のお客さま限定（個人事業主の屋号付き通帳・証書は不可）。新たな資金に限る。預入原資がお申込み受付日を基準に過去3か月以内に他金融機関からお預け替えされた資金または新たに入金された資金（給与、年金、退職金、保険金、給付金、資産売却代金等）であることの確認資料を提示。",
       "deposit_amount": "1口あたり100万円以上1,000万円以下（お一人様総額1,000万円まで）",
       "product_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
-      "status": "開催中",
-      "review_notes": "税引前年1.0％。複利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4"
+      "status": "終了済み",
+      "review_notes": "税引前年1.0％。複利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4 | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86364,15 +86701,57 @@
       "product_type": "定期預金",
       "campaign_name": "夏のお引越しキャンペーン定期預金 2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "3か月",
       "interest_rate": "年3.0%",
       "rate_condition": "初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用",
       "eligibility_conditions": "個人のお客さま限定（個人事業主の屋号付き通帳・証書は不可）。新たな資金に限る。預入原資がお申込み受付日を基準に過去3か月以内に他金融機関からお預け替えされた資金または新たに入金された資金（給与、年金、退職金、保険金、給付金、資産売却代金等）であることの確認資料を提示。",
       "deposit_amount": "1口あたり100万円以上1,000万円以下（お一人様総額1,000万円まで）",
       "product_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
-      "status": "開催中",
-      "review_notes": "税引前年3.0％（税引後年2.390％）。単利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4"
+      "status": "終了済み",
+      "review_notes": "税引前年3.0％（税引後年2.390％）。単利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4 | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86382,15 +86761,57 @@
       "product_type": "定期預金",
       "campaign_name": "夏のお引越しキャンペーン定期預金 2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "6か月",
       "interest_rate": "年2.0%",
       "rate_condition": "初回満期日以降は通常のスーパー定期として自動継続し、継続時における店頭表示金利（スーパー定期またはスーパー定期300）を適用",
       "eligibility_conditions": "個人のお客さま限定（個人事業主の屋号付き通帳・証書は不可）。新たな資金に限る。預入原資がお申込み受付日を基準に過去3か月以内に他金融機関からお預け替えされた資金または新たに入金された資金（給与、年金、退職金、保険金、給付金、資産売却代金等）であることの確認資料を提示。",
       "deposit_amount": "1口あたり100万円以上1,000万円以下（お一人様総額1,000万円まで）",
       "product_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
-      "status": "開催中",
-      "review_notes": "税引前年2.0％（税引後年1.593％）。単利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4"
+      "status": "終了済み",
+      "review_notes": "税引前年2.0％（税引後年1.593％）。単利型。募集金額300億円（募集金額に達した場合お取扱い終了）。対象店舗は全店舗（ローンセンター各店、四国八十八カ所支店、HandyBank支店を除く）。ATM・IB・アプリでの預入れ不可。 | 高精細画像OCR・公式原資料照査 source_id=b8adbd5c312a58d4 | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催中",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/news/pdf/20260911_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86436,15 +86857,57 @@
       "product_type": "定期預金",
       "campaign_name": "愛媛銀行 夏のお引越しキャンペーン定期預金2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年1.00％",
       "rate_condition": "新たな資金",
       "eligibility_conditions": "個人。預入原資が申込日前3か月以内に他金融機関から預け替えられた資金、または給与・年金・退職金・保険金・給付金・資産売却代金等の新規入金資金。確認資料提示。全店舗（ローンセンター、四国八十八カ所支店、HandyBank支店を除く）。募集総額200億円。",
       "deposit_amount": "1口100万円以上1,000万円以下（お一人さま総額1,000万円上限）",
       "product_url": "https://www.himegin.co.jp/",
-      "status": "開催予定",
-      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0477] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_046 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/"
+      "status": "終了済み",
+      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0477] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_046 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/ | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催予定",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86454,15 +86917,57 @@
       "product_type": "定期預金",
       "campaign_name": "愛媛銀行 夏のお引越しキャンペーン定期預金2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "3か月",
       "interest_rate": "年3.00％",
       "rate_condition": "新たな資金",
       "eligibility_conditions": "個人。預入原資が申込日前3か月以内に他金融機関から預け替えられた資金、または給与・年金・退職金・保険金・給付金・資産売却代金等の新規入金資金。確認資料提示。全店舗（ローンセンター、四国八十八カ所支店、HandyBank支店を除く）。募集総額200億円。",
       "deposit_amount": "1口100万円以上1,000万円以下（お一人さま総額1,000万円上限）",
       "product_url": "https://www.himegin.co.jp/",
-      "status": "開催予定",
-      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0475] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_044 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/"
+      "status": "終了済み",
+      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0475] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_044 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/ | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催予定",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -86472,15 +86977,57 @@
       "product_type": "定期預金",
       "campaign_name": "愛媛銀行 夏のお引越しキャンペーン定期預金2026",
       "campaign_start_date": "2026-07-27",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "6か月",
       "interest_rate": "年2.00％",
       "rate_condition": "新たな資金",
       "eligibility_conditions": "個人。預入原資が申込日前3か月以内に他金融機関から預け替えられた資金、または給与・年金・退職金・保険金・給付金・資産売却代金等の新規入金資金。確認資料提示。全店舗（ローンセンター、四国八十八カ所支店、HandyBank支店を除く）。募集総額200億円。",
       "deposit_amount": "1口100万円以上1,000万円以下（お一人さま総額1,000万円上限）",
       "product_url": "https://www.himegin.co.jp/",
-      "status": "開催予定",
-      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0476] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_045 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/"
+      "status": "終了済み",
+      "review_notes": "商品個別URL要確認（添付PDFを根拠）;手動訂正[auto_20260727_075855_0476] 添付資料「07_愛媛銀行_夏のお引越しキャンペーン定期預金2026.pdf」に基づく四国地方キャンペーン明細の追加・訂正 [元ID:corr_20260726_01_045 元ファイル:manual_corrections_batch_20260726_01.csv] 訂正日:2026-07-26 根拠URL:https://www.himegin.co.jp/ | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。増額後の募集300億円到達見込みによる終了。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "増額後の募集300億円到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-10-15",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/",
+      "campaign_end_source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "開催予定",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.himegin.co.jp/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-15",
+          "reason": "増額後の募集300億円到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261015_1.html",
+          "source_sha256": "be179dd700a7471c2e420b97006ea8b84d87b750e82907133384a4ec11761908",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -90408,15 +90955,57 @@
       "product_type": "定期預金",
       "campaign_name": "ＨａｎｄｙＢａｎｋ限定みかん定期預金",
       "campaign_start_date": "2026-10-20",
-      "campaign_end_date": "2027-09-30",
+      "campaign_end_date": "2026-11-19",
       "term": "3年",
       "interest_rate": "お預け入れ時のスーパー定期店頭表示金利に、年０．５０％（税引前）上乗せした利率",
       "rate_condition": "初回満期日まで適用。初回満期日以降は、ひめぎんアプリスーパー定期として自動継続し、継続時におけるスーパー定期の店頭表示金利を適用。",
       "eligibility_conditions": "以下の条件を全て満たす方：ＨａｎｄｙＢａｎｋ支店普通預金口座をお持ちの個人のお客さま、ひめぎんアプリにＨａｎｄｙＢａｎｋ支店普通預金口座を登録済のお客さま（※定期預金新規預入機能のご利用にあたっては、セキュリティ強化のため、当人認証サービス（Trust Idiom）への登録が必要）。",
       "deposit_amount": "１口２００万円（お一人様あたりの口数制限はありません）",
       "product_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
-      "status": "開催予定",
-      "review_notes": "HandyBank限定のみかん定期預金。特典として1口につき10,000円相当（送料込み）の柑橘の青果または柑橘加工品を預入期間中、年1回、合計3回お届け。 | 全国増分巡回（2026-10-17基準）AI照査・公式PDFを全ページ画像照合 source_id=ccc1d1af500c3aec"
+      "status": "終了済み",
+      "review_notes": "HandyBank限定のみかん定期預金。特典として1口につき10,000円相当（送料込み）の柑橘の青果または柑橘加工品を預入期間中、年1回、合計3回お届け。 | 全国増分巡回（2026-10-17基準）AI照査・公式PDFを全ページ画像照合 source_id=ccc1d1af500c3aec | 全国終了告知照査：当初予定2027-09-30、実終了2026-11-19。募集6億円（300口）到達見込みによる終了。",
+      "campaign_planned_end_date": "2027-09-30",
+      "campaign_actual_end_date": "2026-11-19",
+      "campaign_end_reason": "募集6億円（300口）到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-11-18",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261118_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+      "campaign_end_source_sha256": "8438a7397092d8c530c4141e4d050400f0c5e065fa453804156ba943fc3e0b08",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_mikan",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-09-30",
+          "status": "開催予定",
+          "source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-09-30",
+          "source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-19",
+          "closed_by_date": null,
+          "announced_on": "2026-11-18",
+          "reason": "募集6億円（300口）到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261118_1.html",
+          "source_sha256": "8438a7397092d8c530c4141e4d050400f0c5e065fa453804156ba943fc3e0b08",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "四国",
@@ -132197,7 +132786,7 @@
       "product_type": "定期預金",
       "campaign_name": "大阪信用金庫 すっきゃねん",
       "campaign_start_date": "2026-01-30",
-      "campaign_end_date": "2026-03-31",
+      "campaign_end_date": "2026-03-16",
       "term": "1年",
       "interest_rate": "年1.00％",
       "rate_condition": "",
@@ -132205,7 +132794,49 @@
       "deposit_amount": "1口30万円以上1000万円まで上限なし",
       "product_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
       "status": "終了済み",
-      "review_notes": ""
+      "review_notes": "全国終了告知照査：当初予定2026-03-31、実終了2026-03-16。募集1000億円到達による終了。",
+      "campaign_planned_end_date": "2026-03-31",
+      "campaign_actual_end_date": "2026-03-16",
+      "campaign_end_reason": "募集1000億円到達による終了",
+      "campaign_end_announcement_date": "2026-03-13",
+      "campaign_end_source_url": "https://www.osaka-shinkin.co.jp/pdf/imp_news/2026/20260313_news2.pdf",
+      "campaign_planned_end_source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+      "campaign_end_source_sha256": "efdbc9fba9ef10d2dd53ed31a4dd3bdfd83fcd1d7d5d48cc2d7f3110620f10db",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_osaka_sukkyanen",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-03-31",
+          "status": "終了済み",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-03-31",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-03-16",
+          "closed_by_date": null,
+          "announced_on": "2026-03-13",
+          "reason": "募集1000億円到達による終了",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/imp_news/2026/20260313_news2.pdf",
+          "source_sha256": "efdbc9fba9ef10d2dd53ed31a4dd3bdfd83fcd1d7d5d48cc2d7f3110620f10db",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "大阪",
@@ -132215,7 +132846,7 @@
       "product_type": "定期預金",
       "campaign_name": "大阪信用金庫 すっきゃねん",
       "campaign_start_date": "2026-01-30",
-      "campaign_end_date": "2026-03-31",
+      "campaign_end_date": "2026-03-16",
       "term": "3年",
       "interest_rate": "年1.20％",
       "rate_condition": "",
@@ -132223,7 +132854,49 @@
       "deposit_amount": "1口30万円以上1000万円まで上限なし",
       "product_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
       "status": "終了済み",
-      "review_notes": ""
+      "review_notes": "全国終了告知照査：当初予定2026-03-31、実終了2026-03-16。募集1000億円到達による終了。",
+      "campaign_planned_end_date": "2026-03-31",
+      "campaign_actual_end_date": "2026-03-16",
+      "campaign_end_reason": "募集1000億円到達による終了",
+      "campaign_end_announcement_date": "2026-03-13",
+      "campaign_end_source_url": "https://www.osaka-shinkin.co.jp/pdf/imp_news/2026/20260313_news2.pdf",
+      "campaign_planned_end_source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+      "campaign_end_source_sha256": "efdbc9fba9ef10d2dd53ed31a4dd3bdfd83fcd1d7d5d48cc2d7f3110620f10db",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_osaka_sukkyanen",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-03-31",
+          "status": "終了済み",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-03-31",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/yokin/campaign_type3.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-03-16",
+          "closed_by_date": null,
+          "announced_on": "2026-03-13",
+          "reason": "募集1000億円到達による終了",
+          "source_url": "https://www.osaka-shinkin.co.jp/pdf/imp_news/2026/20260313_news2.pdf",
+          "source_sha256": "efdbc9fba9ef10d2dd53ed31a4dd3bdfd83fcd1d7d5d48cc2d7f3110620f10db",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "大阪",
@@ -185846,7 +186519,7 @@
       "product_type": "定期預金",
       "campaign_name": "あおぞら銀行 口座開設 BANK The Giftスペシャル定期",
       "campaign_start_date": "2026-06-16",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-09-03",
       "term": "1年",
       "interest_rate": "1.60％",
       "rate_condition": "",
@@ -185854,7 +186527,49 @@
       "deposit_amount": "50万円以上1人1000万円以内1円単位",
       "product_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
       "status": "終了済み",
-      "review_notes": "預金受付期間: 2026/07/01 - 2026/10/30"
+      "review_notes": "預金受付期間: 2026/07/01 - 2026/10/30 | 全国終了告知照査：当初予定2026-10-30、実終了2026-09-03。募集800億円到達。口座開設期限9月30日と当初預入期限10月30日を区別。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-09-03",
+      "campaign_end_reason": "募集800億円到達。口座開設期限9月30日と当初預入期限10月30日を区別",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-08.html",
+      "campaign_planned_end_source_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
+      "campaign_end_source_sha256": "312bb9688109f765f55972efc95261a3f6e567fe6efd702f32692e513c54aad5",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_aozora_gift_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-20.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-03",
+          "closed_by_date": null,
+          "announced_on": null,
+          "reason": "募集800億円到達。口座開設期限9月30日と当初預入期限10月30日を区別",
+          "source_url": "https://www.aozorabank.co.jp/bank/products/lp/special/post-08.html",
+          "source_sha256": "312bb9688109f765f55972efc95261a3f6e567fe6efd702f32692e513c54aad5",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東京",
@@ -189196,15 +189911,57 @@
       "product_type": "定期預金",
       "campaign_name": "100周年記念定期預金「アニバーサリー100」 感謝",
       "campaign_start_date": "2026-09-15",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-11-13",
       "term": "1年",
       "interest_rate": "年1.00%（税引後 年0.796%）",
       "rate_condition": "固定金利（下記適用金利を初回満期日まで適用します。） 本商品の金利適用期間は、初回満期日までとなります。以後１年毎の自動継続日には、預入金額に応じた１年ものの店頭表示金利を適用します。",
       "eligibility_conditions": "個人のお客さまのみを対象とさせていただきます。流動性預金・定期積金からの振替も可とします。（当金庫定期預金からの預け替えは対象外となります。）",
       "deposit_amount": "個人:10万円以上5,000万円以内（1預金者あたり5,000万円以内）、一括してお預け入れいただきます。",
       "product_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
-      "status": "開催中",
-      "review_notes": ""
+      "status": "終了済み",
+      "review_notes": "全国終了告知照査：当初予定2026-12-30、実終了2026-11-13。感謝コースの販売枠100億円到達。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-11-13",
+      "campaign_end_reason": "感謝コースの販売枠100億円到達",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+      "campaign_planned_end_source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+      "campaign_end_source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sawayaka_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-13",
+          "closed_by_date": null,
+          "announced_on": null,
+          "reason": "感謝コースの販売枠100億円到達",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+          "source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東京",
@@ -189214,15 +189971,57 @@
       "product_type": "定期預金",
       "campaign_name": "100周年記念定期預金「アニバーサリー100」 未来",
       "campaign_start_date": "2026-09-15",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-11-09",
       "term": "1年",
       "interest_rate": "年1.30%（税引後 年1.035%）",
       "rate_condition": "固定金利（下記適用金利を初回満期日まで適用します。） 本商品の金利適用期間は、初回満期日までとなります。以後１年毎の自動継続日には、預入金額に応じた１年ものの店頭表示金利を適用します。",
       "eligibility_conditions": "個人･法人のお客さま、新たな資金でお預入れのみを対象とさせていただきます。",
       "deposit_amount": "個人:10万円以上5,000万円以内（1預金者あたり5,000万円以内）、法人:10万円以上1億円以内（1預金者あたり1億円以内）、一括してお預け入れいただきます。",
       "product_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
-      "status": "開催中",
-      "review_notes": ""
+      "status": "終了済み",
+      "review_notes": "全国終了告知照査：当初予定2026-12-30、実終了2026-11-09。未来コースの販売枠200億円到達。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-11-09",
+      "campaign_end_reason": "未来コースの販売枠200億円到達",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+      "campaign_planned_end_source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+      "campaign_end_source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sawayaka_future",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/customer/deposit/anniversary100/",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-09",
+          "closed_by_date": null,
+          "announced_on": null,
+          "reason": "未来コースの販売枠200億円到達",
+          "source_url": "https://www.sawayaka-shinkin.co.jp/topics/upload_pdf/20261113_01.pdf",
+          "source_sha256": "b996c94e446a8c8a087241376bb943254a2d8f6fd320a47c882621234694adc2",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東京",
@@ -228733,15 +229532,57 @@
       "product_type": "定期預金",
       "campaign_name": "イオ信用組合 イオ・パワープラス",
       "campaign_start_date": "2026-02-02",
-      "campaign_end_date": null,
+      "campaign_end_date": "2026-08-31",
       "term": "3年",
       "interest_rate": "年1.60％",
       "rate_condition": "新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続",
       "eligibility_conditions": "2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。",
       "deposit_amount": "50万円以上",
       "product_url": "https://www.io-shin.com/deposit/iopowerplus.html",
-      "status": "開催中",
-      "review_notes": "終了日未設定。金融情勢・募集状況により締切の場合あり。;手動訂正[auto_20260724_165824_0040] 添付資料「11_イオ信用組合_キャンペーン預金.pdf」に基づく既存明細の訂正・補完（既存簡略明細の補完） [元ID:corr_20260724_418 元ファイル:manual_corrections_batch_20260724_02.csv]（interest_rate:1.60％→年1.60％、rate_condition:空欄→新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続、eligibility_conditions:空欄→2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。、deposit_amount:空欄→50万円以上、product_url:空欄→https://www.io-shin.com/deposit/iopowerplus.html） 訂正日:2026-07-24 根拠URL:https://www.io-shin.com/deposit/iopowerplus.html"
+      "status": "終了済み",
+      "review_notes": "終了日未設定。金融情勢・募集状況により締切の場合あり。;手動訂正[auto_20260724_165824_0040] 添付資料「11_イオ信用組合_キャンペーン預金.pdf」に基づく既存明細の訂正・補完（既存簡略明細の補完） [元ID:corr_20260724_418 元ファイル:manual_corrections_batch_20260724_02.csv]（interest_rate:1.60％→年1.60％、rate_condition:空欄→新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続、eligibility_conditions:空欄→2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。、deposit_amount:空欄→50万円以上、product_url:空欄→https://www.io-shin.com/deposit/iopowerplus.html） 訂正日:2026-07-24 根拠URL:https://www.io-shin.com/deposit/iopowerplus.html | 全国終了告知照査：当初予定未設定、実終了2026-08-31。公式が商品の取扱終了を告知。終了理由は記載なし。",
+      "campaign_planned_end_date": null,
+      "campaign_actual_end_date": "2026-08-31",
+      "campaign_end_reason": "公式が商品の取扱終了を告知。終了理由は記載なし",
+      "campaign_end_announcement_date": "2026-08-31",
+      "campaign_end_source_url": "https://www.io-shin.com/news/20260831.html",
+      "campaign_planned_end_source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+      "campaign_end_source_sha256": "105073cc8018edaaf93fedbe75288866c3a3c4d96054193695dc90dbc222b251",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_io_power_plus",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": null,
+          "status": "開催中",
+          "source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": null,
+          "source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "ORIGINAL_END_NOT_SET"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-31",
+          "closed_by_date": null,
+          "announced_on": "2026-08-31",
+          "reason": "公式が商品の取扱終了を告知。終了理由は記載なし",
+          "source_url": "https://www.io-shin.com/news/20260831.html",
+          "source_sha256": "105073cc8018edaaf93fedbe75288866c3a3c4d96054193695dc90dbc222b251",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -228751,15 +229592,57 @@
       "product_type": "定期預金",
       "campaign_name": "イオ信用組合 イオ・パワープラス",
       "campaign_start_date": "2026-02-02",
-      "campaign_end_date": null,
+      "campaign_end_date": "2026-08-31",
       "term": "5年",
       "interest_rate": "年1.80％",
       "rate_condition": "新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続",
       "eligibility_conditions": "2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。",
       "deposit_amount": "50万円以上",
       "product_url": "https://www.io-shin.com/deposit/iopowerplus.html",
-      "status": "開催中",
-      "review_notes": "終了日未設定。金融情勢・募集状況により締切の場合あり。;手動訂正[auto_20260724_165824_0041] 添付資料「11_イオ信用組合_キャンペーン預金.pdf」に基づく既存明細の訂正・補完（既存簡略明細の補完） [元ID:corr_20260724_419 元ファイル:manual_corrections_batch_20260724_02.csv]（interest_rate:1.80％→年1.80％、rate_condition:空欄→新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続、eligibility_conditions:空欄→2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。、deposit_amount:空欄→50万円以上、product_url:空欄→https://www.io-shin.com/deposit/iopowerplus.html） 訂正日:2026-07-24 根拠URL:https://www.io-shin.com/deposit/iopowerplus.html"
+      "status": "終了済み",
+      "review_notes": "終了日未設定。金融情勢・募集状況により締切の場合あり。;手動訂正[auto_20260724_165824_0041] 添付資料「11_イオ信用組合_キャンペーン預金.pdf」に基づく既存明細の訂正・補完（既存簡略明細の補完） [元ID:corr_20260724_419 元ファイル:manual_corrections_batch_20260724_02.csv]（interest_rate:1.80％→年1.80％、rate_condition:空欄→新規預入、または「イオ・パワー」「イオ・パワーII」満期から同額・増額継続、eligibility_conditions:空欄→2,000円以上を出資する組合員の個人・法人。スーパー定期。自動継続。、deposit_amount:空欄→50万円以上、product_url:空欄→https://www.io-shin.com/deposit/iopowerplus.html） 訂正日:2026-07-24 根拠URL:https://www.io-shin.com/deposit/iopowerplus.html | 全国終了告知照査：当初予定未設定、実終了2026-08-31。公式が商品の取扱終了を告知。終了理由は記載なし。",
+      "campaign_planned_end_date": null,
+      "campaign_actual_end_date": "2026-08-31",
+      "campaign_end_reason": "公式が商品の取扱終了を告知。終了理由は記載なし",
+      "campaign_end_announcement_date": "2026-08-31",
+      "campaign_end_source_url": "https://www.io-shin.com/news/20260831.html",
+      "campaign_planned_end_source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+      "campaign_end_source_sha256": "105073cc8018edaaf93fedbe75288866c3a3c4d96054193695dc90dbc222b251",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_io_power_plus",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": null,
+          "status": "開催中",
+          "source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": null,
+          "source_url": "https://www.io-shin.com/deposit/iopowerplus.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "ORIGINAL_END_NOT_SET"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-31",
+          "closed_by_date": null,
+          "announced_on": "2026-08-31",
+          "reason": "公式が商品の取扱終了を告知。終了理由は記載なし",
+          "source_url": "https://www.io-shin.com/news/20260831.html",
+          "source_sha256": "105073cc8018edaaf93fedbe75288866c3a3c4d96054193695dc90dbc222b251",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -229187,15 +230070,57 @@
       "product_type": "定期預金",
       "campaign_name": "イオ信用組合 金利ステップアップ型定期預金 みのり",
       "campaign_start_date": "2026-07-01",
-      "campaign_end_date": null,
+      "campaign_end_date": "2026-12-01",
       "term": "1年目",
       "interest_rate": "1.50％",
       "rate_condition": "",
       "eligibility_conditions": "",
       "deposit_amount": "",
       "product_url": "",
-      "status": "開催中",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定"
+      "status": "終了済み",
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定 | 全国終了告知照査：当初予定未設定、実終了2026-12-01。公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別。",
+      "campaign_planned_end_date": null,
+      "campaign_actual_end_date": "2026-12-01",
+      "campaign_end_reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+      "campaign_end_announcement_date": "2026-11-30",
+      "campaign_end_source_url": "https://www.io-shin.com/news/20261130_2.html",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_io_minori",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": null,
+          "status": "開催中",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": null,
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "ORIGINAL_END_NOT_SET"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-12-01",
+          "closed_by_date": null,
+          "announced_on": "2026-11-30",
+          "reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+          "source_url": "https://www.io-shin.com/news/20261130_2.html",
+          "source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -229205,15 +230130,57 @@
       "product_type": "定期預金",
       "campaign_name": "イオ信用組合 金利ステップアップ型定期預金 みのり",
       "campaign_start_date": "2026-07-01",
-      "campaign_end_date": null,
+      "campaign_end_date": "2026-12-01",
       "term": "2年目",
       "interest_rate": "1.70％",
       "rate_condition": "",
       "eligibility_conditions": "",
       "deposit_amount": "",
       "product_url": "",
-      "status": "開催中",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定"
+      "status": "終了済み",
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定 | 全国終了告知照査：当初予定未設定、実終了2026-12-01。公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別。",
+      "campaign_planned_end_date": null,
+      "campaign_actual_end_date": "2026-12-01",
+      "campaign_end_reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+      "campaign_end_announcement_date": "2026-11-30",
+      "campaign_end_source_url": "https://www.io-shin.com/news/20261130_2.html",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_io_minori",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": null,
+          "status": "開催中",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": null,
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "ORIGINAL_END_NOT_SET"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-12-01",
+          "closed_by_date": null,
+          "announced_on": "2026-11-30",
+          "reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+          "source_url": "https://www.io-shin.com/news/20261130_2.html",
+          "source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -229223,15 +230190,57 @@
       "product_type": "定期預金",
       "campaign_name": "イオ信用組合 金利ステップアップ型定期預金 みのり",
       "campaign_start_date": "2026-07-01",
-      "campaign_end_date": null,
+      "campaign_end_date": "2026-12-01",
       "term": "3年目",
       "interest_rate": "2.00％",
       "rate_condition": "",
       "eligibility_conditions": "",
       "deposit_amount": "",
       "product_url": "",
-      "status": "開催中",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定"
+      "status": "終了済み",
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 終了日未設定 | 全国終了告知照査：当初予定未設定、実終了2026-12-01。公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別。",
+      "campaign_planned_end_date": null,
+      "campaign_actual_end_date": "2026-12-01",
+      "campaign_end_reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+      "campaign_end_announcement_date": "2026-11-30",
+      "campaign_end_source_url": "https://www.io-shin.com/news/20261130_2.html",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_io_minori",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": null,
+          "status": "開催中",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": null,
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "ORIGINAL_END_NOT_SET"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-12-01",
+          "closed_by_date": null,
+          "announced_on": "2026-11-30",
+          "reason": "公式が商品の取扱終了を告知。発表日11月30日と記載された取扱終了日12月1日は区別",
+          "source_url": "https://www.io-shin.com/news/20261130_2.html",
+          "source_sha256": "88b7ca0a1e16fc9c6aac88b614fb21b4dcb55314929f387318a586f84623403c",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239858,7 +240867,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "1年",
       "interest_rate": "年0.800％",
       "rate_condition": "通常プラン・窓口／ATM",
@@ -239866,7 +240875,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0086] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_332 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0086] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_332 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239876,7 +240927,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "1年",
       "interest_rate": "年0.900％",
       "rate_condition": "メンバーズプラン・窓口",
@@ -239884,7 +240935,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0089] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_335 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0089] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_335 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239894,7 +240987,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "3年",
       "interest_rate": "年1.000％",
       "rate_condition": "通常プラン・窓口／ATM",
@@ -239902,7 +240995,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0087] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_333 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0087] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_333 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239912,7 +241047,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "3年",
       "interest_rate": "年1.100％",
       "rate_condition": "メンバーズプラン・窓口",
@@ -239920,7 +241055,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0090] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_336 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0090] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_336 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239930,7 +241107,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "5年",
       "interest_rate": "年1.300％",
       "rate_condition": "通常プラン・窓口／ATM",
@@ -239938,7 +241115,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0088] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_334 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0088] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_334 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -239948,7 +241167,7 @@
       "product_type": "定期預金",
       "campaign_name": "いちい信用金庫 創立90周年記念特別金利定期預金「感謝」",
       "campaign_start_date": "2026-04-27",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-08-24",
       "term": "5年",
       "interest_rate": "年1.400％",
       "rate_condition": "メンバーズプラン・窓口",
@@ -239956,7 +241175,49 @@
       "deposit_amount": "10万円以上1,000万円以下",
       "product_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
       "status": "終了済み",
-      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0091] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_337 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html"
+      "review_notes": "販売総額800億円。;手動訂正[auto_20260724_123250_0091] 添付資料「19_いちい信用金庫_キャンペーン.pdf」に基づくキャンペーン明細の追加 [元ID:corr_20260724_337 元ファイル:manual_corrections_batch_20260724_01.csv] 訂正日:2026-07-24 根拠URL:https://www.shinkin.co.jp/ichii/deposit_memorandum.html | 全国終了告知照査：当初予定2026-09-30、実終了2026-08-24。感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-08-24",
+      "campaign_end_reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+      "campaign_end_announcement_date": "2026-08-24",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+      "campaign_end_source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ichii_thanks",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.shinkin.co.jp/ichii/deposit_memorandum.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-08-24",
+          "closed_by_date": null,
+          "announced_on": "2026-08-24",
+          "reason": "感謝・飛昇の合計販売800億円到達。8月25日開始のII商品は対象外",
+          "source_url": "https://www.shinkin.co.jp/ichii/news/90H_owari.pdf",
+          "source_sha256": "fb84451a5a9b52df8f4d45f980e09b11efd1dd6735d8e6186e1a585bbb51d903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -246064,7 +247325,7 @@
       "product_type": "定期預金",
       "campaign_name": "おかしんプレミアム定期預金3(ネット支店専用)",
       "campaign_start_date": "2026-02-02",
-      "campaign_end_date": "2026-04-30",
+      "campaign_end_date": "2026-03-13",
       "term": "3か月",
       "interest_rate": "2.00％",
       "rate_condition": "",
@@ -246072,7 +247333,49 @@
       "deposit_amount": "",
       "product_url": "",
       "status": "終了済み",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録"
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録 | 全国終了告知照査：当初予定2026-04-30、実終了2026-03-13。募集50億円到達。23時59分に受付終了。",
+      "campaign_planned_end_date": "2026-04-30",
+      "campaign_actual_end_date": "2026-03-13",
+      "campaign_end_reason": "募集50億円到達。23時59分に受付終了",
+      "campaign_end_announcement_date": "2026-03-13",
+      "campaign_end_source_url": "https://www.okashin.co.jp/internetstore/pdf/20260313_info_it.pdf",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "d83b59574f46b1a3a13e887676c098dcf74a1da00ffca6ebe49c1e9b23729a0e",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_okashin_premium3",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-04-30",
+          "status": "終了済み",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-04-30",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-03-13",
+          "closed_by_date": null,
+          "announced_on": "2026-03-13",
+          "reason": "募集50億円到達。23時59分に受付終了",
+          "source_url": "https://www.okashin.co.jp/internetstore/pdf/20260313_info_it.pdf",
+          "source_sha256": "d83b59574f46b1a3a13e887676c098dcf74a1da00ffca6ebe49c1e9b23729a0e",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -260523,15 +261826,57 @@
       "product_type": "定期預金",
       "campaign_name": "100周年記念定期預金",
       "campaign_start_date": "2026-10-13",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "1年",
       "interest_rate": "年1.6%",
       "rate_condition": "特別金利（初回満期日まで適用）。税引後年1.275%",
       "eligibility_conditions": "個人のお客さま。当行に新たにお預けいただいた資金（すでに静岡中央銀行にお預入れになっている資金は対象外。2026年10月1日以降に当行預金を出金・解約して他行経由で再入金した資金も対象外）",
       "deposit_amount": "10万円以上3,000万円以内（1円単位）",
       "product_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
-      "status": "開催中",
-      "review_notes": "スーパー定期（自動継続扱い）。販売総額150億円（達成時点で終了）。自動継続後は満期時点の「スーパー定期（期間1年）」店頭表示金利が適用されます。当行に新しく預け入れた先着6,000名に100周年限定今治ハンカチをプレゼント。 | 高精細画像OCR・公式原資料照査 source_id=a0a03517d4808dda"
+      "status": "終了済み",
+      "review_notes": "スーパー定期（自動継続扱い）。販売総額150億円（達成時点で終了）。自動継続後は満期時点の「スーパー定期（期間1年）」店頭表示金利が適用されます。当行に新しく預け入れた先着6,000名に100周年限定今治ハンカチをプレゼント。 | 高精細画像OCR・公式原資料照査 source_id=a0a03517d4808dda | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_planned_end_source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+      "campaign_end_source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizuchu100",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -260541,15 +261886,57 @@
       "product_type": "定期預金",
       "campaign_name": "100周年記念定期預金",
       "campaign_start_date": "2026-10-13",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "3年",
       "interest_rate": "年1.8%",
       "rate_condition": "特別金利（初回満期日まで適用）。税引後年1.434%",
       "eligibility_conditions": "個人のお客さま。当行に新たにお預けいただいた資金（すでに静岡中央銀行にお預入れになっている資金は対象外。2026年10月1日以降に当行預金を出金・解約して他行経由で再入金した資金も対象外）",
       "deposit_amount": "10万円以上3,000万円以内（1円単位）",
       "product_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
-      "status": "開催中",
-      "review_notes": "スーパー定期（自動継続扱い）。販売総額150億円（達成時点で終了）。自動継続後は満期時点の「スーパー定期（期間3年）」店頭表示金利が適用されます。当行に新しく預け入れた先着6,000名に100周年限定今治ハンカチをプレゼント。 | 高精細画像OCR・公式原資料照査 source_id=a0a03517d4808dda"
+      "status": "終了済み",
+      "review_notes": "スーパー定期（自動継続扱い）。販売総額150億円（達成時点で終了）。自動継続後は満期時点の「スーパー定期（期間3年）」店頭表示金利が適用されます。当行に新しく預け入れた先着6,000名に100周年限定今治ハンカチをプレゼント。 | 高精細画像OCR・公式原資料照査 source_id=a0a03517d4808dda | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_planned_end_source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+      "campaign_end_source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizuchu100",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/pdf/202610-100th-teiki.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -260631,15 +262018,57 @@
       "product_type": "定期預金",
       "campaign_name": "しずちゅう 100周年記念定期預金",
       "campaign_start_date": "2026-10-13",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "1年",
       "interest_rate": "年1.6％（税引後 年1.275％）",
       "rate_condition": "初回満期日までは上記金利を適用します。自動継続後の金利は、特別金利が適用されず、自動継続時における「スーパー定期（期間1年・3年）」の店頭表示金利が適用されます。",
       "eligibility_conditions": "個人のお客さま。当行全店舗の窓口でのお預入れに限らせていただきます。新たな資金でのお預入れに限らせていただきます。販売総額150億円（販売総額に達した場合、販売期間中でも新規申込みの受付を終了）。",
       "deposit_amount": "お一人さま10万円〜3,000万円以内",
       "product_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
-      "status": "開催中",
-      "review_notes": "全国総点検AI照査 source_id=077a5cecd9b96321"
+      "status": "終了済み",
+      "review_notes": "全国総点検AI照査 source_id=077a5cecd9b96321 | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_planned_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_end_source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizuchu100",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -260649,15 +262078,57 @@
       "product_type": "定期預金",
       "campaign_name": "しずちゅう 100周年記念定期預金",
       "campaign_start_date": "2026-10-13",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "3年",
       "interest_rate": "年1.8％（税引後 年1.434％）",
       "rate_condition": "初回満期日までは上記金利を適用します。自動継続後の金利は、特別金利が適用されず、自動継続時における「スーパー定期（期間1年・3年）」の店頭表示金利が適用されます。",
       "eligibility_conditions": "個人のお客さま。当行全店舗の窓口でのお預入れに限らせていただきます。新たな資金でのお預入れに限らせていただきます。販売総額150億円（販売総額に達した場合、販売期間中でも新規申込みの受付を終了）。",
       "deposit_amount": "お一人さま10万円〜3,000万円以内",
       "product_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
-      "status": "開催中",
-      "review_notes": "全国総点検AI照査 source_id=077a5cecd9b96321"
+      "status": "終了済み",
+      "review_notes": "全国総点検AI照査 source_id=077a5cecd9b96321 | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_planned_end_source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+      "campaign_end_source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizuchu100",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に販売終了を明記。実際の終了日・募集額到達は明記されていないため推測しない",
+          "source_url": "https://www.shizuokachuo-bank.co.jp/release/01u79ob5df1425mve.html",
+          "source_sha256": "212a74a2328ca7d07dd72506d8efa4dd2ad45c744d9cddf360313279e0da4633",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -261900,7 +263371,7 @@
       "product_type": "定期預金",
       "campaign_name": "静岡銀行 インターネット支店ウルトラ金利定期預金",
       "campaign_start_date": "2026-04-20",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-09-15",
       "term": "1年",
       "interest_rate": "0.975％←0.80％",
       "rate_condition": "",
@@ -261908,7 +263379,49 @@
       "deposit_amount": "",
       "product_url": "",
       "status": "終了済み",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 過去金利との期間対応要確認"
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 過去金利との期間対応要確認 | 全国終了告知照査：当初予定2026-09-30、実終了2026-09-15。募集上限到達見込みによる受付終了。9月15日23時59分。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-09-15",
+      "campaign_end_reason": "募集上限到達見込みによる受付終了。9月15日23時59分",
+      "campaign_end_announcement_date": "2026-09-14",
+      "campaign_end_source_url": "https://shizugin.net/important-info/20260914_HJp/",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "ad3d036eff5652601ea77dda33d4451ae765c9a72f6d6e2594107ff0ec913cc1",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizugin_ultra_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-15",
+          "closed_by_date": null,
+          "announced_on": "2026-09-14",
+          "reason": "募集上限到達見込みによる受付終了。9月15日23時59分",
+          "source_url": "https://shizugin.net/important-info/20260914_HJp/",
+          "source_sha256": "ad3d036eff5652601ea77dda33d4451ae765c9a72f6d6e2594107ff0ec913cc1",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -261918,7 +263431,7 @@
       "product_type": "定期預金",
       "campaign_name": "静岡銀行 インターネット支店ウルトラ金利定期預金",
       "campaign_start_date": "2026-04-20",
-      "campaign_end_date": "2026-09-30",
+      "campaign_end_date": "2026-09-15",
       "term": "3年",
       "interest_rate": "1.125％←0.90％",
       "rate_condition": "",
@@ -261926,7 +263439,49 @@
       "deposit_amount": "",
       "product_url": "",
       "status": "終了済み",
-      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 過去金利との期間対応要確認"
+      "review_notes": "東海元CSV簡略スキーマのため対象者・預入金額・商品URL等未収録; 過去金利との期間対応要確認 | 全国終了告知照査：当初予定2026-09-30、実終了2026-09-15。募集上限到達見込みによる受付終了。9月15日23時59分。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": "2026-09-15",
+      "campaign_end_reason": "募集上限到達見込みによる受付終了。9月15日23時59分",
+      "campaign_end_announcement_date": "2026-09-14",
+      "campaign_end_source_url": "https://shizugin.net/important-info/20260914_HJp/",
+      "campaign_planned_end_source_url": "",
+      "campaign_end_source_sha256": "ad3d036eff5652601ea77dda33d4451ae765c9a72f6d6e2594107ff0ec913cc1",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_shizugin_ultra_summer",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-09-30",
+          "status": "終了済み",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-09-15",
+          "closed_by_date": null,
+          "announced_on": "2026-09-14",
+          "reason": "募集上限到達見込みによる受付終了。9月15日23時59分",
+          "source_url": "https://shizugin.net/important-info/20260914_HJp/",
+          "source_sha256": "ad3d036eff5652601ea77dda33d4451ae765c9a72f6d6e2594107ff0ec913cc1",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -282381,16 +283936,58 @@
       "institution_type": "信用金庫",
       "product_type": "定期預金",
       "campaign_name": "2026 SUMMER 特別金利定期預金",
-      "campaign_start_date": "",
-      "campaign_end_date": "",
+      "campaign_start_date": "2026-07-13",
+      "campaign_end_date": "2026-09-30",
       "term": "",
       "interest_rate": "",
       "rate_condition": "",
       "eligibility_conditions": "新たなご資金を対象とした特別金利定期預金の取扱いを開始しました。期間限定で、店頭窓口にてお取り扱いしています。",
       "deposit_amount": "",
       "product_url": "https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html",
-      "status": "開催中",
-      "review_notes": "「その他のアプリユーザー限定定期預金」として案内。金利や期間等の詳細は本ページに記載なし。"
+      "status": "終了済み",
+      "review_notes": "「その他のアプリユーザー限定定期預金」として案内。金利や期間等の詳細は本ページに記載なし。 | 全国終了告知照査：当初予定2026-09-30、実終了未公表。公式の2026 SUMMER募集期間7月13日〜9月30日を照合。早期終了と断定せず募集期間経過として整理。",
+      "campaign_planned_end_date": "2026-09-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式の2026 SUMMER募集期間7月13日〜9月30日を照合。早期終了と断定せず募集期間経過として整理",
+      "campaign_end_announcement_date": "2026-07-13",
+      "campaign_end_source_url": "https://www.kyoto-shinkin.co.jp/whatsnew/pdf2026/20260713-1.pdf",
+      "campaign_planned_end_source_url": "https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html",
+      "campaign_end_source_sha256": "ac72cb8a2f7a9bd070445c7b4183d54ab5fcfd7bc2eb588493d7d861cbe81561",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_kyoto_summer_period",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "",
+          "status": "開催中",
+          "source_url": "https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-09-30",
+          "source_url": "https://www.kyoto-shinkin.co.jp/personal/asset/teiki/tenohira.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "SCHEDULED_PERIOD_EXPIRED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": "2026-07-13",
+          "reason": "公式の2026 SUMMER募集期間7月13日〜9月30日を照合。早期終了と断定せず募集期間経過として整理",
+          "source_url": "https://www.kyoto-shinkin.co.jp/whatsnew/pdf2026/20260713-1.pdf",
+          "source_sha256": "ac72cb8a2f7a9bd070445c7b4183d54ab5fcfd7bc2eb588493d7d861cbe81561",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "PLANNED_SCHEDULE_END",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "近畿",
@@ -316436,15 +318033,15 @@
       "product_type": "定期預金",
       "campaign_name": "めぶきフィナンシャルグループ創立10周年記念定期預金キャンペーン 足利銀行アプリ限定",
       "campaign_start_date": "2026-10-01",
-      "campaign_end_date": "2027-01-31",
+      "campaign_end_date": "2026-11-13",
       "term": "1年",
       "interest_rate": "年0.7％（税引後年0.55％）",
       "rate_condition": "足利銀行アプリより、定期預金（10万円以上）を新たにお申込みいただくと初回満期日まで特別金利年0.7％（税引後年0.55％）を適用。満期日以降は継続時点のスーパー定期または大口定期の店頭表示金利が適用されます。",
       "eligibility_conditions": "個人、個人事業主のお客さま（足利銀行のご利用は、足利銀行の普通預金口座が必要です）。法人のお客さまは対象外。",
       "deposit_amount": "10万円以上1,000万円未満（1口あたり）",
       "product_url": "https://www.ashikagabank.co.jp/campaign/c_411.html",
-      "status": "開催中",
-      "review_notes": "足利銀行アプリ限定。インターネットバンキング、ATMおよび窓口ではお申込みいただけません。自動継続（元金成長型）のみのお取扱い。",
+      "status": "終了済み",
+      "review_notes": "足利銀行アプリ限定。インターネットバンキング、ATMおよび窓口ではお申込みいただけません。自動継続（元金成長型）のみのお取扱い。 | 全国終了告知照査：当初予定2027-01-31、実終了2026-11-13。金利環境の変化に伴うアプリ限定受付の終了。窓口プランは継続。",
       "source_url": "https://www.ashikagabank.co.jp/campaign/pdf/c_411_01.pdf",
       "source_sha256": "bd71fdd76a0db82a854274a77d8bd67caefc4c156ecfe370766ac3a19a278fec",
       "source_reviewed_on": "2026-12-03",
@@ -316459,7 +318056,49 @@
         "end_date": "HIGH",
         "eligibility": "HIGH",
         "amount": "AS_PUBLISHED_NOT_INFERRED"
-      }
+      },
+      "campaign_planned_end_date": "2027-01-31",
+      "campaign_actual_end_date": "2026-11-13",
+      "campaign_end_reason": "金利環境の変化に伴うアプリ限定受付の終了。窓口プランは継続",
+      "campaign_end_announcement_date": "2026-11-16",
+      "campaign_end_source_url": "https://www.ashikagabank.co.jp/oshirase/o_836.html",
+      "campaign_planned_end_source_url": "https://www.ashikagabank.co.jp/campaign/c_411.html",
+      "campaign_end_source_sha256": "1f71c96ab84321ff494fa2095528b084385653a4978dbd12fcd33d9c69b54a5b",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ashikaga_app",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-01-31",
+          "status": "開催中",
+          "source_url": "https://www.ashikagabank.co.jp/campaign/c_411.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-01-31",
+          "source_url": "https://www.ashikagabank.co.jp/campaign/c_411.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-13",
+          "closed_by_date": null,
+          "announced_on": "2026-11-16",
+          "reason": "金利環境の変化に伴うアプリ限定受付の終了。窓口プランは継続",
+          "source_url": "https://www.ashikagabank.co.jp/oshirase/o_836.html",
+          "source_sha256": "1f71c96ab84321ff494fa2095528b084385653a4978dbd12fcd33d9c69b54a5b",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "関東",
@@ -339065,7 +340704,7 @@
       "product_type": "定期貯金",
       "campaign_name": "はじめまして定期貯金2026",
       "campaign_start_date": "2026-09-07",
-      "campaign_end_date": "2026-10-30",
+      "campaign_end_date": "2026-10-16",
       "term": "1年",
       "interest_rate": "年1.2％",
       "rate_condition": "初回満期日まで。店頭申込限定",
@@ -339073,7 +340712,49 @@
       "deposit_amount": "20万円以上1,000万円未満",
       "product_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
       "status": "終了済み",
-      "review_notes": "募集総額30億円。上限到達時は期間中でも終了 | 全国巡回Codex照査 collect_20261031_113741"
+      "review_notes": "募集総額30億円。上限到達時は期間中でも終了 | 全国巡回Codex照査 collect_20261031_113741 | 全国終了告知照査：当初予定2026-10-30、実終了2026-10-16。公式が販売終了を告知。募集上限到達の理由は明記なし。",
+      "campaign_planned_end_date": "2026-10-30",
+      "campaign_actual_end_date": "2026-10-16",
+      "campaign_end_reason": "公式が販売終了を告知。募集上限到達の理由は明記なし",
+      "campaign_end_announcement_date": "2026-10-16",
+      "campaign_end_source_url": "https://www.ja-matsuyama.or.jp/news/%e3%80%90%e3%81%af%e3%81%98%e3%82%81%e3%81%be%e3%81%97%e3%81%a6%e5%ae%9a%e6%9c%9f%e8%b2%af%e9%87%91%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%e3%80%91%e8%b2%a9%e5%a3%b2%e7%b5%82%e4%ba%86/",
+      "campaign_planned_end_source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+      "campaign_end_source_sha256": "ad406b958a1c9202094e67cf347f38262c5e307a7b101344fae58143a0d27903",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ja_matsuyama_first",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-10-30",
+          "status": "終了済み",
+          "source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-10-30",
+          "source_url": "https://www.ja-matsuyama.or.jp/wp-content/uploads/2026/09/チラシ（裏）.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-16",
+          "closed_by_date": null,
+          "announced_on": "2026-10-16",
+          "reason": "公式が販売終了を告知。募集上限到達の理由は明記なし",
+          "source_url": "https://www.ja-matsuyama.or.jp/news/%e3%80%90%e3%81%af%e3%81%98%e3%82%81%e3%81%be%e3%81%97%e3%81%a6%e5%ae%9a%e6%9c%9f%e8%b2%af%e9%87%91%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%e3%80%91%e8%b2%a9%e5%a3%b2%e7%b5%82%e4%ba%86/",
+          "source_sha256": "ad406b958a1c9202094e67cf347f38262c5e307a7b101344fae58143a0d27903",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "関東",
@@ -339436,15 +341117,57 @@
       "product_type": "定期預金",
       "campaign_name": "かなしんプレミアム定期預金",
       "campaign_start_date": "2026-10-01",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-10-23",
       "term": "1年",
       "interest_rate": "年1.80％",
       "rate_condition": "固定金利。初回1年間のみ。新規資金限定",
       "eligibility_conditions": "個人・法人",
       "deposit_amount": "50万円以上1,000万円以内",
       "product_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
-      "status": "開催中",
-      "review_notes": "募集総額100億円に達した場合は期間中でも終了。金利はPDF画像で照合 | 全国巡回Codex照査 collect_20261031_113741"
+      "status": "終了済み",
+      "review_notes": "募集総額100億円に達した場合は期間中でも終了。金利はPDF画像で照合 | 全国巡回Codex照査 collect_20261031_113741 | 全国終了告知照査：当初予定2026-12-30、実終了2026-10-23。募集上限到達による終了。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-10-23",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-10-23",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261023_1.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
+      "campaign_end_source_sha256": "f5c00477904159fb5e7b03d4dc55c9c45ce71397e918b4992cb4ce2caf4d6adb",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_kanagawa_premium",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261001_2.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-10-23",
+          "closed_by_date": null,
+          "announced_on": "2026-10-23",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/kanagawa/news/2026/20261023_1.pdf",
+          "source_sha256": "f5c00477904159fb5e7b03d4dc55c9c45ce71397e918b4992cb4ce2caf4d6adb",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "九州・沖縄",
@@ -344169,15 +345892,57 @@
       "product_type": "定期預金",
       "campaign_name": "プレミアム金利定期預金Ⅳ",
       "campaign_start_date": "2026-11-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "1年",
       "interest_rate": "年1.200％",
       "rate_condition": "初回満期日まで",
       "eligibility_conditions": "営業地区内に居住または勤務する個人。新規預入資金に限る",
       "deposit_amount": "20万円以上2,000万円以内（募集総額400億円）",
       "product_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
-      "status": "開催中",
-      "review_notes": "collect_20261102_113911 ChatGPT/Codex公式資料照査（Gemini API不使用）"
+      "status": "終了済み",
+      "review_notes": "collect_20261102_113911 ChatGPT/Codex公式資料照査（Gemini API不使用） | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に取扱終了を明記。実際の終了日は公表されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に取扱終了を明記。実際の終了日は公表されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "campaign_planned_end_source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "campaign_end_source_sha256": "1f9061f861235ed95c3cacab9886349046bc63918fdfc3dcd18b9dc345f2b9de",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_hamamatsu_iv",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に取扱終了を明記。実際の終了日は公表されていないため推測しない",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "source_sha256": "1f9061f861235ed95c3cacab9886349046bc63918fdfc3dcd18b9dc345f2b9de",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "東海",
@@ -344187,15 +345952,57 @@
       "product_type": "定期預金",
       "campaign_name": "プレミアム金利定期預金Ⅳ",
       "campaign_start_date": "2026-11-02",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": null,
       "term": "3年",
       "interest_rate": "年1.500％",
       "rate_condition": "初回満期日まで",
       "eligibility_conditions": "営業地区内に居住または勤務する個人。新規預入資金に限る",
       "deposit_amount": "20万円以上2,000万円以内（募集総額400億円）",
       "product_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
-      "status": "開催中",
-      "review_notes": "collect_20261102_113911 ChatGPT/Codex公式資料照査（Gemini API不使用）"
+      "status": "終了済み",
+      "review_notes": "collect_20261102_113911 ChatGPT/Codex公式資料照査（Gemini API不使用） | 全国終了告知照査：当初予定2026-12-30、実終了未公表。公式に取扱終了を明記。実際の終了日は公表されていないため推測しない。",
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": null,
+      "campaign_end_reason": "公式に取扱終了を明記。実際の終了日は公表されていないため推測しない",
+      "campaign_end_announcement_date": null,
+      "campaign_end_source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "campaign_planned_end_source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+      "campaign_end_source_sha256": "1f9061f861235ed95c3cacab9886349046bc63918fdfc3dcd18b9dc345f2b9de",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_hamamatsu_iv",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "CLOSED_DATE_UNPUBLISHED",
+          "end_date": null,
+          "closed_by_date": "2026-12-04",
+          "announced_on": null,
+          "reason": "公式に取扱終了を明記。実際の終了日は公表されていないため推測しない",
+          "source_url": "https://hamamatsu-iwata.jp/topics/news/20261102_9745.html",
+          "source_sha256": "1f9061f861235ed95c3cacab9886349046bc63918fdfc3dcd18b9dc345f2b9de",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": "2026-12-04",
+      "campaign_end_date_basis": "ACTUAL_DATE_UNPUBLISHED",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433283,15 +435090,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイルplus」",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-11-27",
       "term": "1年",
       "interest_rate": "年0.9％",
       "rate_condition": "税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
       "eligibility_conditions": "個人・法人、他金融機関（保険・証券含む）から当金庫への振込資金限定。個人3/5年複利・法人単利",
       "deposit_amount": "100万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
+      "status": "終了済み",
+      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。 | 全国終了告知照査：当初予定2026-12-30、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 0.9,
@@ -433330,7 +435137,49 @@
           "rate": 0.9
         },
         "notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile_plus",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433341,15 +435190,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイルplus」",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-11-27",
       "term": "3年",
       "interest_rate": "年1.2％",
       "rate_condition": "税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
       "eligibility_conditions": "個人・法人、他金融機関（保険・証券含む）から当金庫への振込資金限定。個人3/5年複利・法人単利",
       "deposit_amount": "100万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
+      "status": "終了済み",
+      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。 | 全国終了告知照査：当初予定2026-12-30、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 1.2,
@@ -433388,7 +435237,49 @@
           "rate": 1.2
         },
         "notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile_plus",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433399,15 +435290,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイルplus」",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2026-12-30",
+      "campaign_end_date": "2026-11-27",
       "term": "5年",
       "interest_rate": "年1.4％",
       "rate_condition": "税引前年率。ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
       "eligibility_conditions": "個人・法人、他金融機関（保険・証券含む）から当金庫への振込資金限定。個人3/5年複利・法人単利",
       "deposit_amount": "100万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。",
+      "status": "終了済み",
+      "review_notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。 | 全国終了告知照査：当初予定2026-12-30、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 1.4,
@@ -433446,7 +435337,49 @@
           "rate": 1.4
         },
         "notes": "ニュース本文の商品表と付属チラシの金利・期間・外部振込限定を照合。募集50億円、1000万円未満は自動継続・以上は非自動継続。参考店頭0.45/0.6/0.7％と税引後を適用金利と分離。"
-      }
+      },
+      "campaign_planned_end_date": "2026-12-30",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile_plus",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2026-12-30",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2026-12-30",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433457,15 +435390,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイル」2026aw",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2027-03-31",
+      "campaign_end_date": "2026-11-27",
       "term": "1年",
       "interest_rate": "年0.85％",
       "rate_condition": "税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
       "eligibility_conditions": "個人・法人、新規預入限定。個人3/5年複利・法人単利",
       "deposit_amount": "30万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
+      "status": "終了済み",
+      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。 | 全国終了告知照査：当初予定2027-03-31、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 0.85,
@@ -433504,7 +435437,49 @@
           "rate": 0.85
         },
         "notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。"
-      }
+      },
+      "campaign_planned_end_date": "2027-03-31",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-03-31",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-03-31",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433515,15 +435490,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイル」2026aw",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2027-03-31",
+      "campaign_end_date": "2026-11-27",
       "term": "3年",
       "interest_rate": "年1％",
       "rate_condition": "税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
       "eligibility_conditions": "個人・法人、新規預入限定。個人3/5年複利・法人単利",
       "deposit_amount": "30万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
+      "status": "終了済み",
+      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。 | 全国終了告知照査：当初予定2027-03-31、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 1,
@@ -433562,7 +435537,49 @@
           "rate": 1
         },
         "notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。"
-      }
+      },
+      "campaign_planned_end_date": "2027-03-31",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-03-31",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-03-31",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",
@@ -433573,15 +435590,15 @@
       "product_type": "定期預金",
       "campaign_name": "特別金利定期預金「スマイル」2026aw",
       "campaign_start_date": "2026-09-01",
-      "campaign_end_date": "2027-03-31",
+      "campaign_end_date": "2026-11-27",
       "term": "5年",
       "interest_rate": "年1.25％",
       "rate_condition": "税引前年率。同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
       "eligibility_conditions": "個人・法人、新規預入限定。個人3/5年複利・法人単利",
       "deposit_amount": "30万円以上",
       "product_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
-      "status": "開催中",
-      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。",
+      "status": "終了済み",
+      "review_notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。 | 全国終了告知照査：当初予定2027-03-31、実終了2026-11-27。募集上限到達による終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 1.25,
@@ -433620,7 +435637,49 @@
           "rate": 1.25
         },
         "notes": "同じ資料内でもスマイルplusと募集終期・最低額・金利が異なるため別商品として構造化。募集50億円、1000万円未満自動継続・以上非自動継続。"
-      }
+      },
+      "campaign_planned_end_date": "2027-03-31",
+      "campaign_actual_end_date": "2026-11-27",
+      "campaign_end_reason": "募集上限到達による終了",
+      "campaign_end_announcement_date": "2026-11-27",
+      "campaign_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+      "campaign_planned_end_source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+      "campaign_end_source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_sanshin_smile",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-03-31",
+          "status": "開催中",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-03-31",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20260824_002.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-27",
+          "closed_by_date": null,
+          "announced_on": "2026-11-27",
+          "reason": "募集上限到達による終了",
+          "source_url": "https://www.shinkin.co.jp/sanshin/assets/media/pdf/news/news_20261127_001.pdf",
+          "source_sha256": "4b0e8d010e814168e1f10906279d49184d693de5cb10f5c615f15f72c2d98071",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "中国",
@@ -436371,15 +438430,15 @@
       "product_type": "定期預金",
       "campaign_name": "HandyBank限定みかん定期預金",
       "campaign_start_date": "2026-10-20",
-      "campaign_end_date": "2027-09-30",
+      "campaign_end_date": "2026-11-19",
       "term": "3年",
       "interest_rate": "店頭表示金利＋年0.5％＝年1.35％（2026-12-03照合）",
       "rate_condition": "税引前年率。店頭表示金利＋年0.5％。公式2頁の3年半年複利、初回スーパー定期＋0.5％を照合。年1回1万円相当柑橘ギフト計3回は非金利特典で利率に足さない。総募集6億円、自動継続後通常アプリ定期。",
       "eligibility_conditions": "HandyBank支店普通口座をひめぎんアプリに登録・Trust Idiom認証済み個人、アプリのみ、窓口/ATM/IB不可",
       "deposit_amount": "1口200万円固定、口数制限なし、募集300口",
       "product_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
-      "status": "開催中",
-      "review_notes": "公式2頁の3年半年複利、初回スーパー定期＋0.5％を照合。年1回1万円相当柑橘ギフト計3回は非金利特典で利率に足さない。総募集6億円、自動継続後通常アプリ定期。",
+      "status": "終了済み",
+      "review_notes": "公式2頁の3年半年複利、初回スーパー定期＋0.5％を照合。年1回1万円相当柑橘ギフト計3回は非金利特典で利率に足さない。総募集6億円、自動継続後通常アプリ定期。 | 全国終了告知照査：当初予定2027-09-30、実終了2026-11-19。募集6億円（300口）到達見込みによる終了。",
       "currency": "JPY",
       "tax_basis": "PRE_TAX",
       "applied_rate": 1.35,
@@ -436432,7 +438491,49 @@
           "base_band": "SMALL_LT_3M"
         },
         "notes": "公式2頁の3年半年複利、初回スーパー定期＋0.5％を照合。年1回1万円相当柑橘ギフト計3回は非金利特典で利率に足さない。総募集6億円、自動継続後通常アプリ定期。"
-      }
+      },
+      "campaign_planned_end_date": "2027-09-30",
+      "campaign_actual_end_date": "2026-11-19",
+      "campaign_end_reason": "募集6億円（300口）到達見込みによる終了",
+      "campaign_end_announcement_date": "2026-11-18",
+      "campaign_end_source_url": "https://www.himegin.co.jp/news/20261118_1.html",
+      "campaign_planned_end_source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+      "campaign_end_source_sha256": "8438a7397092d8c530c4141e4d050400f0c5e065fa453804156ba943fc3e0b08",
+      "campaign_closure_event_id": "NATIONWIDE_EARLY_CLOSURE_20261204_ehime_mikan",
+      "campaign_end_history": [
+        {
+          "event": "PREVIOUS_RECORD",
+          "end_date": "2027-09-30",
+          "status": "開催中",
+          "source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        },
+        {
+          "event": "ORIGINAL_PLANNED_END",
+          "end_date": "2027-09-30",
+          "source_url": "https://www.himegin.co.jp/setsumeisyo/pdf/yokin135.pdf",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204",
+          "basis": "PREVIOUS_OFFICIAL_TERMS_OR_STORED_RECORD"
+        },
+        {
+          "event": "EARLY_CLOSED",
+          "end_date": "2026-11-19",
+          "closed_by_date": null,
+          "announced_on": "2026-11-18",
+          "reason": "募集6億円（300口）到達見込みによる終了",
+          "source_url": "https://www.himegin.co.jp/news/20261118_1.html",
+          "source_sha256": "8438a7397092d8c530c4141e4d050400f0c5e065fa453804156ba943fc3e0b08",
+          "recorded_on": "2026-12-04",
+          "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
+        }
+      ],
+      "campaign_end_verified_on": "2026-12-04",
+      "campaign_end_confirmed_closed": true,
+      "campaign_closed_by_date": null,
+      "campaign_end_date_basis": "ACTUAL_DATE",
+      "last_closure_update_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
     },
     {
       "region": "甲信越・北陸",

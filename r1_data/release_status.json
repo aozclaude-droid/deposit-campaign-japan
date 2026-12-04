@@ -1,6 +1,6 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261204-5",
+  "release_version": "20261204-6",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
@@ -43,10 +43,10 @@
   "campaign_event_record_count": 3,
   "campaign_visible_record_count": 19113,
   "campaign_last_release": "2026-12-04",
-  "campaign_new_offers_added": 2,
+  "campaign_new_offers_added": 0,
   "campaign_new_institutions_added": 0,
-  "campaign_new_condition_rows_added": 3,
-  "campaign_last_release_version": "20261204-5",
+  "campaign_new_condition_rows_added": 0,
+  "campaign_last_release_version": "20261204-6",
   "normal_term_added_institutions": 5,
   "normal_term_added_records": 190,
   "normal_term_updated_on": "2026-11-22",
@@ -154,14 +154,30 @@
   "tibor_monthly_record_count": 144,
   "tibor_data_version": "20261203-8",
   "campaign_early_closure_release": {
-    "publication_id": "EARLY_CLOSURE_20261204",
-    "program_count": 6,
-    "institution_count": 7,
-    "updated_records": 18,
-    "added_records": 3,
-    "original_planned_dates_preserved": true,
-    "release_scope": "既存募集の早期終了情報の補正と未収録の過去2企画3条件の追加。現在開催中の新規募集の追加ではない。"
+    "status": "PREPARED",
+    "updated": 50,
+    "added": 0,
+    "institutions": 19,
+    "product_groups": 24,
+    "date_active_removed": 25,
+    "actual_date_known": 43,
+    "actual_date_unknown": 7,
+    "record_count": 19110,
+    "regions": [
+      "中国",
+      "九州・沖縄",
+      "北海道・東北",
+      "四国",
+      "大阪",
+      "東京",
+      "東海",
+      "甲信越・北陸",
+      "近畿",
+      "関東"
+    ],
+    "publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
   },
   "campaign_new_current_offers_added": 0,
-  "campaign_historical_offers_added": 2
+  "campaign_historical_offers_added": 0,
+  "campaign_last_publication_id": "NATIONWIDE_EARLY_CLOSURE_20261204"
 }

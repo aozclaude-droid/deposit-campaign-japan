@@ -49,7 +49,7 @@
     for(const r of campaign.records||[]){
       if((r.history_only&&!r.preserve_historical_analytics)||r.currency&&!/^(JPY|YEN|円)$/i.test(r.currency)||!r.currency&&/外貨|米ドル|豪ドル|NZドル|人民元|ユーロ/.test(text(r.campaign_name))||r.tax_basis==='AFTER_TAX'||r.ranking_eligible===false&&r.record_classification==='NORMAL_CONDITIONAL_LEGACY_HISTORY'){missing.excludedCampaign++;continue;}
       const start=iso(r.campaign_start_date);if(!start){missing.campaignStart++;continue;}if(Number(start.slice(0,4))<comparisonMinYear||Number(start.slice(0,4))>maxYear)continue;
-      const type=institutionType(r.institution_type,r.institution_name),end=iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
+      const type=institutionType(r.institution_type,r.institution_name),end=r.campaign_end_date_basis==='PLANNED_SCHEDULE_END'?iso(r.campaign_end_date):iso(r.campaign_actual_end_date)||iso(r.campaign_closed_by_date)||iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
       if(!offers.has(key))offers.set(key,{id:offers.size,bank:r.institution_name,type,region:region(r,type,nation.has(r.institution_name)),name:r.campaign_name,start,end,variants:[]});
       let rate=campaignRate(r);if(rate!==null&&(rate<0||rate>10&&!userConfirmedHighRate(r,rate)||r.tax_basis==='AFTER_TAX'))rate=null;
       const stage=number(r.renewal_stage)||1,comparable=stage<=1&&r.deposit_stage!=='AUTOMATIC_RENEWAL'&&(!['0',0,false].includes(r.ranking_eligible)||r.preserve_historical_analytics===true);
