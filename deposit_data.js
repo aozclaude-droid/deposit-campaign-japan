@@ -17,7 +17,8 @@
       const bytes=await r.arrayBuffer();
       try {
         const x=await json('r1_data/browser_data_index.json');
-        if(x.schema_version===1&&x.source_manifest_sha256===await sha(bytes))return x;
+        const manifestBytes=new TextEncoder().encode(JSON.stringify(JSON.parse(new TextDecoder().decode(bytes))));
+        if(x.schema_version===1&&x.source_manifest_sha256===await sha(manifestBytes))return x;
       }catch(e){console.warn('表示用データを使わず、正式な通常金利履歴を読み込みます。',e.message);}
       return null;
     });

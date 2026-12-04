@@ -56,7 +56,7 @@ def build(source, output):
     # Repeated field names and values are stored once; decoding restores the
     # original JSON types. It is not a financial aggregation or rounding step.
     encoded=pack_rows(view)
-    index={'schema_version':1,'source_manifest_sha256':hashlib.sha256(manifest_bytes).hexdigest(),
+    index={'schema_version':1,'source_manifest_sha256':hashlib.sha256(dump(manifest)).hexdigest(),
            'record_count':len(rows),'history_view':save(encoded,'history-view',len(rows)),
            'superseded_ids':sorted({str(v) for r in rows for v in [r.get('supersedes_record_id'),*r.get('supersedes_record_ids',[])] if v}),
            'institutions':{}}
