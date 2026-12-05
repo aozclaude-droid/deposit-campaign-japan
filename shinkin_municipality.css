@@ -1,0 +1,44 @@
+
+    .municipality-prototype{margin-top:1rem;border-top:1px solid #d8e2ef;padding-top:1rem}
+    .municipality-prototype-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:.85rem}
+    .municipality-prototype-head h4{margin:.15rem 0 .25rem;font-size:1.05rem;color:#123b70}
+    .municipality-prototype-head p{margin:0}
+    .municipality-prototype-badge{flex:0 0 auto;border:1px solid #9dc2f7;background:#eaf3ff;color:#1d5aa7;border-radius:999px;padding:.35rem .65rem;font-size:.72rem;font-weight:800}
+    .municipality-mode-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.7rem 0 .85rem;padding:.65rem .75rem;border:1px solid #d7e2ef;border-radius:11px;background:#f8fbff}
+    .municipality-mode-row>span{font-size:.75rem;font-weight:800;color:#41546c}
+    .municipality-mode-switch{display:flex;gap:.3rem;padding:.22rem;border:1px solid #cbd9e9;border-radius:9px;background:#fff}
+    .municipality-mode-button{border:0;background:transparent;color:#53657c;border-radius:7px;padding:.42rem .72rem;font-size:.75rem;font-weight:800;cursor:pointer}
+    .municipality-mode-button.is-active{background:#1759b7;color:#fff;box-shadow:0 2px 6px rgba(23,89,183,.22)}
+    .municipality-prototype-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:.9rem}
+    .municipality-map-card,.municipality-ranking-card,.municipality-selected-card{border:1px solid #d7e2ef;border-radius:12px;background:#fff;overflow:hidden}
+    .municipality-map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.65rem .8rem;border-bottom:1px solid #e4ebf4;background:#f8fbff;font-size:.76rem;color:#53657c}
+    .municipality-map-legend{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+    .municipality-map-gradient{width:112px;height:9px;border-radius:999px;background:linear-gradient(90deg,#2166ac 0%,#4393c3 12.5%,#6ca6d0 25%,#9aafd4 37.5%,#b6a5ce 50%,#cd91b6 62.5%,#df7e91 75%,#d6604d 87.5%,#b2182b 100%)}
+    .municipality-map{display:block;width:100%;height:auto;min-height:390px;background:#f4f8fc}
+    .municipality-shape{fill:#e5ebf2;stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;transition:filter .15s,stroke .15s,stroke-width .15s;cursor:default}
+    .municipality-shape.has-data{cursor:pointer}
+    .municipality-shape.has-data:hover,.municipality-shape.has-data:focus{filter:brightness(.93);stroke:#0f3d77;stroke-width:2;outline:none}
+    .municipality-shape.is-selected{stroke:#f59e0b;stroke-width:3;filter:drop-shadow(0 1px 2px rgba(15,61,119,.28))}
+    .municipality-label{font-size:7.5px;font-weight:600;fill:#123b70;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:1.5px;stroke-linejoin:round;pointer-events:none}
+    .municipality-ranking-card{display:flex;flex-direction:column;min-height:390px}
+    .municipality-ranking-title{padding:.7rem .8rem;border-bottom:1px solid #e4ebf4;background:#f8fbff}
+    .municipality-ranking-title strong{display:block;color:#123b70;font-size:.88rem}
+    .municipality-ranking-title span{font-size:.72rem;color:#67788f}
+    .municipality-ranking-list{overflow:auto;max-height:430px;padding:.35rem}
+    .municipality-ranking-row{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:.45rem;align-items:center;border:1px solid transparent;background:transparent;border-radius:9px;padding:.48rem .52rem;text-align:left;color:#1e3048;cursor:pointer}
+    .municipality-ranking-row:hover,.municipality-ranking-row:focus{background:#eef5ff;outline:none}
+    .municipality-ranking-row.is-selected{border-color:#f5b84c;background:#fff7e8}
+    .municipality-ranking-row .rank{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#eaf2fd;color:#1d5aa7;font-size:.68rem;font-weight:800}
+    .municipality-ranking-row .name{font-weight:800;font-size:.8rem}
+    .municipality-ranking-row .meta{display:block;font-size:.66rem;font-weight:500;color:#6c7b8e;margin-top:.1rem}
+    .municipality-ranking-row .rate{font-weight:900;color:#075e97;font-size:.84rem}
+    .municipality-selected-card{margin-top:.85rem}
+    .municipality-selected-head{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.7rem .85rem;background:#f8fbff;border-bottom:1px solid #e4ebf4}
+    .municipality-selected-head h5{margin:0;color:#123b70;font-size:.9rem}
+    .municipality-selected-head span{font-size:.73rem;color:#607188}
+    .municipality-source-note{font-size:.7rem;color:#68788d;margin:.65rem 0 0;line-height:1.55}
+    .municipality-source-note a{color:#1d5aa7}
+    @media (max-width:900px){.municipality-prototype-layout{grid-template-columns:1fr}.municipality-ranking-card{min-height:0}.municipality-ranking-list{max-height:260px}.municipality-map{min-height:320px}}
+    @media (max-width:600px){.municipality-prototype-head{display:block}.municipality-prototype-badge{display:inline-block;margin-top:.6rem}.municipality-mode-row,.municipality-map-toolbar{align-items:flex-start;flex-direction:column}.municipality-map{min-height:270px}}
+  
+.municipality-mode-row{flex-wrap:wrap}.municipality-prefecture-label{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;color:#123b70}.municipality-prefecture{font:inherit;padding:8px 30px 8px 10px;border:1px solid #adbdce;background:#fff;min-height:40px}.municipality-control-label{display:block;font-size:13px;margin-bottom:6px;color:#53657c}.municipality-mode-button{font-size:14px;min-height:40px}.municipality-map-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin:12px 0;color:#53657c}.municipality-legend-empty{display:flex;gap:7px;align-items:center}.municipality-legend-empty i{width:15px;height:15px;display:inline-block;border:1px solid #a9b3bf;background:#e5e9ef}.municipality-legend-empty i.missing{background:repeating-linear-gradient(135deg,#edf1f5 0 3px,#7e8998 3px 4px,#edf1f5 4px 7px)}.municipality-map{min-height:0}.municipality-map-help{font-size:13px;color:#53657c;margin:10px 14px}.municipality-map-toolbar{flex-wrap:wrap}.municipality-map-gradient{border-radius:0}.municipality-zoom{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#fff}.municipality-zoom button{min-height:38px;padding:5px 10px;border:1px solid #afbfce;background:white;color:#123b70;cursor:pointer;font-size:14px}.municipality-zoom label{font-size:13px;display:flex;gap:6px;align-items:center}.municipality-zoom button:focus-visible,.municipality-prefecture:focus-visible,.municipality-mode-button:focus-visible{outline:3px solid #1759b7;outline-offset:3px}.municipality-condition{display:block;font-size:12px;color:#596b80;font-weight:400;white-space:normal;max-width:460px}.municipality-store-details{padding:12px 14px}.municipality-store-details summary{cursor:pointer;font-size:14px;color:#123b70;min-height:30px}.municipality-ranking-row .name{font-size:14px}.municipality-ranking-row .meta{font-size:12px}.municipality-ranking-row .rate{font-size:14px}.municipality-source-note{font-size:13px;line-height:1.8}.municipality-prototype-head h4{font-size:19px}.municipality-prototype-head p.muted{font-size:14px}.municipality-ranking-title span{font-size:13px}.municipality-prototype-layout{grid-template-columns:minmax(0,1.8fr) minmax(260px,.8fr)}.municipality-ranking-list{max-height:500px}.municipality-selected-card{min-width:0}.municipality-legend-empty{font-style:normal}@media(max-width:900px){.municipality-prototype-layout{grid-template-columns:minmax(0,1fr)}.municipality-ranking-list{max-height:300px}}@media(max-width:600px){.municipality-prototype-head h4{font-size:17px}.municipality-map-gradient{width:90px}.municipality-prototype-layout{gap:12px}.municipality-mode-row{align-items:stretch}.municipality-map-toolbar{font-size:12px}.municipality-zoom button{font-size:13px}.municipality-map-status{font-size:12px}.municipality-legend-empty{flex-wrap:wrap}.municipality-prefecture-label{justify-content:space-between}.municipality-prototype-badge{font-size:12px}.municipality-prototype{min-width:0}}

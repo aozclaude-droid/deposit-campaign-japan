@@ -702,6 +702,14 @@
     }
   }
 
+  function renderMunicipality(data,item,termLabel,detail) {
+    window.renderNationwideShinkinMunicipality?.({data,item,termLabel,detail,onPrefectureChange:(prefecture)=>{
+      if (!PREF_SET.has(prefecture)) return;
+      state.heatmapSelectedPrefecture=prefecture;
+      renderSelection();
+    }});
+  }
+
   function renderSelection() {
     const data = state.heatmapData;
     const detail = q("#heatmapPrefectureDetail");
@@ -714,6 +722,7 @@
       detail.innerHTML = state.heatmapSelectedPrefecture
         ? `<div class="heatmap-detail-heading"><div><h3>${state.heatmapSelectedPrefecture}・${termLabel}</h3><p class="muted">選択条件に一致する比較可能データがありません。</p></div></div>`
         : '<div class="heatmap-empty">地図またはランキングから都道府県を選択してください。</div>';
+      if(state.heatmapSelectedPrefecture)renderMunicipality(data,item||{prefecture:state.heatmapSelectedPrefecture},termLabel,detail);
       return;
     }
 
@@ -724,16 +733,8 @@
       const rows = item.institutions.map((x, i) => `<tr><td>${x.rank || i + 1}</td><th scope="row">${institutionProfileLink(x.institution)}${x.condition_label ? `<small class="comparison-conditions" style="display:block;white-space:normal;font-weight:normal;max-width:460px">${esc(x.condition_label)}</small>` : ""}</th><td>${esc(x.institution_type)}</td><td class="rate">${formatRate(x.averageRate)}</td><td>${x.source_date || "—"}</td></tr>`).join("");
       detail.innerHTML = `<div class="heatmap-detail-heading"><div><p class="section-kicker">PREFECTURE DETAIL</p><h3>${item.prefecture}・${termLabel}</h3><p class="muted">${data.rateLabel}平均 ${formatRate(item.averageRate)} / ${item.institutionCount}金融機関</p></div></div><div class="table-scroll"><table class="heatmap-detail-table"><thead><tr><th>順位</th><th>金融機関</th><th>金融機関種別</th><th>${data.rateLabel}</th><th>基準日</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    try {
-      window.renderAichiShinkinMunicipalityPrototype?.({ data, item, termLabel, detail });
-    } catch (error) {
-      console.error("[AichiMunicipalityPrototype] render failed", error);
-    }
-    try {
-      window.renderGifuShinkinMunicipalityPrototype?.({ data, item, termLabel, detail });
-    } catch (error) {
-      console.error("[GifuMunicipalityPrototype] render failed", error);
-    }
+    renderMunicipality(data,item,termLabel,detail);
+
   }
 
   function renderOnline() {
@@ -825,7 +826,6 @@
     if (product && !product.dataset.unifiedBound) {
       product.dataset.unifiedBound = "1";
       product.addEventListener("change", () => {
-        state.heatmapSelectedPrefecture = "";
         configureControls();
         renderUnifiedSafe();
       });

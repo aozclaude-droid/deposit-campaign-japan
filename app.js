@@ -2080,7 +2080,6 @@ function bindEvents() {
   $$(".heatmap-term-button").forEach((button) => button.addEventListener("click", () => {
     if (button.disabled) return;
     state.heatmapTermKey = button.dataset.heatmapTerm;
-    state.heatmapSelectedPrefecture = "";
     $$(".heatmap-term-button").forEach((item) => {
       const active = item === button;
       item.classList.toggle("is-active", active);
@@ -2090,12 +2089,10 @@ function bindEvents() {
   }));
   $("#heatmapProductFilter").addEventListener("change", () => {
     syncHeatmapTermControls();
-    state.heatmapSelectedPrefecture = "";
     state.heatmapRendered = false;
     if (state.activeView === "heatmap") renderPrefectureHeatmap();
   });
   ["#heatmapInstitutionTypeFilter", "#heatmapStatusFilter", "#heatmapCampaignDateFrom", "#heatmapCampaignDateTo", "#heatmapRateBasis"].forEach((id) => $(id).addEventListener("change", () => {
-    state.heatmapSelectedPrefecture = "";
     scheduleHeatmap();
   }));
   $("#resetHeatmap").addEventListener("click", () => resetHeatmapControls(true));

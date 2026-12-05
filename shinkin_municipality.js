@@ -1,0 +1,126 @@
+(function(root){'use strict';
+const COLORS=['#2166ac','#4393c3','#6ca6d0','#9aafd4','#b6a5ce','#cd91b6','#df7e91','#d6604d','#b2182b'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rounded=n=>Number.isFinite(n)?Number(n.toFixed(6)):null;
+const formatRate=n=>Number.isFinite(n)?Number(n.toFixed(3)).toLocaleString('ja-JP',{maximumFractionDigits:3})+'%':'—';
+function colorFor(value,min,max){if(!Number.isFinite(value))return '#e5e9ef';value=rounded(value);min=rounded(min);max=rounded(max);if(min===null||max===null||max<=min)return COLORS[3];return COLORS[Math.min(8,Math.max(0,Math.floor((value-min)/(max-min)*9)))];}
+function creditInstitutions(data){return (data?.selectedTypeRankingInstitutions||data?.regionalInstitutions||[]).filter(x=>(x.institution_type||x.records?.[0]?.institution_type)==='信用金庫'&&Number.isFinite(x.averageRate));}
+function buildMunicipalities({data,branchData,geoJson,mode='branches'}){
+ const rates=new Map(creditInstitutions(data).map(x=>[x.institution,x])),names=new Map(geoJson.features.map(f=>[f.properties.code,f.properties.name.replace(branchData.metadata.prefecture,'')])),groups=new Map();
+ for(const source of branchData.institutions){const coverage=mode==='headquarters'?(source.headquarters?.code?.startsWith(branchData.metadata.prefecture_code)?{[source.headquarters.code]:1}:{}):source.coverage;
+  for(const [code,count] of Object.entries(coverage||{})){if(!names.has(code))continue;if(!groups.has(code))groups.set(code,{code,municipality:names.get(code),members:[]});const rate=rates.get(source.institution);groups.get(code).members.push({...(rate||{}),institution:source.institution,rate:rate?.averageRate??null,source,branchCount:mode==='branches'?count:1,stores:source.stores.filter(s=>s.municipality_code===code)});}
+ }
+ return [...groups.values()].map(g=>{const valid=g.members.filter(x=>Number.isFinite(x.rate));return {...g,institutions:valid,averageRate:valid.length?valid.reduce((s,x)=>s+x.rate,0)/valid.length:null,maximumRate:valid.length?Math.max(...valid.map(x=>x.maximumRate??x.rate)):null,institutionCount:valid.length,locatedInstitutionCount:g.members.length,confirmedBranchCount:g.members.reduce((s,x)=>s+x.branchCount,0)};}).sort((a,b)=>(b.averageRate??-Infinity)-(a.averageRate??-Infinity)||a.municipality.localeCompare(b.municipality,'ja'));
+}
+function ranks(groups){let last=null,rank=0;return groups.map((g,i)=>{const n=rounded(g.averageRate);if(i===0||n!==last)rank=i+1;last=n;return {...g,rank};});}
+root.ShinkinMunicipalityModel={buildMunicipalities,colorFor,creditInstitutions,ranks,rounded};
+if(typeof document==='undefined')return;
+const MANIFEST='r1_assets/shinkin_municipalities/manifest.json?v=20261206-1',cache=new Map();let manifestPromise,mode='branches',scaleMode='national',selected='';
+const profile=name=>'<a href="index.html?institution='+encodeURIComponent(name)+'">'+esc(name)+'</a>';
+function json(url){return fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});}
+function manifest(){if(!manifestPromise)manifestPromise=json(MANIFEST).catch(e=>{manifestPromise=null;throw e;});return manifestPromise;}
+function load(entry){if(cache.has(entry.code)){const p=cache.get(entry.code);cache.delete(entry.code);cache.set(entry.code,p);return p;}const p=Promise.all([json(entry.geometry_url+'?v=20261206-1'),json(entry.stores_url+'?v=20261206-1')]).catch(e=>{cache.delete(entry.code);throw e;});cache.set(entry.code,p);while(cache.size>3)cache.delete(cache.keys().next().value);return p;}
+  function walkCoordinates(value, callback) {
+    if (!Array.isArray(value)) return;
+    if (value.length >= 2 && typeof value[0] === "number" && typeof value[1] === "number") {
+      callback(value);
+      return;
+    }
+    value.forEach((child) => walkCoordinates(child, callback));
+  }
+
+  function projection(geoJson, width, height, padding) {
+    let minLon = Infinity;
+    let minLat = Infinity;
+    let maxLon = -Infinity;
+    let maxLat = -Infinity;
+    geoJson.features.forEach((feature) => walkCoordinates(feature.geometry.coordinates, ([lon, lat]) => {
+      minLon = Math.min(minLon, lon);
+      minLat = Math.min(minLat, lat);
+      maxLon = Math.max(maxLon, lon);
+      maxLat = Math.max(maxLat, lat);
+    }));
+    const cosLat=Math.cos((minLat+maxLat)/2*Math.PI/180);const lonRange = (maxLon - minLon)*cosLat || 1;
+    const latRange = maxLat - minLat || 1;
+    const scale = Math.min((width - padding * 2) / lonRange, (height - padding * 2) / latRange);
+    const offsetX = (width - lonRange * scale) / 2;
+    const offsetY = (height - latRange * scale) / 2;
+    return ([lon, lat]) => [offsetX + (lon - minLon) * cosLat * scale, offsetY + (maxLat - lat) * scale];
+  }
+
+  function geometryPath(geometry, project) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    return polygons.map((polygon) => polygon.map((ring) => ring.map((point, index) => {
+      const [x, y] = project(point);
+      return `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
+    }).join("") + "Z").join("")).join("");
+  }
+
+  function ringArea(ring) {
+    let area = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+      area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+    }
+    return Math.abs(area / 2);
+  }
+
+  function labelPoint(geometry, project) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    const outer = polygons.map((polygon) => polygon[0]).sort((a, b) => ringArea(b) - ringArea(a))[0] || [];
+    if (!outer.length) return [0, 0];
+    const bounds = outer.reduce((box, point) => ({
+      minX: Math.min(box.minX, point[0]), maxX: Math.max(box.maxX, point[0]),
+      minY: Math.min(box.minY, point[1]), maxY: Math.max(box.maxY, point[1])
+    }), { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity });
+    return project([(bounds.minX + bounds.maxX) / 2, (bounds.minY + bounds.maxY) / 2]);
+  }
+
+  function labelColor(backgroundColor) {
+    const hex = String(backgroundColor || "").replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(hex)) return "#26384f";
+    const channel = (offset) => {
+      const value = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+    return luminance < 0.34 ? "#ffffff" : "#26384f";
+  }
+
+
+function selectedTable(group,data){
+ if(!group)return '<div class="heatmap-empty">地図またはランキングから市区町村を選択してください。</div>';
+ const members=group.members||[],sorted=ranks(members.slice().sort((a,b)=>(b.rate??-Infinity)-(a.rate??-Infinity)||a.institution.localeCompare(b.institution,'ja')).map(x=>({...x,averageRate:x.rate}))),rows=sorted.map(x=>'<tr><td>'+(Number.isFinite(x.rate)?x.rank:'—')+'</td><th scope="row">'+profile(x.institution)+(x.condition_label?'<small class="municipality-condition">'+esc(x.condition_label)+'</small>':'')+'</th><td>'+x.branchCount+(mode==='branches'?'店':'本店')+'</td><td class="rate">'+formatRate(x.rate)+'</td><td>'+formatRate(x.maximumRate??x.rate)+'</td><td>'+esc(x.source_date||'')+'</td></tr>').join('');
+ const stores=members.flatMap(x=>x.stores.map(s=>({...s,institution:x.institution}))),locations=stores.map(s=>'<tr><th scope="row">'+profile(s.institution)+'</th><td><a href="'+esc(s.source_url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a></td><td>'+esc(s.address)+'</td></tr>').join('');
+ return '<div class="municipality-selected-head"><div><h5>'+esc(group.municipality)+'・信用金庫別内訳</h5><span>'+group.institutionCount+'先の金利を比較 / 所在確認 '+members.length+'先</span></div><strong>'+formatRate(group.averageRate)+'</strong></div>'+(rows?'<div class="table-scroll"><table class="heatmap-detail-table"><thead><tr><th>順位</th><th>金融機関・金利条件</th><th>'+ (mode==='branches'?'収録店舗数':'所在地')+'</th><th>'+esc(data.rateLabel||'機関内平均')+'</th><th>最高金利</th><th>金利の基準日</th></tr></thead><tbody>'+rows+'</tbody></table></div><details class="municipality-store-details"><summary>店舗名・所在地・公式検索を確認（'+stores.length+'件）</summary><div class="table-scroll"><table class="heatmap-detail-table"><thead><tr><th>信用金庫</th><th>店舗名</th><th>所在地</th></tr></thead><tbody>'+locations+'</tbody></table></div></details>':'<div class="heatmap-empty">この市区町村の店舗情報は収録されていません。店舗が存在しないと断定するものではありません。</div>');
+}
+function draw(section,geoJson,branchData,entry,data,allEntries){
+ if(!section.isConnected)return;
+ const groups=buildMunicipalities({data,branchData,geoJson,mode}),byCode=new Map(groups.map(g=>[g.code,g])),comparable=ranks(groups.filter(g=>Number.isFinite(g.averageRate))),rates=(scaleMode==='national'?creditInstitutions(data).map(x=>x.averageRate):comparable.map(g=>g.averageRate)),min=rates.length?Math.min(...rates):null,max=rates.length?Math.max(...rates):null;
+ if(!byCode.has(selected))selected=comparable[0]?.code||groups[0]?.code||'';
+ const width=900,height=640,project=projection(geoJson,width,height,24),paths=geoJson.features.map(f=>{const g=byCode.get(f.properties.code),name=f.properties.name.replace(entry.name,''),label=name+'：'+(Number.isFinite(g?.averageRate)?formatRate(g.averageRate)+' / '+g.institutionCount+'信用金庫':g?'店舗情報あり・選択条件の比較可能金利なし':'店舗情報の収録なし'),fill=g&&!Number.isFinite(g.averageRate)?'url(#municipalityMissingRate)':colorFor(g?.averageRate,min,max);return '<path class="municipality-shape has-data'+(f.properties.code===selected?' is-selected':'')+'" data-code="'+f.properties.code+'" d="'+geometryPath(f.geometry,project)+'" style="fill:'+fill+'" fill-rule="evenodd" role="button" tabindex="0" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title></path>';}).join('');
+ const labels=geoJson.features.filter(f=>byCode.has(f.properties.code)).map(f=>{const [x,y]=labelPoint(f.geometry,project),g=byCode.get(f.properties.code),textColor=labelColor(colorFor(g.averageRate,min,max));return '<text class="municipality-label" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" style="fill:'+textColor+';stroke:'+(textColor==='#ffffff'?'#3a3a3a':'#ffffff')+'">'+esc(g.municipality.replace(/^(.+市)(.+区)$/,'$2'))+'</text>';}).join('');
+ const ranking=comparable.map(g=>'<button type="button" class="municipality-ranking-row'+(g.code===selected?' is-selected':'')+'" data-code="'+g.code+'"><span class="rank">'+g.rank+'</span><span><span class="name">'+esc(g.municipality)+'</span><span class="meta">'+g.institutionCount+' / 所在 '+g.locatedInstitutionCount+'先'+(mode==='branches'?' / '+g.confirmedBranchCount+'店':'')+'</span></span><span class="rate">'+formatRate(g.averageRate)+'</span></button>').join('');
+ const missing=groups.filter(g=>!Number.isFinite(g.averageRate)).length,summary=entry.municipality_count+'市区町村 / 所在情報 '+groups.length+' / 金利比較 '+comparable.length+(missing?'（金利なし '+missing+'）':''),term=data.mode==='base_ordinary'?'普通預金':data.term?.label||'',metric=data.mode==='campaign'?'キャンペーン金利（機関内平均）':data.rateLabel||'通常金利';
+ section.innerHTML='<div class="municipality-prototype-head"><div><p class="section-kicker">MUNICIPALITY RATE MAP / 47 PREFECTURES</p><h4>'+esc(entry.name)+'・信用金庫 市区町村金利ヒートマップ</h4><p class="muted">'+esc(data.label||'預金')+' / '+esc(term)+' / '+esc(metric)+'。'+(mode==='branches'?'本支店・出張所が所在する信用金庫を1先ずつ数えた均等平均。':'本店営業店舗の所在地を基準とした均等平均。')+'</p></div><span class="municipality-prototype-badge">全国254信用金庫 / 47都道府県</span></div>'+
+ '<div class="municipality-mode-row"><label class="municipality-prefecture-label">都道府県<select class="municipality-prefecture" aria-label="市区町村地図の都道府県">'+allEntries.map(e=>'<option value="'+esc(e.name)+'"'+(e.code===entry.code?' selected':'')+'>'+esc(e.name)+'</option>').join('')+'</select></label><div><span class="municipality-control-label">所在地の基準</span><div class="municipality-mode-switch" role="group" aria-label="所在地の基準"><button type="button" class="municipality-mode-button'+(mode==='branches'?' is-active':'')+'" data-mode="branches" aria-pressed="'+(mode==='branches')+'">本支店所在地</button><button type="button" class="municipality-mode-button'+(mode==='headquarters'?' is-active':'')+'" data-mode="headquarters" aria-pressed="'+(mode==='headquarters')+'">本店所在地</button></div></div><div><span class="municipality-control-label">色の比較範囲</span><div class="municipality-mode-switch" role="group" aria-label="色の比較範囲"><button type="button" class="municipality-mode-button'+(scaleMode==='national'?' is-active':'')+'" data-scale="national" aria-pressed="'+(scaleMode==='national')+'">全国共通</button><button type="button" class="municipality-mode-button'+(scaleMode==='prefecture'?' is-active':'')+'" data-scale="prefecture" aria-pressed="'+(scaleMode==='prefecture')+'">県内</button></div></div></div>'+
+ '<div class="municipality-map-status"><span>'+entry.institution_count+'信用金庫・'+entry.store_count+'店の所在地を収録 / 2026年12月6日取得</span><span class="municipality-legend-empty"><i></i>店舗情報なし <i class="missing"></i>店舗あり・金利なし</span></div><div class="municipality-prototype-layout"><div class="municipality-map-card"><div class="municipality-map-toolbar"><span>'+summary+'</span><span class="municipality-map-legend"><span>低 '+formatRate(min)+'</span><span class="municipality-map-gradient"></span><span>高 '+formatRate(max)+'</span>'+(rounded(min)!==null&&rounded(min)===rounded(max)?'<strong>同率・同色</strong>':'')+'</span></div>'+
+ '<div class="municipality-zoom" role="group" aria-label="地図の拡大縮小"><button type="button" data-zoom="in" aria-label="地図を拡大">＋</button><button type="button" data-zoom="out" aria-label="地図を縮小">−</button><button type="button" data-zoom="all">全域</button><button type="button" data-zoom="locations">店舗分布</button><button type="button" data-zoom="selected">選択市区町村を拡大</button><label><input type="checkbox" class="municipality-show-labels" checked>市区町村名</label></div>'+
+ '<svg class="municipality-map" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(entry.name)+'信用金庫の市区町村別金利地図"><defs><pattern id="municipalityMissingRate" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#edf1f5"/><path d="M-1,1L1,-1M0,7L7,0M6,8L8,6" stroke="#7e8998" stroke-width="1"/></pattern></defs>'+paths+labels+'</svg><p class="municipality-map-help">市区町村やランキングを選ぶと内訳を表示。拡大後はShift＋ドラッグで移動できます。</p></div><div class="municipality-ranking-card"><div class="municipality-ranking-title"><strong>市区町村ランキング</strong><span>信用金庫均等平均・同率は同順位</span></div><div class="municipality-ranking-list">'+(ranking||'<div class="heatmap-empty">この条件の比較可能な金利はありません。</div>')+'</div></div></div><div class="municipality-selected-card">'+selectedTable(byCode.get(selected),data)+'</div>'+
+ '<p class="municipality-source-note">色の基準：'+(scaleMode==='national'?'選択条件に合う全国の信用金庫の金利幅（全国共通）。':'県内の市区町村平均の金利幅。')+' 店舗数で加重しません。金融機関単位の収録金利を所在地に対応させた比較で、店舗ごとの適用金利を示すものではありません。店舗限定・ネット専用・対象者等の条件は金融機関の詳細をご確認ください。<br>店舗所在地：<a href="https://www.shinkin.org/" target="_blank" rel="noopener">全国信用金庫協会</a>の<a href="https://www.areamarker.com/shinkin/" target="_blank" rel="noopener">公式店舗検索</a>（全国7,033件からネット専用等13件を除く7,020件）。本店は店舗名で本店営業店舗を特定。店舗内店舗は検索の店舗ID単位。境界：<a href="https://github.com/geolonia/japanese-admins" target="_blank" rel="noopener">Geolonia japanese-admins</a>（2026年1月1日、国土交通省の国土数値情報を加工・簡略化、CC BY 4.0互換規約／Geolonia MIT）。</p>';
+ const svg=section.querySelector('svg.municipality-map');let view=[0,0,width,height],drag=null,moved=false;
+ function setView(v){if(v.every(Number.isFinite)&&v[2]>0&&v[3]>0){const cx=v[0]+v[2]/2,cy=v[1]+v[3]/2,w=Math.max(v[2],v[3]*width/height),h=w*height/width;view=[cx-w/2,cy-h/2,w,h];svg.setAttribute('viewBox',view.join(' '));section.querySelectorAll('.municipality-label').forEach(t=>{t.style.fontSize=(7.5*w/width)+'px';t.style.strokeWidth=(1.5*w/width)+'px';});}}
+ function fitLocations(){const boxes=[...svg.querySelectorAll('[data-code]')].filter(p=>byCode.has(p.dataset.code)).map(p=>p.getBBox());if(!boxes.length)return;const minX=Math.min(...boxes.map(b=>b.x)),minY=Math.min(...boxes.map(b=>b.y)),maxX=Math.max(...boxes.map(b=>b.x+b.width)),maxY=Math.max(...boxes.map(b=>b.y+b.height)),w=Math.max(15,maxX-minX)*1.08,h=Math.max(15,maxY-minY)*1.08;setView([minX-(w-(maxX-minX))/2,minY-(h-(maxY-minY))/2,w,h]);}if(entry.code==='13')fitLocations();
+ function select(code){selected=code;section.querySelectorAll('[data-code]').forEach(e=>e.classList.toggle('is-selected',e.dataset.code===code));const group=byCode.get(code)||{code,municipality:geoJson.features.find(f=>f.properties.code===code)?.properties.name.replace(entry.name,''),members:[],institutionCount:0};section.querySelector('.municipality-selected-card').innerHTML=selectedTable(group,data);}
+ section.querySelectorAll('.municipality-shape,.municipality-ranking-row').forEach(e=>{e.addEventListener('click',()=>{if(!moved)select(e.dataset.code);});if(e.matches('.municipality-shape'))e.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(e.dataset.code);}});});
+ section.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;selected='';draw(section,geoJson,branchData,entry,data,allEntries);}));section.querySelectorAll('[data-scale]').forEach(b=>b.addEventListener('click',()=>{scaleMode=b.dataset.scale;draw(section,geoJson,branchData,entry,data,allEntries);}));
+ section.querySelector('.municipality-prefecture').addEventListener('change',e=>section.onPrefectureChange?.(e.target.value));section.querySelector('.municipality-show-labels').addEventListener('change',e=>{section.querySelectorAll('.municipality-label').forEach(l=>l.style.display=e.target.checked?'':'none');});
+ section.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.zoom==='all')setView([0,0,width,height]);else if(b.dataset.zoom==='locations')fitLocations();else if(b.dataset.zoom==='selected'){const p=svg.querySelector('[data-code="'+selected+'"]');if(p){const box=p.getBBox(),w=Math.max(box.width,12)*1.2,h=Math.max(box.height,12)*1.2;setView([box.x-(w-box.width)/2,box.y-(h-box.height)/2,w,h]);}}else{const f=b.dataset.zoom==='in'?.65:1/.65,w=Math.min(width*2,Math.max(4,view[2]*f)),h=w*height/width;setView([view[0]+(view[2]-w)/2,view[1]+(view[3]-h)/2,w,h]);}}));
+ svg.addEventListener('pointerdown',e=>{if(!e.shiftKey)return;drag={x:e.clientX,y:e.clientY,view:[...view]};moved=false;svg.setPointerCapture(e.pointerId);e.preventDefault();});svg.addEventListener('pointermove',e=>{if(!drag)return;moved=true;const r=svg.getBoundingClientRect();setView([drag.view[0]-(e.clientX-drag.x)/r.width*drag.view[2],drag.view[1]-(e.clientY-drag.y)/r.height*drag.view[3],...drag.view.slice(2)]);});svg.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0);});
+ root.shinkinMunicipalityState={prefecture:entry.name,entry,groups,mode,productMode:data.mode,rateBasis:data.rateLabel,term:data.term,scaleMode,min,max,branchData};
+}
+root.renderNationwideShinkinMunicipality=({data,item,termLabel,detail,onPrefectureChange})=>{
+ detail.querySelector('#shinkinMunicipalityHeatmap')?.remove();const types=data?.institutionTypes||[];if(!item?.prefecture||(types.length&&!types.includes('信用金庫')))return;
+ const section=document.createElement('section');section.id='shinkinMunicipalityHeatmap';section.className='municipality-prototype';section.onPrefectureChange=onPrefectureChange;section.setAttribute('aria-label','信用金庫の市区町村別金利');section.innerHTML='<div class="heatmap-empty">'+esc(item.prefecture)+'の店舗所在地と'+esc(termLabel)+'の市区町村地図を読み込んでいます…</div>';detail.appendChild(section);
+ function render(){manifest().then(m=>{const entry=m.prefectures.find(p=>p.name===item.prefecture);if(!entry)throw Error('都道府県の境界情報なし');return load(entry).then(([geo,stores])=>draw(section,geo,stores,entry,data,m.prefectures));}).catch(e=>{if(!section.isConnected)return;section.innerHTML='<div class="heatmap-empty">店舗・地図データを取得できませんでした。取得失敗をデータなしとは扱いません。<p>'+esc(e.message)+'</p><button type="button" class="municipality-retry">再読み込み</button></div>';section.querySelector('button').addEventListener('click',render);});}render();
+};
+})(typeof window==='undefined'?globalThis:window);
