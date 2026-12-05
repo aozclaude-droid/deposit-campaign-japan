@@ -27,7 +27,7 @@
   "base_rate_pending_campaign_candidates": 0,
   "base_rate_latest_standard_rows_added": 16,
   "base_rate_latest_reference_rows_added": 275,
-  "campaign_record_count": 19110,
+  "campaign_record_count": 20147,
   "campaign_resumed_review_added": 5,
   "campaign_resumed_review_date": "2026-11-20",
   "base_rate_final_individual_review_completed": true,
@@ -225,5 +225,11 @@
     "closure_rows": 13,
     "corrections": 63,
     "web_records": 20156
+  },
+  "chita_user_source_review": {
+    "publication_id": "CHITA_USER_SOURCE_REVIEW_20261205",
+    "source_documents": 3,
+    "new_campaign_rows": 7,
+    "normal_rate_changes": 0
   }
 }

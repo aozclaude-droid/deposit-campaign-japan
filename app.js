@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.05.4";
+const APP_VERSION = "2026.12.05.5";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -67,9 +67,9 @@ function ensureBaseRateView() {
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-05",
   "label": "2026年12月5日 全国巡回・公式資料の照査",
-  "expectedTotalRecords": 20156,
+  "expectedTotalRecords": 20163,
   "addedStartIndex": 19547,
-  "addedCount": 606,
+  "addedCount": 613,
   "updatedCount": 73,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 16,
@@ -80,9 +80,10 @@ const LATEST_UPDATE = {
   "segmentLabel": "全国のキャンペーン・普通預金・通常定期",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "追加・改定・履歴補完",
-  "leadText": "全国1,017金融機関を対象に差分巡回し、キャンペーン等606明細、通常金利819明細を追加・履歴補完しました。過去情報と現行情報、金利改定と転記訂正を区別しています。",
-  "compactText": "SBI新生銀行の冬のペア円定期、あおぞら銀行のBANK The Giftスペシャル、三井住友信託銀行の12月プランなどを反映。通常金利の現行・改定予定、早期終了と当初予定日も区別。",
+  "leadText": "全国1,017金融機関を対象に差分巡回し、キャンペーン等613明細、通常金利819明細を追加・履歴補完しました。過去情報と現行情報、金利改定と転記訂正を区別しています。",
+  "compactText": "知多信用金庫の利用者提供3資料を照合し、ダブル資産運用・楽笑人生退職金の7条件を追加。SBI新生銀行の冬のペア円定期、あおぞら銀行のBANK The Giftスペシャル、三井住友信託銀行の12月プランなどを反映。通常金利の現行・改定予定、早期終了と当初予定日も区別。",
   "featuredInstitutions": [
+    "知多信用金庫",
     "SBI新生銀行",
     "あおぞら銀行",
     "三井住友信託銀行",
@@ -779,19 +780,26 @@ const LATEST_UPDATE = {
     20137,
     20138,
     20139,
+    20140,
+    20141,
+    20142,
     20143,
     20144,
     20145,
     20146,
-    20147,
-    20148,
-    20149,
     20150,
     20151,
     20152,
     20153,
     20154,
-    20155
+    20155,
+    20156,
+    20157,
+    20158,
+    20159,
+    20160,
+    20161,
+    20162
   ]
 };
 let TODAY_ISO = localIso(new Date());
