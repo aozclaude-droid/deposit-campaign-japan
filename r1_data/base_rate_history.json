@@ -1,104 +1,104 @@
 {
   "schema_version": "2.0",
   "storage": "partitioned-base-rate-history",
-  "record_count": 45113,
-  "updated_at": "2026-12-03",
+  "record_count": 45704,
+  "updated_at": "2026-12-05",
   "parts": [
     {
-      "path": "base_rate_history_parts/00-11cd6c4a6144ba94b790.json",
-      "sha256": "11cd6c4a6144ba94b7900b3fcaedfedf5ef353a9aff9efcd4ccc4f1ff4076d36",
-      "record_count": 2389,
-      "bytes": 7070390
+      "path": "base_rate_history_parts/00-96c0aa7e1ee4d105f34a.json",
+      "sha256": "96c0aa7e1ee4d105f34abca9146aebadba2b6a31c65137c8d14593bb1db6ea02",
+      "record_count": 2456,
+      "bytes": 7235325
     },
     {
-      "path": "base_rate_history_parts/01-57c5f20d593d4706f011.json",
-      "sha256": "57c5f20d593d4706f011c2d66bb520ccb18aaf9ecfc506c90c8b6e943d547ec1",
-      "record_count": 3349,
-      "bytes": 9547133
+      "path": "base_rate_history_parts/01-20bf96a6b189b4a0dbf4.json",
+      "sha256": "20bf96a6b189b4a0dbf48ffe9b523de3267b5708d75aa0c336dde82632cf9993",
+      "record_count": 3398,
+      "bytes": 9685486
     },
     {
-      "path": "base_rate_history_parts/02-4069fa32ca4ded3b990e.json",
-      "sha256": "4069fa32ca4ded3b990e00f1fb7b8e5fe29fe37fb741cefb467c2945239bd823",
-      "record_count": 3551,
-      "bytes": 10894034
+      "path": "base_rate_history_parts/02-182ed0d48cb9da83345e.json",
+      "sha256": "182ed0d48cb9da83345e58b9c36057a90eccda7dbd1058766577e3d6d2b3bf34",
+      "record_count": 3589,
+      "bytes": 11002880
     },
     {
-      "path": "base_rate_history_parts/03-ebadef48078a72d1918b.json",
-      "sha256": "ebadef48078a72d1918b75280d7e9f827827b1331f97241baf69a5655f2a9ec8",
-      "record_count": 2556,
-      "bytes": 7199691
+      "path": "base_rate_history_parts/03-bfbbb54fc0b198a15e76.json",
+      "sha256": "bfbbb54fc0b198a15e76ce4b5803fd6b746ff344146956d4cd1bbcf2488fd217",
+      "record_count": 2558,
+      "bytes": 7205958
     },
     {
-      "path": "base_rate_history_parts/04-13f550dfa8aafc634c23.json",
-      "sha256": "13f550dfa8aafc634c238805bd278c7dc528f1cfa9c9b979018dbd093b9576b1",
-      "record_count": 2556,
-      "bytes": 7098488
+      "path": "base_rate_history_parts/04-c1fed8dac561cd00945c.json",
+      "sha256": "c1fed8dac561cd00945cebafcd43d84aaabc52fb873daded3a524c9ff2ac2585",
+      "record_count": 2691,
+      "bytes": 7441451
     },
     {
-      "path": "base_rate_history_parts/05-a346f0921a3167e7e4d5.json",
-      "sha256": "a346f0921a3167e7e4d57d75c92b799e6a28f0f262b22f977dec2da2e842370e",
-      "record_count": 2595,
-      "bytes": 6994615
+      "path": "base_rate_history_parts/05-35cda3fd03c50d0542c2.json",
+      "sha256": "35cda3fd03c50d0542c2efada7304b55b3b614fd37918644028b3e77dd63ff0f",
+      "record_count": 2638,
+      "bytes": 7110195
     },
     {
-      "path": "base_rate_history_parts/06-4502a20045c7699c9136.json",
-      "sha256": "4502a20045c7699c9136d94775b65e1b880b5fb19414914c3cd33c7d8d2a2dc0",
-      "record_count": 2069,
-      "bytes": 5269533
+      "path": "base_rate_history_parts/06-bdd1701aa0fab59688d9.json",
+      "sha256": "bdd1701aa0fab59688d9f60f2788156b8af2f9b9c52385ec534bf862d0aba49f",
+      "record_count": 2081,
+      "bytes": 5300029
     },
     {
-      "path": "base_rate_history_parts/07-cebadf820040f9d63dd4.json",
-      "sha256": "cebadf820040f9d63dd4f60b6135bf727c3e94153759edf698ecfdfe944c0b7a",
-      "record_count": 2868,
-      "bytes": 8030761
+      "path": "base_rate_history_parts/07-4b3a296c5ab4758d88f0.json",
+      "sha256": "4b3a296c5ab4758d88f0565bee998bb014bb9786b10a4e477b9f8f488429faa9",
+      "record_count": 2892,
+      "bytes": 8094573
     },
     {
-      "path": "base_rate_history_parts/08-9f5dca9422277f565692.json",
-      "sha256": "9f5dca9422277f565692b7142a85853bd8fe059ef5f7e77d265b33b3082c5338",
-      "record_count": 2790,
-      "bytes": 8017061
+      "path": "base_rate_history_parts/08-82068c3047f2b721234b.json",
+      "sha256": "82068c3047f2b721234b01ce1d62125d45dd84c461ec22fb2d2605167c8b5592",
+      "record_count": 2832,
+      "bytes": 8128210
     },
     {
-      "path": "base_rate_history_parts/09-b413d9a05b6636fb2b34.json",
-      "sha256": "b413d9a05b6636fb2b3491537af5682a3339e41cda2036d84ec101113c0a0243",
-      "record_count": 2288,
-      "bytes": 5940769
+      "path": "base_rate_history_parts/09-6d7cb86c2ac9d679200c.json",
+      "sha256": "6d7cb86c2ac9d679200c6e4093ef1cb7c64faebb93a1092c686f3ff20397d35d",
+      "record_count": 2330,
+      "bytes": 6046526
     },
     {
-      "path": "base_rate_history_parts/0a-7d6a39fc28186dc84690.json",
-      "sha256": "7d6a39fc28186dc84690e2d0db6078cbf8c6092b7064c20bdd54edaa9e4ae513",
-      "record_count": 3299,
-      "bytes": 9252414
+      "path": "base_rate_history_parts/0a-d63c8c9c4cd685391953.json",
+      "sha256": "d63c8c9c4cd685391953c4908d2527f6d67a318d99e24aa17315b4755116bb63",
+      "record_count": 3323,
+      "bytes": 9321317
     },
     {
-      "path": "base_rate_history_parts/0b-4b7303da536a4807d3d2.json",
-      "sha256": "4b7303da536a4807d3d23ecff4a6c604f9be04c48b522ba15f50a4392a78bd86",
-      "record_count": 3585,
-      "bytes": 10255451
+      "path": "base_rate_history_parts/0b-3cc7cec416a730cf1a0e.json",
+      "sha256": "3cc7cec416a730cf1a0e2a8c1276e745ee00d3d1ff61475a279f5000b69c2514",
+      "record_count": 3627,
+      "bytes": 10370475
     },
     {
-      "path": "base_rate_history_parts/0c-0b8c0542822b33a426e5.json",
-      "sha256": "0b8c0542822b33a426e50d4ac96327ee2c3612bc01185811a25f6f94bbf218c0",
-      "record_count": 3041,
-      "bytes": 8400659
+      "path": "base_rate_history_parts/0c-cf909813fa5306653702.json",
+      "sha256": "cf909813fa5306653702deeb3f7ad393d778bcbab790775fb009a2d076c30818",
+      "record_count": 3069,
+      "bytes": 8481205
     },
     {
-      "path": "base_rate_history_parts/0d-4fde3f8327dcff174e39.json",
-      "sha256": "4fde3f8327dcff174e399428c1d495ab46a0a1446085c9b5edc7940c72e99196",
-      "record_count": 3000,
-      "bytes": 8870623
+      "path": "base_rate_history_parts/0d-b61d4186a50e495af92b.json",
+      "sha256": "b61d4186a50e495af92b8c0837a38d0a3cce0eae2377e850003902e9691e6d9f",
+      "record_count": 3019,
+      "bytes": 8922483
     },
     {
-      "path": "base_rate_history_parts/0e-72b2eb986f5d930c5961.json",
-      "sha256": "72b2eb986f5d930c596146cb1b670fe32616225013b4e830a9794d02fcdd1e4d",
-      "record_count": 2243,
-      "bytes": 5905199
+      "path": "base_rate_history_parts/0e-896bf31a339e40599bf4.json",
+      "sha256": "896bf31a339e40599bf4c94a31d3f415c821c30488e3fe889df4d292c0122703",
+      "record_count": 2246,
+      "bytes": 5913973
     },
     {
-      "path": "base_rate_history_parts/0f-78478b0d9e842958a589.json",
-      "sha256": "78478b0d9e842958a589bb26c1fdac631faba784c201af300c7fdbc6bf8e40cc",
-      "record_count": 2934,
-      "bytes": 8551580
+      "path": "base_rate_history_parts/0f-194240ad009a4f3a0ab4.json",
+      "sha256": "194240ad009a4f3a0ab4c506c4ed57fbae974fe7b56987a7a1e41a6d212363b4",
+      "record_count": 2955,
+      "bytes": 8606027
     }
   ]
 }
