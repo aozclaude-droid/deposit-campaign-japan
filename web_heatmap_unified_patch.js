@@ -992,9 +992,9 @@
   }
 
   document.addEventListener("shinkin:select-municipality",event=>{
-    const {prefecture,code}=event.detail||{};
+    const {prefecture,code,mode}=event.detail||{};
     if(!PREF_SET.has(prefecture))return;
-    window.selectShinkinMunicipalityCode?.(code);
+    window.selectShinkinMunicipalityCode?.(code,mode);
     state.heatmapSelectedPrefecture=prefecture;
     renderSelection();
   });
