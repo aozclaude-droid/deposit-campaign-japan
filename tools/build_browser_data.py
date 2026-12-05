@@ -69,6 +69,13 @@ def build(source, output):
     receipt={'history_records':len(rows),'institutions':len(groups),'history_view_bytes':index['history_view']['bytes'],
              'full_history_bytes':sum(p.get('bytes',0) for p in manifest.get('parts',[])) if isinstance(manifest,dict) else len(manifest_bytes),
              'omitted_from_view_only':sorted(omitted),'canonical_unchanged':True}
+    news_script=Path(__file__).with_name('build_campaign_news.py')
+    if news_script.exists():
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('campaign_news_export',news_script)
+        news_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(news_module)
+        news_data,_=news_module.build(source,output)
+        receipt['campaign_news_items']=news_data['metadata']['item_count']
     return receipt
 
 if __name__=='__main__':

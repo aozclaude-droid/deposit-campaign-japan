@@ -1,0 +1,25 @@
+﻿新着キャンペーンの更新（2026-12-05）
+
+campaign_news.html は、公表日を確認できた直近2か月の商品を表示します。
+募集開始日、取得日、金利表の現在日、CMS作成日を公表日へ代用しません。
+明細の announced_on / announcement_date、又は公表根拠台帳を使います。
+
+キャンペーンJSONの更新後、公開前に必ず実行：
+  python tools/build_campaign_news.py
+
+別フォルダで準備するとき：
+  python tools/build_campaign_news.py --source "正式Webフォルダー" --output "公開用Webフォルダー"
+
+公式の公表日を確認したら、r1_data/campaign_publication_dates.json の entries へ
+institution_name、target_url、publication_date、evidence_url、evidence_quote、
+date_basis、source_sha256 を保存します。date_basis は公式記事、ニュース一覧の
+当該リンク、正式発表資料のヘッダー等の証拠に合わせて区別します。
+同じURLを使い回す場合、旧シーズンや金利改定通知と新発売を取り違えないこと。
+自動抽出した日付は公式の当該行・当該商品との対応を確認してから追加します。
+
+生成物 r1_data/campaign_news.json は小容量の派生データです。
+正本の campaign_all.json、通常金利履歴、既存の条件・期間は変更しません。
+ページは日本時間の表示日を基準に2か月前までを再判定し、古くなった商品を除きます。
+日付不明の商品は新着に推測掲載せず、通常のキャンペーン検索で確認します。
+公開対象：新着HTML/JS/CSS、campaign_news.json、公表根拠台帳、更新したナビ。
+PDF原本や内部の照査台帳、webサイト2はアップロードしません。
