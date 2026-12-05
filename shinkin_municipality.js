@@ -118,6 +118,7 @@ function draw(section,geoJson,branchData,entry,data,allEntries){
  svg.addEventListener('pointerdown',e=>{if(!e.shiftKey)return;drag={x:e.clientX,y:e.clientY,view:[...view]};moved=false;svg.setPointerCapture(e.pointerId);e.preventDefault();});svg.addEventListener('pointermove',e=>{if(!drag)return;moved=true;const r=svg.getBoundingClientRect();setView([drag.view[0]-(e.clientX-drag.x)/r.width*drag.view[2],drag.view[1]-(e.clientY-drag.y)/r.height*drag.view[3],...drag.view.slice(2)]);});svg.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0);});
  root.shinkinMunicipalityState={prefecture:entry.name,entry,groups,mode,productMode:data.mode,rateBasis:data.rateLabel,term:data.term,scaleMode,min,max,branchData};
 }
+root.selectShinkinMunicipalityCode=code=>{selected=String(code||'');};
 root.renderNationwideShinkinMunicipality=({data,item,termLabel,detail,onPrefectureChange})=>{
  detail.querySelector('#shinkinMunicipalityHeatmap')?.remove();const types=data?.institutionTypes||[];if(!item?.prefecture||(types.length&&!types.includes('信用金庫')))return;
  const section=document.createElement('section');section.id='shinkinMunicipalityHeatmap';section.className='municipality-prototype';section.onPrefectureChange=onPrefectureChange;section.setAttribute('aria-label','信用金庫の市区町村別金利');section.innerHTML='<div class="heatmap-empty">'+esc(item.prefecture)+'の店舗所在地と'+esc(termLabel)+'の市区町村地図を読み込んでいます…</div>';detail.appendChild(section);

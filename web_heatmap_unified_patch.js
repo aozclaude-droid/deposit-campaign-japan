@@ -684,6 +684,7 @@
     }
     renderSelection();
     renderOnline();
+    window.renderNationalMunicipalityMap?.(data);
     state.heatmapRendered = true;
   }
 
@@ -989,6 +990,14 @@
       if (typeof state !== "undefined" && state.activeView === "heatmap") renderUnifiedSafe();
     }, 0);
   }
+
+  document.addEventListener("shinkin:select-municipality",event=>{
+    const {prefecture,code}=event.detail||{};
+    if(!PREF_SET.has(prefecture))return;
+    window.selectShinkinMunicipalityCode?.(code);
+    state.heatmapSelectedPrefecture=prefecture;
+    renderSelection();
+  });
 
   window.addEventListener("pageshow", () => {
     if (window.location.hash === "#prefecture-heatmap") window.setTimeout(refreshAfterAppInit, 0);
