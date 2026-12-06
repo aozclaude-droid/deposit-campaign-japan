@@ -1,0 +1,8 @@
+svg[data-map-navigation]{cursor:grab;user-select:none;touch-action:pan-y}
+svg[data-map-navigation] [role=button],svg[data-map-navigation] .municipality-shape,svg[data-map-navigation] .nm-city{cursor:grab}
+svg.map-is-panning,svg.map-is-panning *{cursor:grabbing!important}
+.map-navigation-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;color:#53657c;font-size:13px;line-height:1.6;background:#fff;border-bottom:1px solid #d5dfec}
+.map-navigation-toolbar button{padding:7px 12px;min-width:38px;min-height:36px;background:white;border:1px solid #b5c5d7;border-radius:5px;color:#123b70;font:inherit;cursor:pointer}
+.map-navigation-toolbar button:focus-visible{outline:3px solid #1759b7;outline-offset:2px}
+.japan-map-scroll:has(>svg[data-map-navigation]){overflow:hidden}
+@media(max-width:600px){.map-navigation-toolbar{font-size:12px;padding:9px}.map-navigation-toolbar span{flex-basis:100%}}
