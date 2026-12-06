@@ -10,8 +10,11 @@
   const initial=options.defaultView||[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.width,svg.viewBox.baseVal.height],get=options.getView||(()=>{const v=svg.viewBox.baseVal;return[v.x,v.y,v.width,v.height];}),set=options.setView||(v=>svg.setAttribute('viewBox',v.join(' '))),min=options.minWidth||initial[2]/200,max=options.maxWidth||initial[2]*1.5;
   let drag=null,blockClick=false;
   svg.dataset.mapNavigation='true';
+  const patterns=[...svg.querySelectorAll('pattern')].filter(p=>/missing|no-data/i.test(p.id)).map(p=>({node:p,transform:p.getAttribute('patternTransform')||''}));
+  function patternScale(){const matrix=svg.getScreenCTM(),scale=matrix&&Math.hypot(matrix.a,matrix.b);if(!scale)return;for(const p of patterns){p.node.setAttribute('patternUnits','userSpaceOnUse');p.node.setAttribute('patternTransform','scale('+(1/scale)+') '+p.transform);}}
+  new MutationObserver(patternScale).observe(svg,{attributes:true,attributeFilter:['viewBox']});new ResizeObserver(patternScale).observe(svg);patternScale();
   function point(event,matrix){const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(matrix);}
-  function apply(v){set(v);svg.style.touchAction=get()[2]<initial[2]?'none':'pan-y';}
+  function apply(v){set(v);svg.style.touchAction=get()[2]<initial[2]?'none':'pan-y';patternScale();}
   function zoom(event,delta){const matrix=svg.getScreenCTM();if(!matrix||!Number.isFinite(delta)||delta===0)return;apply(zoomAt(get(),point(event,matrix.inverse()),delta,min,max));}
   svg.addEventListener('wheel',event=>{if(!event.deltaY)return;event.preventDefault();if(drag)return;zoom(event,event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?svg.clientHeight:1));},{passive:false});
   svg.addEventListener('dblclick',event=>{if(event.button!==0)return;event.preventDefault();zoom(event,event.shiftKey?180:-180);});
