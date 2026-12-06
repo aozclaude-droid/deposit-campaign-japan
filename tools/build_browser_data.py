@@ -40,11 +40,19 @@ def build(source, output):
         assert len(rows)==manifest['record_count']
     else:
         rows=manifest if isinstance(manifest,list) else manifest['records']
+    # Stop before writing any browser files if current projections refer to
+    # snapshots omitted from canonical history, including unchanged rates.
+    import importlib.util as consistency_import
+    spec=consistency_import.spec_from_file_location("rate_consistency", Path(__file__).with_name("verify_rate_consistency.py"))
+    consistency=consistency_import.module_from_spec(spec);spec.loader.exec_module(consistency)
+    consistency_receipt=consistency.verify(data, rows)
     # These are internal audit fields only. Conditions, dates, rates, currencies,
     # amount tiers, supersession links and all other fields remain byte-equivalent.
     omitted={'source_quote','saved_path','item_confidence','date_evidence','observation_evidence',
              'table_context','manifest','full_review_evidence','evidence_locator','source_sha256',
-             'source_evidence_locator','prior_observation_evidence','evidence_file','supporting_documents'}
+             'source_evidence_locator','prior_observation_evidence','evidence_file','supporting_documents',
+             'reflection_repaired_on','reflection_repair_publication','reflection_source_dataset',
+             'reflection_evidence_method','equivalent_record_ids','prior_review_exclusion','publication_window_evidence'}
     view=[{k:v for k,v in row.items() if k not in omitted} for row in rows]
     target=output/'r1_data/browser_data'
     target.mkdir(parents=True,exist_ok=True)
@@ -68,7 +76,7 @@ def build(source, output):
     (output/'r1_data/browser_data_index.json').write_bytes(dump(index))
     receipt={'history_records':len(rows),'institutions':len(groups),'history_view_bytes':index['history_view']['bytes'],
              'full_history_bytes':sum(p.get('bytes',0) for p in manifest.get('parts',[])) if isinstance(manifest,dict) else len(manifest_bytes),
-             'omitted_from_view_only':sorted(omitted),'canonical_unchanged':True}
+             'omitted_from_view_only':sorted(omitted),'canonical_unchanged':True,'rate_consistency':consistency_receipt}
     news_script=Path(__file__).with_name('build_campaign_news.py')
     if news_script.exists():
         import importlib.util

@@ -47,3 +47,5 @@ SHA256照合します。内容が不一致、または索引が
 phase2_codex_review/web_performance_20261205/ に保存します。
 公開版を戻す場合は該当Gitコミットを取り消す方法を使い、履歴を改変する
 強制送信は使いません。手元のファイルはRESTORE_MANIFEST.jsonから復元。
+
+2026-12-06：通常金利の反映整合検査を追加。金利が前回と同じでも、最新の適用期間・原本の明細を正式履歴から落とさない。current_default_ranking と current_comparison_ranking が参照する行は正本に存在し、金融機関・商品区分・金利が一致する必要がある。tools/build_browser_data.py は生成前に tools/verify_rate_consistency.py を呼び出し、不一致なら生成を止める。表示用の内部照査情報を省いても金利・条件・期間・有効期限・履歴は正本へ保持する。
