@@ -425,6 +425,7 @@
       onlineInstitutions,
       selectedTypeRankingRecords: selectedTypeRankingRows,
       selectedTypeRankingInstitutions,
+      municipalityAllInstitutions: representativeInstitutions(rows),
       selectedTypeRankingAverage: avg(selectedTypeRankingInstitutions.map((x) => x.averageRate)),
       nationalAverage: combinedNationalAverage(regionalInstitutions, onlineInstitutions),
       onlineAverage: avg(onlineInstitutions.map((x) => x.averageRate)),
@@ -497,6 +498,7 @@
       onlineInstitutions,
       selectedTypeRankingRecords,
       selectedTypeRankingInstitutions,
+      municipalityAllInstitutions: typeof buildInstitutionRateGroups === "function" ? buildInstitutionRateGroups(records) : [],
       selectedTypeRankingAverage: avg(selectedTypeRankingInstitutions.map((x) => x.averageRate)),
       nationalAverage: combinedNationalAverage(regionalInstitutions, onlineInstitutions),
       onlineAverage: avg(onlineInstitutions.map((x) => x.averageRate))
