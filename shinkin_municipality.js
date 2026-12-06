@@ -26,11 +26,11 @@ function buildMunicipalities({data,branchData,geoJson,mode='branches'}){
 function ranks(groups){let last=null,rank=0;return groups.map((g,i)=>{const n=rounded(g.averageRate);if(i===0||n!==last)rank=i+1;last=n;return {...g,rank};});}
 root.ShinkinMunicipalityModel={buildMunicipalities,rateExtent,colorFor,creditInstitutions,ranks,rounded,selectedMunicipalTypes,typeLabel,allMunicipalRates,industryOptions,switchIndustry,coverageHtml};
 if(typeof document==='undefined')return;
-const MANIFEST='r1_assets/municipal_locations/manifest.json?v=20261206-8',cache=new Map();let coverageBanks=[],manifestPromise,mode='branches',selected='';
+const MANIFEST='r1_assets/municipal_locations/manifest.json?v=20261206-9',cache=new Map();let coverageBanks=[],manifestPromise,mode='branches',selected='';
 const profile=name=>'<a href="index.html?institution='+encodeURIComponent(name)+'">'+esc(name)+'</a>';
 function json(url){return fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});}
 function manifest(){if(!manifestPromise)manifestPromise=json(MANIFEST).then(m=>{coverageBanks=m.metadata.banks;return m;}).catch(e=>{manifestPromise=null;throw e;});return manifestPromise;}
-function load(entry){if(cache.has(entry.code)){const p=cache.get(entry.code);cache.delete(entry.code);cache.set(entry.code,p);return p;}const p=Promise.all([json(entry.geometry_url+'?v=20261206-8'),json(entry.stores_url+'?v=20261206-8')]).catch(e=>{cache.delete(entry.code);throw e;});cache.set(entry.code,p);while(cache.size>3)cache.delete(cache.keys().next().value);return p;}
+function load(entry){if(cache.has(entry.code)){const p=cache.get(entry.code);cache.delete(entry.code);cache.set(entry.code,p);return p;}const p=Promise.all([json(entry.geometry_url+'?v=20261206-9'),json(entry.stores_url+'?v=20261206-9')]).catch(e=>{cache.delete(entry.code);throw e;});cache.set(entry.code,p);while(cache.size>3)cache.delete(cache.keys().next().value);return p;}
   function walkCoordinates(value, callback) {
     if (!Array.isArray(value)) return;
     if (value.length >= 2 && typeof value[0] === "number" && typeof value[1] === "number") {
