@@ -1799,6 +1799,7 @@ function normalizeRecord(record, index) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(normalized.rate_valid_to) && (!normalized.campaign_end_date || normalized.rate_valid_to < normalized.campaign_end_date)) normalized.campaign_end_date = normalized.rate_valid_to;
   }
   normalized.campaign_end_history = Array.isArray(record.campaign_end_history) ? record.campaign_end_history : [];
+  normalized._temporal={};['campaign_start_date','campaign_end_date','status','rate_revision_date','period_version_replaced_on','source_revision_history','history_disposition_reason','announcement_date','publication_date'].forEach(k=>{if(record[k]!==undefined)normalized._temporal[k]=record[k];});
   normalized._sourceStatus = normalized.status;
   normalized.status = effectiveStatus(normalized);
   normalized._statusDerived = normalized.status !== normalized._sourceStatus;

@@ -35,7 +35,7 @@
   ];
   const PREF_SET = new Set(PREFECTURES);
 
-  const R1 = { rows: [], historyRows: [], loaded: false, historyReady: false, error: "", historyError: "" };
+  const R1 = { rows: [], historyRows: [], rawHistoryRows: [], loaded: false, historyReady: false, error: "", historyError: "" };
   const q = (s, root = document) => root.querySelector(s);
   const qa = (s, root = document) => Array.from(root.querySelectorAll(s));
 
@@ -301,6 +301,7 @@
     return Number.isFinite(value) ? Number(value.toFixed(6)) : null;
   }
 
+  function historicalBaseRows(family,term){return window.HeatmapHistory.select(R1.rawHistoryRows,{asOf:window.HeatmapHistory.asOf(),family,basis:q('#heatmapRateBasis')?.value||'maximum',termMonths:term?.months}).rows;}
   function currentOrdinaryRows() {
     const basis=q("#heatmapRateBasis")?.value || "maximum";
     return window.DepositRateComparison.select(R1.historyRows.length ? R1.historyRows : R1.rows,{family:"ordinary",basis,today:todayIsoLocal()});
@@ -363,7 +364,7 @@
     let ordinarySource = "";
     let rows;
     if (mode === "base_ordinary") {
-      rows = currentOrdinaryRows();
+      rows = window.HeatmapHistory.isPast()?historicalBaseRows('ordinary'):currentOrdinaryRows();
       if (rows.length) {
         ordinarySource = "r1";
       } else if (!R1.historyReady || R1.historyError) {
@@ -372,12 +373,13 @@
         // one-prefecture / 0.9% map before the real nationwide data arrives.
         ordinarySource = R1.historyError ? "history_error" : "history_loading";
         rows = [];
+      } else if(window.HeatmapHistory.isPast()){ordinarySource='historical';rows=[];
       } else {
         ordinarySource = "campaign_all";
         rows = campaignOrdinaryRows();
       }
     } else {
-      rows = window.DepositRateComparison.select([...R1.rows,...R1.historyRows.filter(row => /^CURRENT_(STANDARD|CONDITIONAL)$/.test(row.comparison_category || ""))],{family:"term",basis:q("#heatmapRateBasis")?.value || "maximum",termMonths:term.months,today:todayIsoLocal(),standardRows:R1.rows});
+      rows = window.HeatmapHistory.isPast()?historicalBaseRows('term',term):window.DepositRateComparison.select([...R1.rows,...R1.historyRows.filter(row => /^CURRENT_(STANDARD|CONDITIONAL)$/.test(row.comparison_category || ""))],{family:"term",basis:q("#heatmapRateBasis")?.value || "maximum",termMonths:term.months,today:todayIsoLocal(),standardRows:R1.rows});
     }
 
     const regionalRows = rows.filter((row) => !isNetwork(row) && PREF_SET.has(pref(row)) && (!typeActive || selectedTypes.has(instType(row))));
@@ -411,7 +413,7 @@
     const selectedTypeRankingInstitutions = representativeInstitutions(selectedTypeRankingRows);
 
     return {
-      mode,
+      mode,asOf:window.HeatmapHistory.asOf(),isHistorical:window.HeatmapHistory.isPast(),asOfLabel:window.HeatmapHistory.asOf()+'時点',
       label: mode === "base_ordinary" ? "普通預金" : "定期預金",
       rateLabel: (q("#heatmapRateBasis")?.value === "standard" ? "標準金利" : "達成可能な最高金利"),
       term: mode === "base_ordinary" ? { key: "ordinary", label: "普通預金", months: null } : term,
@@ -438,14 +440,16 @@
   function buildCampaignData() {
     const term = currentTerm();
     const types = selectedValues("#heatmapInstitutionTypeFilter");
-    const statuses = selectedValues("#heatmapStatusFilter");
-    const periodFrom = q("#heatmapCampaignDateFrom")?.value || "";
-    const periodTo = q("#heatmapCampaignDateTo")?.value || "";
+    const historical=window.HeatmapHistory.isPast(),asOf=window.HeatmapHistory.asOf();
+    const statuses = historical?new Set(['開催中']):selectedValues("#heatmapStatusFilter");
+    const periodFrom = historical?'':q("#heatmapCampaignDateFrom")?.value || "";
+    const periodTo = historical?'':q("#heatmapCampaignDateTo")?.value || "";
     const invalidPeriod = Boolean(periodFrom && periodTo && periodTo < periodFrom);
     const typeActive = types.size > 0;
     const statusActive = statuses.size > 0;
 
-    const records = (state.records || []).filter((record) => {
+    const sourceRecords=historical?(state.records||[]).map(r=>window.HeatmapHistory.campaignAt(r,asOf,parseComparableInterestRate)).filter(x=>x.status==='開催中'&&x.row).map(x=>x.row):(state.records||[]);
+    const records = sourceRecords.filter((record) => {
       if (record._analyticsTermKey !== term.key || !Number.isFinite(rate(record))) return false;
       if (!/預金|貯金/.test(record.product_type || "") || /積金/.test(record.product_type || "")) return false;
       if (statusActive && !statuses.has(record.status)) return false;
@@ -481,7 +485,7 @@
     const onlineInstitutions = typeof buildInstitutionRateGroups === "function" ? buildInstitutionRateGroups(onlineRecords) : [];
     const selectedTypeRankingInstitutions = typeof buildInstitutionRateGroups === "function" ? buildInstitutionRateGroups(selectedTypeRankingRecords) : [];
     return {
-      mode: "campaign",
+      mode: "campaign",asOf,isHistorical:historical,asOfLabel:asOf+'時点',
       label: "キャンペーン預金・貯金",
       rateLabel: "キャンペーン金利",
       term,
@@ -553,16 +557,16 @@
     const statusLabel = q("#heatmapStatusFilter")?.closest("label");
     const mode = currentMode();
     if (termField) termField.hidden = mode === "base_ordinary";
-    if (campaignPeriodField) campaignPeriodField.hidden = mode !== "campaign";
-    if (statusLabel) statusLabel.hidden = mode !== "campaign";
+    if (campaignPeriodField) campaignPeriodField.hidden = mode !== "campaign" || window.HeatmapHistory.isPast();
+    if (statusLabel) statusLabel.hidden = mode !== "campaign" || window.HeatmapHistory.isPast();
 
     const heading = q("#prefectureHeatmapPanel h2");
-    if (heading) heading.textContent = "都道府県別 金利ヒートマップ";
+    if (heading) heading.textContent = "都道府県別 金利ヒートマップ"+(window.HeatmapHistory.isPast()?'（'+window.HeatmapHistory.asOf()+'時点）':'');
     const tabDesc = q("#heatmapTab .workspace-tab-description");
     if (tabDesc) tabDesc.textContent = "店頭表示金利・普通預金・キャンペーン金利を商品区分別に比較";
     const help = q(".heatmap-help");
     if (help) {
-      help.textContent = mode === "campaign"
+      help.textContent = window.HeatmapHistory.isPast()?(mode==='campaign'?'基準日当日に開催中と確認できるキャンペーンを集計します。開始日・金利版・実終了日が未確定の明細は推定で採用しません。':'基準日以前の収録履歴から通常金利を比較します。改定日が不明な金利は取得日を基準にし、現在値を過去へ遡及させません。'):mode === "campaign"
         ? "指定した集計対象期間と1日以上重なるキャンペーン預金・貯金の比較可能金利を集計します。開始日が確認できない明細は期間集計から除外します。店頭表示金利は含みません。"
         : mode === "base_ordinary"
           ? "R1の比較可能な普通預金金利を優先し、利用可能なR1データがない場合は全国JSONの開催中普通預金・普通貯金を表示します。普通預金には預入年限がないため期間切替は使用しません。改定日が分からない掲載金利は取得日を表示します。"
@@ -604,7 +608,7 @@
       });
     }
     const data = dataForCurrentMode();
-    state.heatmapData = data;
+    state.heatmapData = data;window.HeatmapHistory.updateNote(data);
     updateInstitutionCoverage(data);
 
     const values = data.rankedPrefectures.map((x) => scaleRate(x.averageRate));
@@ -616,7 +620,7 @@
     const termPrefix = data.mode === "base_ordinary" ? "" : `${data.term.label} `;
 
     const title = q("#heatmapMapTitle");
-    if (title) title.textContent = `${termPrefix}${data.rateLabel}・都道府県平均`;
+    if (title) title.textContent = `${data.isHistorical?data.asOf+"時点 ／ ":""}${termPrefix}${data.rateLabel}・都道府県平均`;
     const summary = q("#heatmapSummary");
     if (summary) {
       if (data.invalidPeriod) summary.textContent = "期間指定を確認してください（終了日は開始日以後）";
@@ -797,6 +801,7 @@
     if (types) Array.from(types.options).forEach((option) => { option.selected = option.value !== "ネット銀行"; });
     const statuses = q("#heatmapStatusFilter");
     if (statuses) Array.from(statuses.options).forEach((option) => { option.selected = option.value === "開催中"; });
+    const asOfInput=q('#heatmapAsOf');if(render&&asOfInput){asOfInput.value=window.HeatmapHistory.today();window.HeatmapHistory.syncControls?.();const params=new URLSearchParams(location.search);params.delete('heatmap_asof');history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash);}
     const periodFrom = q("#heatmapCampaignDateFrom");
     const periodTo = q("#heatmapCampaignDateTo");
     if (periodFrom) periodFrom.value = "";
@@ -822,7 +827,7 @@
     return installed;
   }
 
-  installOverrides();
+  installOverrides();document.addEventListener('heatmap:asof-change',()=>renderUnifiedSafe());
 
   function bindControls() {
     const product = q("#heatmapProductFilter");
@@ -963,7 +968,7 @@
   }
   async function loadRates() {
     try {
-      [R1.rows, R1.historyRows] = await Promise.all([window.DepositData.current(), ensureBaseRateView()]);
+      [R1.rows, R1.historyRows, R1.rawHistoryRows] = await Promise.all([window.DepositData.current(), ensureBaseRateView(), window.DepositData.historyView()]);
       R1.historyReady = true;
       R1.error = R1.historyError = '';
     } catch (error) {

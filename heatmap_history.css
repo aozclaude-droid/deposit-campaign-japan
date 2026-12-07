@@ -1,0 +1,6 @@
+.heatmap-asof{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px;padding:14px;border:1px solid #b8cce2;border-radius:8px;background:#fff;color:#123b70}
+.heatmap-asof label{display:grid;gap:6px;font-size:14px;font-weight:700}.heatmap-asof input{font:inherit;padding:8px 10px;min-height:40px;border:1px solid #b5c5d7;border-radius:5px;color:#123b70;background:white}
+#heatmapAsOfShortcuts{display:flex;flex-wrap:wrap;gap:6px}#heatmapAsOfShortcuts button{min-height:38px;font-size:13px;padding:7px 10px}#heatmapAsOfNote{margin:0;flex-basis:100%;font-size:13px;line-height:1.8;color:#53657c}
+#heatmapAsOfShortcuts button[aria-pressed=true]{background:#1759b7;color:#fff;border-color:#1759b7}
+#prefectureHeatmapPanel .heatmap-controls>[hidden]{display:none!important}
+@media(max-width:600px){.heatmap-asof{padding:11px}.heatmap-asof label{width:100%}#heatmapAsOfShortcuts button{font-size:12px}}

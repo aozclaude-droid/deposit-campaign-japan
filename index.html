@@ -442,6 +442,7 @@
 <div class="muted" id="heatmapSummary">条件を読み込み中…</div>
 </div>
 <div class="panel-body">
+<div class="heatmap-asof" id="heatmapAsOfControls"><label>基準日<input id="heatmapAsOf" type="date" aria-label="ヒートマップの基準日"></label><div id="heatmapAsOfShortcuts" role="group" aria-label="基準日の選択"></div><p id="heatmapAsOfNote" role="status"></p></div>
 <div class="heatmap-controls">
 <fieldset class="heatmap-term-switch" aria-label="預入期間・年限">
 <legend id="heatmapTermLegend">預入期間・年限</legend>
@@ -741,16 +742,18 @@
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 <noscript><div class="noscript">この画面の利用にはJavaScriptが必要です。</div></noscript>
 <script defer src="base_rate_comparison.js?v=20261205-5"></script>
-<script defer="" src="app.js?v=20261206-1"></script>
+<link rel="stylesheet" href="heatmap_history.css?v=20261208-1">
+<script defer src="heatmap_history.js?v=20261208-1"></script>
+<script defer="" src="app.js?v=20261208-1"></script>
   <script defer src="institution_detail.js?v=20261205-5"></script>
   <script defer src="web_r1_bridge.js?v=20261205-5" data-r1-web-bridge="1"></script>
-  <script defer src="./web_heatmap_unified_patch.js?v=20261206-4"></script>
+  <script defer src="./web_heatmap_unified_patch.js?v=20261208-1"></script>
 <script defer src="./gifu_shinkin_municipality_prototype.js?v=20261121-11"></script>
 <script defer src="jgb_sales.js?v=20261121-3"></script>
 <link rel="stylesheet" href="map_navigation.css?v=20261206-10">
 <script defer src="map_navigation.js?v=20261206-11"></script>
 <script defer src="municipal_map_detail.js?v=20261206-11"></script>
-<script defer src="shinkin_municipality.js?v=20261206-12"></script>
-<script defer src="national_municipal_map.js?v=20261206-12"></script>
+<script defer src="shinkin_municipality.js?v=20261208-1"></script>
+<script defer src="national_municipal_map.js?v=20261208-1"></script>
 </body>
 </html>
