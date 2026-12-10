@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.10.1";
+const APP_VERSION = "2026.12.10.2";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -67,9 +67,9 @@ function ensureBaseRateView() {
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-10",
   "label": "2026年12月10日 全国巡回・公式資料の照査",
-  "expectedTotalRecords": 20607,
+  "expectedTotalRecords": 20609,
   "addedStartIndex": 20147,
-  "addedCount": 444,
+  "addedCount": 446,
   "updatedCount": 46,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 16,
@@ -80,9 +80,10 @@ const LATEST_UPDATE = {
   "segmentLabel": "全国のキャンペーン・普通預金・通常定期",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "追加・改定・履歴補完",
-  "leadText": "全国1,017金融機関を対象に差分巡回し、キャンペーン等444明細、通常金利3,024明細を追加・履歴補完しました。過去情報と現行情報、金利改定と転記訂正を区別しています。",
-  "compactText": "今回取得した公式資料で、金利・年限・対象条件を照合できた新規・更新情報を反映。通常金利とキャンペーン、現在値と過去履歴を分けて保持しています。",
+  "leadText": "全国1,017金融機関を対象に差分巡回し、キャンペーン等446明細、通常金利3,024明細を追加・履歴補完しました。過去情報と現行情報、金利改定と転記訂正を区別しています。",
+  "compactText": "今回取得した公式資料で、金利・年限・対象条件を照合できた新規・更新情報を反映。通常金利とキャンペーン、現在値と過去履歴を分けて保持しています。 OKBこども未来応援を税引前年率10％・3か月として利用者確認後に追加。",
   "featuredInstitutions": [
+    "大垣共立銀行",
     "百五銀行",
     "JA金沢中央",
     "京葉銀行",
@@ -589,7 +590,9 @@ const LATEST_UPDATE = {
     20587,
     20588,
     20589,
-    20590
+    20590,
+    20591,
+    20592
   ]
 };
 let TODAY_ISO = localIso(new Date());

@@ -259,5 +259,13 @@
     "closure_rows": 4,
     "corrections": 43,
     "web_records": 20607
+  },
+  "okb_user_confirmation": {
+    "date": "2026-12-10",
+    "annual_rate_percent": 10,
+    "term_months": 3,
+    "conditions_added": 2,
+    "campaign_total": 20593,
+    "human_review_after": 26
   }
 }
