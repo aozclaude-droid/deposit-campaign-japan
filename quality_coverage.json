@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:38:23+09:00",
+  "generated_at": "2026-12-10T23:10:44+09:00",
   "population": 1017,
   "latest_complete_session": "collect_20261031_113741",
   "summary": [
@@ -37,21 +37,21 @@
       "industry": "信用組合",
       "population": 143,
       "url_configured": 142,
-      "normal_fetch": 142,
+      "normal_fetch": 140,
       "structured_success": 142,
       "production_recorded": 133,
       "unacquired": 1,
-      "inaccessible": 1
+      "inaccessible": 3
     },
     {
       "industry": "信用金庫",
       "population": 254,
       "url_configured": 254,
-      "normal_fetch": 254,
+      "normal_fetch": 253,
       "structured_success": 254,
       "production_recorded": 253,
       "unacquired": 0,
-      "inaccessible": 0
+      "inaccessible": 1
     },
     {
       "industry": "信託銀行",
@@ -6740,7 +6740,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -11924,13 +11924,13 @@
       "industry": "信用金庫",
       "prefecture": "鹿児島県",
       "url_configured": true,
-      "normal_fetch": true,
+      "normal_fetch": false,
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
-      "inaccessible": false
+      "inaccessible": true
     },
     {
       "institution_name": "コザ信用金庫",
@@ -11950,13 +11950,13 @@
       "industry": "信用組合",
       "prefecture": "福岡県",
       "url_configured": true,
-      "normal_fetch": true,
+      "normal_fetch": false,
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": false,
       "ordinary_recorded": true,
       "unacquired": false,
-      "inaccessible": false
+      "inaccessible": true
     },
     {
       "institution_name": "福岡県医師信用組合",
@@ -12080,13 +12080,13 @@
       "industry": "信用組合",
       "prefecture": "熊本県",
       "url_configured": true,
-      "normal_fetch": true,
+      "normal_fetch": false,
       "structured_success": true,
       "production_recorded": true,
       "campaign_recorded": false,
       "ordinary_recorded": true,
       "unacquired": false,
-      "inaccessible": false
+      "inaccessible": true
     },
     {
       "institution_name": "熊本県信用組合",
@@ -12590,7 +12590,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
