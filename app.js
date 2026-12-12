@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.13.1";
+const APP_VERSION = "2026.12.13.2";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -66,30 +66,31 @@ function ensureBaseRateView() {
 }
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-13",
-  "label": "2026年12月13日 JA伊勢の条件区分訂正",
+  "label": "2026年12月13日 姫路信用金庫の広告金利確定",
   "expectedTotalRecords": 20915,
   "addedStartIndex": 20852,
   "addedCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 4,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 63,
   "ordinaryBaseAddedCount": 0,
   "baseHistoryTotalCount": 60419,
   "reviewedInstitutionCount": 1,
   "withheldInstitutionCount": 0,
-  "segmentLabel": "JA伊勢・ウインターキャンペーン",
-  "segmentMetricLabel": "条件を再照合した金融機関",
+  "segmentLabel": "姫路信用金庫・くらし応援定期積金",
+  "segmentMetricLabel": "条件を確定した金融機関",
   "primaryMetricLabel": "追加・条件更新",
-  "leadText": "JA伊勢の1年物は、新規預入（ネット・ATM）が店頭＋0.625％、振替・書替コースが＋0.525％。別コースを矛盾とした判定を訂正し、確認待ちを6件から5件へ整理しました。",
-  "compactText": "既存コースを更新し、二重登録を防止。上乗せ幅・取扱チャネル・募集期間・広告基準日を分け、訂正前の記録も保存しています。",
+  "leadText": "ユーザーの確定に基づき広告金利を採用。3年は通常1.60％・優遇1.65％、5年は通常1.70％・優遇1.75％。確認待ちを5件から4件へ整理しました。",
+  "compactText": "年限と通常・優遇を分けて既存明細を更新。訂正前の値と公式資料の差異、利用者による採用判断を履歴に保存しています。",
   "featuredInstitutions": [
-    "JA伊勢"
+    "姫路信用金庫"
   ],
   "ordinaryAddedInstitutions": [],
   "updatedRecordIndexes": [
-    19964,
-    19965,
-    19966
+    19498,
+    19499,
+    19500,
+    19501
   ],
   "addedRecordIndexes": []
 };

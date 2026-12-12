@@ -1,6 +1,6 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261213-1",
+  "release_version": "20261213-2",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
@@ -46,7 +46,7 @@
   "campaign_new_offers_added": 11,
   "campaign_new_institutions_added": 0,
   "campaign_new_condition_rows_added": 13,
-  "campaign_last_release_version": "20261213-1",
+  "campaign_last_release_version": "20261213-2",
   "normal_term_added_institutions": 5,
   "normal_term_added_records": 18,
   "normal_term_updated_on": "2026-12-12",
@@ -134,7 +134,7 @@
     "source_sha256": "0d18ba6e61b9b521c5dfe6a45d8558abf98058a0b36de4f9cb9a5353b2130d7d",
     "auto_fetch_recovered": false
   },
-  "current_human_review_count": 5,
+  "current_human_review_count": 4,
   "user_four_corrections": {
     "date": "2026-12-03",
     "institutions": [
@@ -179,7 +179,7 @@
   },
   "campaign_new_current_offers_added": 0,
   "campaign_historical_offers_added": 0,
-  "campaign_last_publication_id": "JA_ISE_CONDITION_CORRECTION_20261213",
+  "campaign_last_publication_id": "HIMEJI_ADVERTISEMENT_CONFIRMED_20261213",
   "legacy719_reconciliation": {
     "status": "DRAFT",
     "campaign_before": 19110,
@@ -316,6 +316,14 @@
     "campaign_records_added": 0,
     "campaign_records_updated": 3,
     "rate_condition_corrected": 1,
+    "related_notes_corrected": 2,
+    "review_resolved": 1,
+    "normal_rates_unchanged": true
+  },
+  "himeji_advertisement_confirmation": {
+    "campaign_records_added": 0,
+    "campaign_records_updated": 4,
+    "rate_values_corrected": 2,
     "related_notes_corrected": 2,
     "review_resolved": 1,
     "normal_rates_unchanged": true
