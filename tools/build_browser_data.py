@@ -53,7 +53,7 @@ def build(source, output):
              'source_evidence_locator','prior_observation_evidence','evidence_file','supporting_documents',
              'reflection_repaired_on','reflection_repair_publication','reflection_source_dataset',
              'reflection_evidence_method','equivalent_record_ids','prior_review_exclusion','publication_window_evidence'}
-    view=[{k:v for k,v in row.items() if k not in omitted} for row in rows]
+    view=[{k:v for k,v in row.items() if k not in omitted or k == "source_sha256" and row.get("high_rate_source_authorization")} for row in rows]
     target=output/'r1_data/browser_data'
     target.mkdir(parents=True,exist_ok=True)
     def save(value, prefix, record_count=None):

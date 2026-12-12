@@ -14,7 +14,7 @@
     if (!row || text(row.record_eligible) === "0" || row.reference_only || row.comparison_eligible === "0") return false;
     if (row.comparison_category && !/^CURRENT_(STANDARD|CONDITIONAL)$/.test(row.comparison_category)) return false;
     const rate = number(row.rate_percent);
-    if (rate === null || rate < 0 || rate > 10) return false;
+    if (rate === null || rate < 0 || (rate > 10 && !root.OfficialDepositRateAuthorization?.accepts(row,rate))) return false;
     if (row.currency && !/^(JPY|YEN|円)$/i.test(text(row.currency))) return false;
     if (/\/rates\/gaika\/|\/rate_foreign_currency_deposit\.pdf(?:[?#]|$)/i.test(text(row.source_url))) return false;
     if (row.tax_basis === "AFTER_TAX" || /YIELD|EQUIVALENT|RATE_COMPONENT/.test(text(row.rate_measure_type))) return false;

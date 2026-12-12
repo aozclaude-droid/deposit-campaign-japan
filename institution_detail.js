@@ -1,7 +1,7 @@
 "use strict";
 
-const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261212-1";
-const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261212-1";
+const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261212-2";
+const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261212-2";
 const institutionDetailState = {
   institution: "",
   tiborMetadata: {},
@@ -154,7 +154,7 @@ function institutionDetailRatePoints(campaigns, baseRows, seriesKey) {
   if (seriesKey === "campaign") {
     return institutionDetailGroupedPoints(campaigns.filter((row) => {
       const termMatches = institutionDetailState.termKey === "all" || institutionDetailTermInfo(row.term).key === institutionDetailState.termKey;
-      return termMatches && row.campaign_start_date && row._comparableRate != null && row._comparableRate >= 0 && row._comparableRate <= 10;
+      return termMatches && row.campaign_start_date && row._comparableRate != null && row._comparableRate >= 0 && (row._comparableRate <= 10 || institutionDetailVerifiedHighCampaignRate(row,row._comparableRate));
     }).map((row) => ({
       date: campaignRateComparisonDate(row),
       dateKind: row.rate_effective_from ? "REVISION_DATE" : row.rate_confirmed_from ? "PUBLISHED_REFERENCE_DATE" : "CAMPAIGN_START",
@@ -167,7 +167,7 @@ function institutionDetailRatePoints(campaigns, baseRows, seriesKey) {
   const base = baseRows.filter((row) => {
     const rate = institutionDetailRate(row);
     const usableHistory = institutionDetailText(row.record_eligible) !== "0" || institutionDetailText(row.history_date_eligible) === "1";
-    return rate != null && rate >= 0 && rate <= 10 && usableHistory && row.base_rate_role !== "CLOSED_PRODUCT_REFERENCE" && !row.reference_only;
+    return rate != null && rate >= 0 && (rate <= 10 || window.OfficialDepositRateAuthorization?.accepts(row,rate)) && usableHistory && row.base_rate_role !== "CLOSED_PRODUCT_REFERENCE" && !row.reference_only;
   });
   const selected = seriesKey === "ordinary"
     ? base.filter((row) => institutionDetailFamily(row) === "ORDINARY_DEPOSIT")
@@ -438,6 +438,7 @@ function institutionDetailRenderChart(campaigns, baseRows) {
 
 // Match only a known single tenor: never spread a range or ambiguous multi-rate table.
 function institutionDetailVerifiedHighCampaignRate(row, rate) {
+  if (window.OfficialDepositRateAuthorization?.accepts(row,rate)) return true;
   const proof = row.high_rate_user_confirmation;
   if (!proof || proof.basis !== 'EXPLICIT_USER_INSTRUCTION_AND_OFFICIAL_SCREENSHOTS' || row.correction_basis !== proof.basis) return false;
   if (row.currency !== 'JPY' || !['PRE_TAX','BEFORE_TAX'].includes(row.tax_basis) || Number(proof.rate_percent) !== rate) return false;

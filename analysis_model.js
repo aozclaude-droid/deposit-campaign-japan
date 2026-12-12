@@ -38,6 +38,7 @@
     const matches=[...raw.matchAll(/(\d+(?:\.\d+)?)\s*[%％]/g)];return matches.length===1?Number(matches[0][1]):null;
   }
   function userConfirmedHighRate(r,rate){
+    if(root.OfficialDepositRateAuthorization?.accepts(r,rate))return true;
     const p=r.high_rate_user_confirmation;
     return p&&p.basis==='EXPLICIT_USER_INSTRUCTION_AND_OFFICIAL_SCREENSHOTS'&&r.correction_basis===p.basis&&r.currency==='JPY'&&['PRE_TAX','BEFORE_TAX'].includes(r.tax_basis)&&Number(p.rate_percent)===rate&&['institution_name','campaign_name','term_months','minimum_deposit_yen','maximum_deposit_yen'].every(k=>r[k]!=null&&r[k]===p[k])&&p.source_url===r.product_url&&p.source_sha256===r.source_sha256&&Array.isArray(p.evidence_sha256)&&p.evidence_sha256.every(h=>/^[0-9a-f]{64}$/.test(h))&&new Set(p.evidence_sha256).size>=2&&p.evidence_sha256.includes(r.source_sha256);
   }
@@ -60,7 +61,7 @@
     for(const r of history){
       const rate=number(r.rate_percent),family=r.product_family==='ORDINARY_DEPOSIT'?'ordinary':/^(STANDARD_TERM|SUPER_TERM|LARGE_TERM|COMPOUND_TERM|TIME_DEPOSIT)$/.test(r.product_family)?'term':null;
       const bad=r.reference_only||['0',0,false].includes(r.record_eligible)||['0',0,false].includes(r.current_ranking_eligible)&&!['HISTORICAL_REPLACED','HISTORICAL','HISTORICAL_SUPERSEDED'].includes(r.comparison_category)||r.currency&&!/^(JPY|YEN|円)$/i.test(r.currency)||/\/rates\/gaika\/|\/rate_foreign_currency_deposit\.pdf/i.test(text(r.source_url))||r.tax_basis==='AFTER_TAX'||/YIELD|EQUIVALENT|RATE_COMPONENT/.test(text(r.rate_measure_type))||/PRE_REVISION|CLOSED_PRODUCT|CORPORATE|COMPONENT/.test(text(r.base_rate_role))||r.comparison_category&&!['CURRENT_STANDARD','CURRENT_CONDITIONAL','HISTORICAL_REPLACED','HISTORICAL','HISTORICAL_SUPERSEDED'].includes(r.comparison_category);
-      if(!family||bad||rate===null||rate<0||rate>10){missing.unusableNormal++;continue;}
+      if(!family||bad||rate===null||rate<0||(rate>10&&!root.OfficialDepositRateAuthorization?.accepts(r,rate))){missing.unusableNormal++;continue;}
       const revision=/^(EFFECTIVE_DATE|EFFECTIVE_FROM|EFFECTIVE_PERIOD|REVISION_DATE)$/.test(text(r.record_date_kind))?iso(r.effective_from||r.rate_revision_date):'';
       const observed=iso(r.observation_date||r.manifest_observation_date||r.source_reviewed_on||r.reviewed_on||r.observed_at||r.retrieved_at)||iso(r.source_as_of_date);
       if(!revision&&!observed){missing.unusableNormal++;continue;}
