@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.12.2";
+const APP_VERSION = "2026.12.13.1";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -65,60 +65,33 @@ function ensureBaseRateView() {
   return baseRateViewPromise;
 }
 const LATEST_UPDATE = {
-  "publishedOn": "2026-12-12",
-  "label": "2026年12月12日 高金利商品の公式資料再照査",
+  "publishedOn": "2026-12-13",
+  "label": "2026年12月13日 JA伊勢の条件区分訂正",
   "expectedTotalRecords": 20915,
-  "addedStartIndex": 20839,
-  "addedCount": 13,
-  "updatedCount": 2,
+  "addedStartIndex": 20852,
+  "addedCount": 0,
+  "updatedCount": 3,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 63,
-  "ordinaryBaseAddedCount": 18,
+  "ordinaryBaseAddedCount": 0,
   "baseHistoryTotalCount": 60419,
-  "reviewedInstitutionCount": 21,
-  "withheldInstitutionCount": 6,
-  "segmentLabel": "高金利商品・条件付き金利の再照査",
-  "segmentMetricLabel": "照査した金融機関",
+  "reviewedInstitutionCount": 1,
+  "withheldInstitutionCount": 0,
+  "segmentLabel": "JA伊勢・ウインターキャンペーン",
+  "segmentMetricLabel": "条件を再照合した金融機関",
   "primaryMetricLabel": "追加・条件更新",
-  "leadText": "確認待ち28件を公式資料で再照査し、22件を解消。キャンペーン13明細追加・2明細更新、条件付き金利18明細を収録しました。公式資料の矛盾5件と未公表条件1件を保留しています。",
-  "compactText": "同一商品の画像・PDFの確認案件を統合。適用金利と上乗せ幅、投資商品の購入条件、対象者・預入上限、過去履歴を分けて保持しています。",
+  "leadText": "JA伊勢の1年物は、新規預入（ネット・ATM）が店頭＋0.625％、振替・書替コースが＋0.525％。別コースを矛盾とした判定を訂正し、確認待ちを6件から5件へ整理しました。",
+  "compactText": "既存コースを更新し、二重登録を防止。上乗せ幅・取扱チャネル・募集期間・広告基準日を分け、訂正前の記録も保存しています。",
   "featuredInstitutions": [
-    "JA尾道市",
-    "肥後銀行",
-    "三菱UFJ信託銀行",
-    "筑邦銀行",
-    "京都信用金庫",
-    "鳥取銀行",
-    "十八親和銀行",
-    "愛知信用金庫",
-    "呉信用金庫",
-    "JAあいち海部",
-    "みずほ銀行",
-    "トマト銀行",
-    "常陽銀行",
-    "あいち銀行",
-    "飯能信用金庫"
+    "JA伊勢"
   ],
   "ordinaryAddedInstitutions": [],
   "updatedRecordIndexes": [
-    1330,
-    16780
+    19964,
+    19965,
+    19966
   ],
-  "addedRecordIndexes": [
-    20839,
-    20840,
-    20841,
-    20842,
-    20843,
-    20844,
-    20845,
-    20846,
-    20847,
-    20848,
-    20849,
-    20850,
-    20851
-  ]
+  "addedRecordIndexes": []
 };
 let TODAY_ISO = localIso(new Date());
 const DATE_ISSUE_PAGE_SIZE = 50;

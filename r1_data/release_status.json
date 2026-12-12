@@ -1,6 +1,6 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261212-2",
+  "release_version": "20261213-1",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
@@ -10,7 +10,7 @@
   "bank_ordinary_institution_count": 121,
   "source_final_freeze_status": "PASS_DATED_ADDITIONS_WITH_SEPARATE_EVIDENCE_INSUFFICIENT_LEDGER",
   "shinkin_ordinary_institution_count": 249,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "credit_union_ordinary_institution_count": 115,
   "ja_ordinary_institution_count": 234,
   "base_rate_full_review_date": "2026-11-19",
@@ -42,11 +42,11 @@
   "base_rate_reference_reclassification_unexamined": 0,
   "campaign_event_record_count": 63,
   "campaign_visible_record_count": 20915,
-  "campaign_last_release": "2026-12-12",
+  "campaign_last_release": "2026-12-13",
   "campaign_new_offers_added": 11,
   "campaign_new_institutions_added": 0,
   "campaign_new_condition_rows_added": 13,
-  "campaign_last_release_version": "20261212-2",
+  "campaign_last_release_version": "20261213-1",
   "normal_term_added_institutions": 5,
   "normal_term_added_records": 18,
   "normal_term_updated_on": "2026-12-12",
@@ -134,7 +134,7 @@
     "source_sha256": "0d18ba6e61b9b521c5dfe6a45d8558abf98058a0b36de4f9cb9a5353b2130d7d",
     "auto_fetch_recovered": false
   },
-  "current_human_review_count": 6,
+  "current_human_review_count": 5,
   "user_four_corrections": {
     "date": "2026-12-03",
     "institutions": [
@@ -179,7 +179,7 @@
   },
   "campaign_new_current_offers_added": 0,
   "campaign_historical_offers_added": 0,
-  "campaign_last_publication_id": "HIGH_RATE_OFFICIAL_SOURCE_RELEASE_20261212",
+  "campaign_last_publication_id": "JA_ISE_CONDITION_CORRECTION_20261213",
   "legacy719_reconciliation": {
     "status": "DRAFT",
     "campaign_before": 19110,
@@ -311,5 +311,13 @@
     "closure_rows": 0,
     "corrections": 0,
     "web_records": 20915
+  },
+  "ja_ise_condition_correction": {
+    "campaign_records_added": 0,
+    "campaign_records_updated": 3,
+    "rate_condition_corrected": 1,
+    "related_notes_corrected": 2,
+    "review_resolved": 1,
+    "normal_rates_unchanged": true
   }
 }
