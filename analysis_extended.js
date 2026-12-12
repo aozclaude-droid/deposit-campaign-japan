@@ -15,7 +15,7 @@ function pooledGroups(launches,rows,kind,names){return names.map(name=>{const os
 root.ExtendedReport=Object.freeze({fiscal,pooledGroups});if(typeof document==='undefined')return;
 const $=s=>document.querySelector(s);let benchmark=[],daily=[],fiscalData,fiscalAllData,fy,fyOpts,fyFamily='campaign',fyGroup='type',fyQuarter=3,monthlyFamily='campaign',monthlyGroup='type',cacheData,resizeTimer;
 const json=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(url+' '+r.status);return root.DepositHistory?root.DepositHistory.read(r):r.json();};
-const benchmarks=Promise.all([json('tibor_monthly.json?v=20261210-1').catch(()=>null),json('tibor_daily.json?v=20261210-1').catch(()=>null)]).then(([m,d])=>{benchmark=m?.records||[];daily=d?.records||[];});
+const benchmarks=Promise.all([json('tibor_monthly.json?v=20261212-1').catch(()=>null),json('tibor_daily.json?v=20261212-1').catch(()=>null)]).then(([m,d])=>{benchmark=m?.records||[];daily=d?.records||[];});
 function table(headers,rows){return '<div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th>'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+e(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 function calc(el,headers,rows,note){$(el).innerHTML='<summary>数値・対象数・計算方法</summary><p>'+e(note)+'</p>'+table(headers,rows);}
 function txt(x,y,s,color='#666',size=12,anchor='start',bold=false){return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}"${bold?' font-weight="700"':''}>${e(s)}</text>`;}

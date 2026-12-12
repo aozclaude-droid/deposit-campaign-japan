@@ -6,7 +6,7 @@
     "period_start": "2015-01",
     "period_end": "2026-12",
     "month_count": 144,
-    "daily_observations_used": 2916,
+    "daily_observations_used": 2917,
     "created_at": "2026-11-14T16:51:29+09:00",
     "source_page": "https://www.jbatibor.or.jp/rate/log.html",
     "methodology": "Calendar-month arithmetic mean of unique official daily observations, rounded to 5 decimal places. Current incomplete month uses published days only; missing observations are never carried forward or replaced with zero.",
@@ -104,6 +104,15 @@
         "last_date": "2026-12-03"
       },
       {
+        "source_type": "current_month",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261210.pdf",
+        "source_sha256": "92a48410e7940df7987caafd946b274ee3005885e5d904680bcacba839167b4f",
+        "daily_rows_used": 8,
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-10"
+      },
+      {
         "source_type": "annual_history",
         "year": 2026,
         "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
@@ -115,18 +124,18 @@
       {
         "source_type": "current_month",
         "year": 2026,
-        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261210.pdf",
-        "source_sha256": "92a48410e7940df7987caafd946b274ee3005885e5d904680bcacba839167b4f",
-        "daily_rows_used": 8,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261211.pdf",
+        "source_sha256": "91217ae497a373edddd3a43a753deee304e80168e7104a97a11c0905c177e9e1",
+        "daily_rows_used": 9,
         "first_date": "2026-12-01",
-        "last_date": "2026-12-10"
+        "last_date": "2026-12-11"
       }
     ],
-    "updated_at": "2026-12-10T21:17:34+09:00",
+    "updated_at": "2026-12-12T07:08:22+09:00",
     "current_month_page": "https://www.jbatibor.or.jp/rate/",
-    "latest_official_publication_date": "2026-12-10",
-    "latest_fetch_manifest": "TIBOR_LATEST_20261210",
-    "publication_version": "20261210-1",
+    "latest_official_publication_date": "2026-12-11",
+    "latest_fetch_manifest": "TIBOR_LATEST_20261212",
+    "publication_version": "20261212-1",
     "rounding_decimal_places": 5
   },
   "records": [
@@ -1276,11 +1285,11 @@
     },
     {
       "month": "2026-12",
-      "one_month": 1.5307,
-      "three_month": 1.88187,
-      "six_month": 1.98154,
-      "twelve_month": 1.73391,
-      "daily_observations": 8
+      "one_month": 1.53914,
+      "three_month": 1.88503,
+      "six_month": 1.98702,
+      "twelve_month": 1.73947,
+      "daily_observations": 9
     }
   ]
 }
