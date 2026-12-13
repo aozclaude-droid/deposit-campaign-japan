@@ -1,0 +1,120 @@
+/* Shared editorial design. Display only: preserve status colors, map scales,
+   chart series, sticky table behavior, existing controls and all data logic. */
+:root{--editorial-blue:#0f5499;--editorial-ink:#333;--editorial-muted:#666;--editorial-line:#e5e5e5}
+body.editorial-database,body.editorial-coverage{--bg:#fff;--card:#fff;--ink:#333;--muted:#666;--line:#e5e5e5;--line-soft:#ededed;--blue:#0f5499;--blue-dark:#0a427a;--shadow:none;background:#fff;color:#333;font-family:Meiryo,'Yu Gothic',sans-serif;font-size:15px;line-height:1.7}
+.editorial-database a,.editorial-coverage a{color:#0f5499;text-underline-offset:4px}
+.editorial-database :is(button,input,select,textarea){font-family:inherit}
+.editorial-database :is(a,button,input,select,summary):focus-visible,.editorial-coverage :is(a,button,input,select,summary):focus-visible{outline:3px solid #0f5499;outline-offset:3px}
+.editorial-database :is(.hero,.institution-detail-hero){background:#fff;color:#333;border-bottom:1px solid #333;box-shadow:none}
+.editorial-database .hero-inner{max-width:1600px;padding:32px 32px 26px}
+.editorial-database .hero h1{font-size:clamp(25px,2.5vw,34px);line-height:1.5;font-weight:700;letter-spacing:-.02em}
+.editorial-database :is(.eyebrow,.section-kicker,.r1-kicker){color:#0f5499;opacity:1;font-size:11px;font-weight:700;letter-spacing:.12em}
+.editorial-database .hero-copy{font-size:15px;color:#666;opacity:1;line-height:1.9}
+.editorial-database .hero-meta{color:#666;opacity:1;gap:10px 24px;line-height:1.8}
+.editorial-database .hero-meta :is(a,.app-version){color:#666;opacity:1;font-size:12px}
+.editorial-database .status-dot.ready::before{background:#0f5499}
+.editorial-database .container{max-width:1600px;padding:24px 32px 64px}
+.editorial-database #published-rate-update{max-width:1536px!important;margin:16px auto!important;padding:12px 0!important;border:0!important;border-bottom:1px solid #e5e5e5!important;border-radius:0!important;background:#fff!important;color:#666!important;font-size:13px}
+/* Keep the existing five destinations and keyboard/tab behavior. */
+.editorial-database #workspaceTabsShell{top:0;margin:24px 0 28px;padding:0;background:#fff;border:0;border-block:1px solid #333;border-radius:0;box-shadow:none;backdrop-filter:none;gap:10px}
+.editorial-database :is(.workspace-tabs,.analysis-page-links){gap:10px}
+.editorial-database :is(.workspace-tab,.analysis-nav-link){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:90px;min-width:0;padding:13px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:#fff;color:#666;box-shadow:none;transform:none;text-decoration:none;transition:color .15s,border-color .15s}
+.editorial-database :is(.workspace-tab,.analysis-nav-link):hover{border-color:#c8c8c8;color:#0f5499;background:#fff;box-shadow:none;transform:none}
+.editorial-database .workspace-tab.is-active{background:#fff;color:#0f5499;border-color:#0f5499;box-shadow:none}
+.editorial-database :is(.workspace-tab-kicker,.workspace-tab.is-active .workspace-tab-kicker){display:block;min-width:0;min-height:0;padding:0;border-radius:0;background:transparent;color:#666;letter-spacing:.08em;font-size:10px;font-weight:700}
+.editorial-database .workspace-tab.is-active .workspace-tab-kicker{color:#0f5499}
+.editorial-database :is(.workspace-tab-title,.analysis-page-links .workspace-tab-title){font-size:15px;line-height:1.6;font-weight:700;overflow-wrap:anywhere}
+.editorial-database :is(.workspace-tab-description,.workspace-tab.is-active .workspace-tab-description,.analysis-page-links .workspace-tab-description){color:#666;font-size:11px;font-weight:400;line-height:1.6}
+/* Editorial sections replace raised, rounded cards. Layout and scrolling stay intact. */
+.editorial-database :is(.panel,.latest-update-panel,.r1-shell,.r1-analytics-matrix-shell,.heatmap-institution-coverage){background:#fff;border:0;border-top:1px solid #333;border-radius:0;box-shadow:none}
+.editorial-database .panel{margin-top:32px}
+.editorial-database .panel-header{padding:22px 0 16px;gap:16px;border-color:#e5e5e5;background:#fff}
+.editorial-database .panel-header h2{font-size:22px;font-weight:700;color:#333;line-height:1.6}
+.editorial-database .panel-body{padding:22px 0}
+.editorial-database .panel-body.no-pad{padding:0}
+.editorial-database .latest-update-panel{margin:0 0 26px;padding:22px 0;border-top:2px solid #0f5499}
+.editorial-database .latest-update-heading h2{color:#333;font-size:23px;letter-spacing:-.02em}
+.editorial-database .latest-update-lead{color:#666;font-size:14px;line-height:1.8}
+.editorial-database :is(.latest-update-date,.latest-update-details,.latest-update-compact){background:#fff;border-color:#e5e5e5;border-radius:0;color:#666;box-shadow:none}
+.editorial-database :is(.latest-update-metric,.latest-update-item,.latest-update-chip){background:#fff;border-color:#e5e5e5;border-radius:0;box-shadow:none}
+.editorial-database .latest-update-metric strong{color:#0f5499;font-size:27px;font-weight:700}
+.editorial-database .stat-grid{gap:0;margin:0;padding:8px 0 22px;border-bottom:1px solid #e5e5e5}
+.editorial-database .stat-card{border:0;border-right:1px solid #e5e5e5;border-radius:0;box-shadow:none;padding:8px 20px;background:#fff}
+.editorial-database .stat-card:first-child{padding-left:0}.editorial-database .stat-card:last-child{border-right:0}
+.editorial-database .stat-card::after{display:none}
+.editorial-database .stat-number{font-size:29px;font-weight:700;color:#0f5499;letter-spacing:-.03em}
+.editorial-database .stat-label{font-size:12px;color:#666}
+.editorial-database :is(.filter-grid,.analytics-controls,.heatmap-controls) label{font-size:13px;color:#666;font-weight:400}
+.editorial-database :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:#fff;color:#333;border:1px solid #b5b5b5;border-radius:0;font-size:14px;line-height:1.6;padding:9px 11px}
+.editorial-database :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:#0f5499}
+.editorial-database :is(.btn,.r1-switch-btn,.r1-matrix-mode,.r1-histogram-term,.heatmap-term-button,.municipality-mode-button,.nm-granularity button,.nm-controls button,.nm-zoom button,.jgb-view-switch button){border-radius:0;box-shadow:none;font-weight:700;font-size:13px;min-height:42px}
+.editorial-database .btn{border:1px solid #b5b5b5;background:#fff;color:#0f5499}
+.editorial-database :is(.btn:hover,.r1-switch-btn:hover,.r1-matrix-mode:hover){background:#f6f6f6;box-shadow:none}
+.editorial-database :is(.date-preset.is-active,.heatmap-term-button.is-active,.r1-switch-btn.is-active,.r1-matrix-mode.is-active,.r1-histogram-term.is-active,.municipality-mode-button.is-active,.nm-granularity button.is-active,.nm-mode button.is-active,.jgb-view-switch button[aria-pressed=true]){background:#0f5499;color:#fff;border-color:#0f5499;box-shadow:none}
+.editorial-database :is(.date-quick-panel,.date-fieldset,.analytics-period,.heatmap-asof,.focus-banner){border-radius:0;border-color:#e5e5e5;background:#fff;box-shadow:none}
+/* White table headers retain sticky positions and first-column behavior. */
+.editorial-database :is(.data-table,.ranking-matrix,.heatmap-detail-table,.r1-analytics-matrix,.institution-current-rate-matrix,.institution-nearby-matrix){font-size:13px}
+.editorial-database :is(.data-table,.ranking-matrix,.heatmap-detail-table,.r1-analytics-matrix,.institution-current-rate-matrix,.institution-nearby-matrix) thead th{background:#f5f5f5;color:#333;font-weight:700;border-color:#e5e5e5;font-size:12px}
+.editorial-database :is(.data-table,.ranking-matrix,.heatmap-detail-table,.r1-analytics-matrix,.institution-current-rate-matrix,.institution-nearby-matrix) :is(th,td){border-color:#e5e5e5}
+.editorial-database :is(.institution-name,.institution-table-link){color:#0f5499;font-weight:700;box-shadow:none}
+.editorial-database :is(.rate,.maximum-rate,.r1-cell-rate,.r1-matrix-cell strong,.r1-matrix-stat strong,.institution-rate-cell-button,.institution-nearby-rate-button){color:#0f5499}
+.editorial-database :is(.gantt-axis-label,.gantt-axis-time,.institution-axis-label,.gantt-label,.institution-row){box-shadow:none}
+.editorial-database :is(.gantt-axis,.institution-axis-label,.gantt-axis-label){background:#f5f5f5;color:#333}
+.editorial-database .gantt-bar{box-shadow:none}
+.editorial-database :is(.table-scroll,.r1-matrix-scroll,.institution-current-matrix-scroll,.institution-nearby-matrix-scroll,.institution-spread-table-wrap){border-radius:0;border-color:#e5e5e5}
+/* Ranking + maps: neutral framing only. No overrides to fills, strokes,
+   gradients, missing-data patterns, scale thresholds or selection outlines. */
+.editorial-database :is(.heatmap-summary-card,.heatmap-map-card,.heatmap-ranking-card,.heatmap-detail-card,.online-bank-card,.r1-stat,.r1-matrix-stat,.r1-rate-histogram,.r1-histogram-details,.municipality-map-card,.municipality-ranking-card,.municipality-selected-card,.nm-metrics article,.nm-map-card,.nm-ranking,.nm-detail){background:#fff;border:1px solid #e5e5e5;border-radius:0;box-shadow:none}
+.editorial-database :is(.heatmap-summary-card,.r1-matrix-stat,.r1-stat){border:0;border-top:2px solid #c8c8c8;padding:16px 12px}
+.editorial-database :is(.heatmap-summary-value,.r1-stat strong,.nm-metrics strong,.online-bank-headline){color:#0f5499;font-weight:700}
+.editorial-database :is(.heatmap-card-heading,.heatmap-detail-heading,.municipality-map-toolbar,.municipality-ranking-head,.municipality-selected-head,.nm-map-toolbar){background:#fff;border-color:#e5e5e5;padding:16px}
+.editorial-database :is(.heatmap-card-heading h3,.heatmap-detail-heading h3,.nm-heading h3,.municipality-prototype-head h4,.r1-head h2,.r1-analytics-matrix-head h3){color:#333;font-size:20px;font-weight:700}
+.editorial-database :is(.japan-map-scroll,.r1-japan-map,.jgb-map-wrap,.municipality-map-wrap,.nm-map-viewport){background:#fff;box-shadow:none;border-radius:0}
+.editorial-database :is(.heatmap-institution-stat,.heatmap-institution-stat.primary){background:#fff;border:0;border-right:1px solid #e5e5e5;border-radius:0;color:#333;box-shadow:none}
+.editorial-database .heatmap-institution-stat.primary strong{color:#0f5499}
+.editorial-database :is(.heatmap-ranking-row,.municipality-ranking-row,.nm-ranking-row){border-radius:0}
+.editorial-database :is(.heatmap-ranking-row strong,.r1-matrix-stat h4,.r1-analytics-matrix tbody th strong){color:#0f5499}
+.editorial-database :is(.heatmap-institution-coverage-heading,.r1-rate-histogram-head) p{color:#666}
+.editorial-database .r1-analytics-matrix-summary{background:#fff;border-radius:0;font-size:12px;color:#666;padding:10px 0}
+.editorial-database .r1-matrix-cell strong{font-size:16px}.editorial-database .r1-analytics-matrix tbody th strong{font-size:13px}
+.editorial-database :is(.r1-matrix-filterbar label,.r1-matrix-inherit-note,.r1-matrix-scroll-hint,.r1-rate-histogram-head p,.r1-histogram-details-head p){font-size:12px;color:#666}
+.editorial-database :is(.r1-matrix-cell small,.r1-analytics-matrix tbody th small,.r1-matrix-stat small,.r1-matrix-stat span){font-size:11px;color:#666}
+.editorial-database :is(.r1-release-badge,.institution-current-rate-date,.municipality-prototype-badge,.jgb-badge){background:#fff;color:#666;border:1px solid #c8c8c8;border-radius:0;font-weight:400}
+/* Institution profile follows the report's headings, rules and evidence tables. */
+.editorial-database .institution-detail-panel{border:0;border-top:2px solid #0f5499;border-radius:0;box-shadow:none}
+.editorial-database .institution-detail-hero{padding:30px 0;align-items:flex-start}
+.editorial-database .institution-detail-hero h2{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.editorial-database .institution-detail-hero :is(.section-kicker,.muted){color:#666}
+.editorial-database .institution-detail-body{background:#fff;padding:26px 0;gap:32px}
+.editorial-database .institution-summary-grid article{background:#fff;border:0;border-top:2px solid #c8c8c8;border-radius:0;padding:16px 10px}
+.editorial-database .institution-summary-grid strong{color:#0f5499;font-weight:700;font-size:29px;line-height:1.4}
+.editorial-database .institution-summary-grid :is(span,small){color:#666;font-weight:400}
+.editorial-database :is(.institution-subpanel,.institution-nearby-group,.institution-nearby-group-heading,.institution-spread-summary article,.institution-spread-details){background:#fff;border-color:#e5e5e5;border-radius:0;box-shadow:none}
+.editorial-database .institution-subpanel{border:0;border-top:1px solid #333;padding:24px 0}
+.editorial-database .institution-subpanel-heading h3{color:#333;font-size:22px;font-weight:700}
+.editorial-database .institution-rate-chart{background:#fff;border-color:#e5e5e5;border-radius:0;box-shadow:none}
+.editorial-database :is(.institution-chart-tooltip,.r1-map-tooltip,.nm-tooltip){background:#fff;color:#333;border:1px solid #aaa;border-radius:0;box-shadow:none}
+.editorial-database .institution-matrix-caption{background:#fff;color:#666}
+.editorial-database .institution-spread-details h4{color:#333}
+.editorial-database .institution-nearby-group-heading h4{color:#333;font-size:17px}
+/* Public coverage page uses the same visual language. */
+.editorial-coverage>header,.editorial-coverage>main{max-width:1536px;margin:auto;padding:28px 0}
+.editorial-coverage>header{background:#fff;color:#333;border-bottom:1px solid #333}
+.editorial-coverage h1{font-size:28px;font-weight:700;line-height:1.6}.editorial-coverage h2{font-size:22px;font-weight:700}
+.editorial-coverage :is(.card,section){border:0;border-top:1px solid #333;border-radius:0;background:#fff;padding:24px 0;margin-bottom:22px;box-shadow:none}
+.editorial-coverage .card{border-top:2px solid #c8c8c8;padding:15px 8px}.editorial-coverage .n{color:#0f5499;font-weight:700}
+.editorial-coverage th{background:#f5f5f5;color:#333}.editorial-coverage :is(input,select){border-radius:0;border-color:#b5b5b5;font:inherit}.editorial-coverage .tag{border-radius:0;background:#f5f5f5}
+@media(max-width:1100px){.editorial-database #workspaceTabsShell{position:relative}.editorial-database .hero-inner{padding:24px}.editorial-database .container{padding:22px 24px 48px}.editorial-database #published-rate-update{margin-inline:24px!important}.editorial-database .workspace-tab{min-height:80px}.editorial-coverage>header,.editorial-coverage>main{margin-inline:24px}.editorial-database .r1-matrix-stat strong{font-size:18px}}
+@media(max-width:760px){.editorial-database .hero-inner{padding:24px 18px 20px}.editorial-database .hero h1{font-size:24px}.editorial-database .hero-copy{font-size:14px}.editorial-database .container{padding:20px 18px 40px}.editorial-database #published-rate-update{margin-inline:18px!important}.editorial-database #workspaceTabsShell{margin:18px 0 22px}.editorial-database :is(.workspace-tab,.analysis-nav-link){padding:12px 6px;min-height:76px}.editorial-database :is(.workspace-tab-title,.analysis-page-links .workspace-tab-title){font-size:13px}.editorial-database .workspace-tab-description{display:none}.editorial-database .workspace-tab-kicker{font-size:8px;white-space:normal;letter-spacing:0}.editorial-database .analysis-page-links .workspace-tab-description{display:block;font-size:11px}.editorial-database .latest-update-heading h2{font-size:21px}.editorial-database .latest-update-panel{padding:18px 0}.editorial-database .stat-card{flex-basis:135px;min-width:135px;padding:8px 14px}.editorial-database .stat-number{font-size:27px}.editorial-database .panel-header h2{font-size:20px}.editorial-database .panel-body{padding:18px 0}.editorial-database .institution-detail-hero{padding:24px 0}.editorial-database .institution-detail-hero h2{font-size:28px}.editorial-database .institution-detail-body{padding:22px 0}.editorial-database .institution-subpanel-heading h3{font-size:20px}.editorial-coverage>header,.editorial-coverage>main{margin-inline:18px;padding-block:22px}.editorial-coverage h1{font-size:24px}.editorial-coverage .scroll{max-width:100%;overflow:auto}}
+@media(min-width:1101px) and (max-width:1600px){.editorial-database #published-rate-update{margin-inline:32px!important}.editorial-coverage>header,.editorial-coverage>main{margin-inline:32px}}
+@media(prefers-reduced-motion:reduce){.editorial-database *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.editorial-database .hero-inner,.editorial-database .container{max-width:none;padding:12px 0}.editorial-database #workspaceTabsShell{position:static}.editorial-database .panel{break-inside:avoid}}
+
+/* Final visual alignment of dynamic content and anchor offsets. */
+.editorial-database :is(.panel,#institutionDetailPanel,#rateAnalyticsPanel,#prefectureHeatmapPanel){scroll-margin-top:140px}
+.editorial-database :is(.workspace-tab-title,.analysis-page-links .workspace-tab-title){word-break:keep-all;overflow-wrap:normal}
+.editorial-database .nm-metrics p{border:0;border-top:2px solid #c8c8c8;border-radius:0;background:#fff;color:#666;padding:16px 12px}
+.editorial-database :is(.nm-map-wrap,.municipality-mode-row,.municipality-mode-switch,.jgb-view-switch){background:#fff;border-color:#e5e5e5;border-radius:0;box-shadow:none}
+.editorial-database :is(.latest-update-pill,.latest-update-tags span){background:#fff;border-radius:0;color:#666;border-color:#e5e5e5}
+@media(max-width:1100px){.editorial-database :is(.panel,#institutionDetailPanel,#rateAnalyticsPanel,#prefectureHeatmapPanel){scroll-margin-top:20px}}
+@media(max-width:760px){.editorial-database .workspace-tab{padding-inline:3px}.editorial-database .workspace-tab-title{font-size:12px;text-align:left}.editorial-database .workspace-tab-kicker{text-align:left}}
