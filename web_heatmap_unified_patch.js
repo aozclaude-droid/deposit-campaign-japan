@@ -612,6 +612,9 @@
     updateInstitutionCoverage(data);
 
     const values = data.rankedPrefectures.map((x) => scaleRate(x.averageRate));
+    // Color bounds belong to the exact filtered dataset, never a cross-tenor cache.
+    const scopeTypes=data.institutionTypes||[],scopeTypeLabel=scopeTypes.length>3?`選択${scopeTypes.length}業態`:scopeTypes.join('・')||'全業態';
+    data.colorScaleScope={mode:data.mode,termKey:data.term.key,termMonths:data.term.months,institutionTypes:[...scopeTypes],asOf:data.asOf,label:[data.label,data.mode==='base_ordinary'?'':data.term.label,scopeTypeLabel].filter(Boolean).join(' / ')};
     const min = values.length ? Math.min(...values) : null;
     const max = values.length ? Math.max(...values) : null;
     const highest = data.rankedPrefectures[0] || null;
@@ -655,6 +658,10 @@
     }
 
     if (typeof renderHeatmapLegend === "function") renderHeatmapLegend(min, max);
+    data.colorDomain={min,max,scope:data.colorScaleScope};
+    q('#heatmapLegend')?.insertAdjacentHTML('afterbegin',`<span class="heatmap-scale-scope">${esc(data.colorScaleScope.label)}内の最低〜最高</span>`);
+    if(mapSvg){mapSvg.dataset.rateTerm=data.term.key;mapSvg.dataset.scaleMin=min??'';mapSvg.dataset.scaleMax=max??'';}
+
     qa(".prefecture-shape").forEach((shape) => {
       const item = data.prefectures.get(shape.dataset.prefecture);
       const has = item && Number.isFinite(item.averageRate);

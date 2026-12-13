@@ -118,3 +118,6 @@ body.editorial-database,body.editorial-coverage{--bg:#fff;--card:#fff;--ink:#333
 .editorial-database :is(.latest-update-pill,.latest-update-tags span){background:#fff;border-radius:0;color:#666;border-color:#e5e5e5}
 @media(max-width:1100px){.editorial-database :is(.panel,#institutionDetailPanel,#rateAnalyticsPanel,#prefectureHeatmapPanel){scroll-margin-top:20px}}
 @media(max-width:760px){.editorial-database .workspace-tab{padding-inline:3px}.editorial-database .workspace-tab-title{font-size:12px;text-align:left}.editorial-database .workspace-tab-kicker{text-align:left}}
+
+/* State the tenor and institution scope beside every deposit map legend. */
+.heatmap-scale-scope{display:block;flex-basis:100%;font-size:12px;font-weight:700;line-height:1.7;white-space:normal;color:#333}.municipality-map-legend{flex-wrap:wrap}.nm-legend .heatmap-scale-scope{width:100%}@media(max-width:760px){.heatmap-scale-scope{font-size:11px}}
