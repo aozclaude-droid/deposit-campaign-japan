@@ -6,3 +6,5 @@
 #fyChildrenClaim{font-size:27px;line-height:1.6;margin:26px 0 12px;letter-spacing:-.02em}@media(max-width:720px){#fyChildrenClaim{font-size:23px}}
 
 .children-addition{border-block:1px solid #e5e5e5;margin:20px 0;padding:15px 0;font-size:14px;line-height:1.9}.children-addition p{margin:0}.children-addition strong{color:#0f5499}
+
+.children-examples{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:26px 0}.children-examples article{padding:18px 0;border-top:2px solid #0f5499}.children-examples h3{font-size:20px;line-height:1.6;margin:0 0 12px}.children-examples p{font-size:14px;line-height:1.9}.children-examples .kicker{font-size:11px}.children-examples .source-note{font-size:12px}@media(max-width:720px){.children-examples{grid-template-columns:1fr;gap:20px}.children-examples h3{font-size:18px}}
