@@ -1,11 +1,11 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261213-2",
+  "release_version": "20261213-3",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
   "history_linked_campaign_count": 44,
-  "base_rate_history_record_count": 60419,
+  "base_rate_history_record_count": 60430,
   "base_rate_institution_count": 816,
   "bank_ordinary_institution_count": 121,
   "source_final_freeze_status": "PASS_DATED_ADDITIONS_WITH_SEPARATE_EVIDENCE_INSUFFICIENT_LEDGER",
@@ -27,7 +27,7 @@
   "base_rate_pending_campaign_candidates": 0,
   "base_rate_latest_standard_rows_added": 16,
   "base_rate_latest_reference_rows_added": 275,
-  "campaign_record_count": 20852,
+  "campaign_record_count": 20854,
   "campaign_resumed_review_added": 5,
   "campaign_resumed_review_date": "2026-11-20",
   "base_rate_final_individual_review_completed": true,
@@ -41,12 +41,12 @@
   "base_rate_comparison_snapshot_records": 7826,
   "base_rate_reference_reclassification_unexamined": 0,
   "campaign_event_record_count": 63,
-  "campaign_visible_record_count": 20915,
+  "campaign_visible_record_count": 20917,
   "campaign_last_release": "2026-12-13",
   "campaign_new_offers_added": 11,
   "campaign_new_institutions_added": 0,
   "campaign_new_condition_rows_added": 13,
-  "campaign_last_release_version": "20261213-2",
+  "campaign_last_release_version": "20261213-3",
   "normal_term_added_institutions": 5,
   "normal_term_added_records": 18,
   "normal_term_updated_on": "2026-12-12",
@@ -134,7 +134,7 @@
     "source_sha256": "0d18ba6e61b9b521c5dfe6a45d8558abf98058a0b36de4f9cb9a5353b2130d7d",
     "auto_fetch_recovered": false
   },
-  "current_human_review_count": 4,
+  "current_human_review_count": 0,
   "user_four_corrections": {
     "date": "2026-12-03",
     "institutions": [
@@ -179,7 +179,7 @@
   },
   "campaign_new_current_offers_added": 0,
   "campaign_historical_offers_added": 0,
-  "campaign_last_publication_id": "HIMEJI_ADVERTISEMENT_CONFIRMED_20261213",
+  "campaign_last_publication_id": "FINAL_FOUR_USER_CONFIRMED_20261213",
   "legacy719_reconciliation": {
     "status": "DRAFT",
     "campaign_before": 19110,
@@ -327,5 +327,12 @@
     "related_notes_corrected": 2,
     "review_resolved": 1,
     "normal_rates_unchanged": true
+  },
+  "final_four_confirmed": {
+    "campaign_added": 2,
+    "campaign_updated": 1,
+    "normal_added": 11,
+    "normal_reconfirmed": 1,
+    "human_review_resolved": 4
   }
 }

@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.13.2";
+const APP_VERSION = "2026.12.13.3";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -66,33 +66,36 @@ function ensureBaseRateView() {
 }
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-13",
-  "label": "2026年12月13日 姫路信用金庫の広告金利確定",
-  "expectedTotalRecords": 20915,
+  "label": "2026年12月13日 残る4先の条件確定",
+  "expectedTotalRecords": 20917,
   "addedStartIndex": 20852,
-  "addedCount": 0,
-  "updatedCount": 4,
+  "addedCount": 2,
+  "updatedCount": 1,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 63,
-  "ordinaryBaseAddedCount": 0,
-  "baseHistoryTotalCount": 60419,
-  "reviewedInstitutionCount": 1,
+  "ordinaryBaseAddedCount": 11,
+  "baseHistoryTotalCount": 60430,
+  "reviewedInstitutionCount": 4,
   "withheldInstitutionCount": 0,
-  "segmentLabel": "姫路信用金庫・くらし応援定期積金",
+  "segmentLabel": "永和・遠軽・長浜・イオン銀行の条件確定",
   "segmentMetricLabel": "条件を確定した金融機関",
   "primaryMetricLabel": "追加・条件更新",
-  "leadText": "ユーザーの確定に基づき広告金利を採用。3年は通常1.60％・優遇1.65％、5年は通常1.70％・優遇1.75％。確認待ちを5件から4件へ整理しました。",
-  "compactText": "年限と通常・優遇を分けて既存明細を更新。訂正前の値と公式資料の差異、利用者による採用判断を履歴に保存しています。",
+  "leadText": "永和は固定0.425％、遠軽は店頭＋0.10％、長浜は店頭＋0.325％・適用0.85％で確定。イオン銀行は通常1/12、新規口座開設者2/11までの2条件を登録。今回残っていた確認待ち4件を解消しました。",
+  "compactText": "固定金利と上乗せ幅、個人向けと管理組合・法人向け、対象者別の期限を区別。旧表示・判断を履歴保存しています。",
   "featuredInstitutions": [
-    "姫路信用金庫"
+    "永和信用金庫",
+    "遠軽信用金庫",
+    "長浜信用金庫",
+    "イオン銀行"
   ],
   "ordinaryAddedInstitutions": [],
   "updatedRecordIndexes": [
-    19498,
-    19499,
-    19500,
-    19501
+    16830
   ],
-  "addedRecordIndexes": []
+  "addedRecordIndexes": [
+    20852,
+    20853
+  ]
 };
 let TODAY_ISO = localIso(new Date());
 const DATE_ISSUE_PAGE_SIZE = 50;
