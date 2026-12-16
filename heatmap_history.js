@@ -27,7 +27,10 @@
  function index(rows){if(indexes.has(rows))return indexes.get(rows);const byId=new Map(rows.map(r=>[text(r.base_rate_record_id),r])),successors=new Map();for(const r of rows)for(const id of [r.supersedes_record_id,...(Array.isArray(r.supersedes_record_ids)?r.supersedes_record_ids:[])].filter(Boolean)){if(!successors.has(text(id)))successors.set(text(id),[]);successors.get(text(id)).push(r);}const value={byId,successors};indexes.set(rows,value);return value;}
  function cleanAt(rows,asOf){
   const ix=index(rows),candidates=[],stats={date:asOf,undated:0,after_date:0,excluded:0,expired:0,superseded:0};
-  for(const r of rows){if(!eligible(r)){stats.excluded++;continue;}const info=dateInfo(r);if(!valid(info.date)){stats.undated++;continue;}if(info.date>asOf){stats.after_date++;continue;}const to=iso(r.published_valid_to||r.effective_to);if(to&&to<asOf){stats.expired++;continue;}
+  for(const r of rows){if(!eligible(r)){stats.excluded++;continue;}const info=dateInfo(r);if(!valid(info.date)){stats.undated++;continue;}if(info.date>asOf){stats.after_date++;continue;}const to=iso(r.historical_comparison_valid_to||r.published_valid_to||r.effective_to);if(to&&to<asOf){stats.expired++;continue;}
+   // A newer observation ends the old comparison only from its own evidence date.
+   const currentReplacement=ix.byId.get(text(r.superseded_by_record_id));
+   if(currentReplacement&&eligible(currentReplacement)&&valid(dateInfo(currentReplacement).date)&&dateInfo(currentReplacement).date<=asOf){stats.superseded++;continue;}
    const replacements=ix.successors.get(text(r.base_rate_record_id))||[];const superseded=replacements.some(next=>{
     const nextDate=dateInfo(next).date,explicit=iso(next.published_valid_from||next.effective_from),sameProduct=next.institution_name===r.institution_name&&next.product_family===r.product_family&&String(next.term_months||'')===String(r.term_months||'');
     const correction=/RECLASS|CORRECT|FIX|訂正|誤抽出|誤登録/.test([next.base_rate_record_id,next.source_review_status,next.comparison_reason,next.review_notes].join(' '));

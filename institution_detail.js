@@ -1,7 +1,7 @@
 "use strict";
 
-const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261212-2";
-const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261212-2";
+const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261217-2";
+const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261217-2";
 const institutionDetailState = {
   institution: "",
   tiborMetadata: {},
@@ -18,7 +18,9 @@ const institutionDetailState = {
 const institutionDetailText = (value) => value == null ? "" : String(value);
 const institutionDetailDate = (row) => institutionDetailText(row.effective_from || row.source_as_of_date || row.observation_date).slice(0, 10);
 const institutionDetailRate = (row) => {
-  const value = Number(row.rate_percent);
+  const raw = row.rate_percent;
+  if (raw == null || typeof raw === "string" && raw.trim() === "") return null;
+  const value = Number(raw);
   return Number.isFinite(value) ? value : null;
 };
 const institutionDetailMonth = (value) => /^\d{4}-\d{2}/.test(institutionDetailText(value)) ? institutionDetailText(value).slice(0, 7) : "";
@@ -713,8 +715,9 @@ function institutionDetailRenderBaseTable(baseRows) {
       if (/COMPOUND|YIELD/.test(String(row.base_rate_role) + String(row.rate_measure_type))) referenceTags.push("複利・利回りの掲載値");
       if (row.base_rate_role === "PRE_REVISION_REFERENCE") referenceTags.push("改定前・旧適用期間不明");
     }
-    const eligible = row.reference_only ? "参考" + (referenceTags.length ? "・" + referenceTags.join(" / ") : "・条件付きの掲載値") : /^CURRENT_(STANDARD|CONDITIONAL)$/.test(row.comparison_category || "") ? "最高金利の比較対象・条件付き" : institutionDetailText(row.current_ranking_eligible) === "1" ? "標準比較対象" : "条件付き・履歴";
-    return `<tr><td data-label="基準日">${esc(baseRateDateLabel(row) || "日付不明")}</td><td data-label="商品分類">${esc(institutionDetailProductCategory(row))}</td><td data-label="商品名">${esc(row.product_label || "—")}</td><td data-label="年限">${esc(institutionDetailTermLabel(row) || "—")}</td><td data-label="金利" class="rate">${institutionDetailPercent(institutionDetailRate(row), 5)}</td><td data-label="金額・条件">${esc(institutionDetailAmountLabel(row))}${row.eligibility_conditions ? `<br><small>${esc(row.eligibility_conditions)}</small>` : ""}</td><td data-label="比較区分">${esc(eligible)}</td><td data-label="公式資料">${institutionDetailUrl(row.source_url)}</td></tr>`;
+    const quotedFormula = institutionDetailText(row.rate_formula).trim();
+    const eligible = row.product_family === "DEFERRED_TERM" ? "据置・経過期間別（通常定期の比較対象外）" : institutionDetailText(row.comparison_eligible) === "0" && /^CURRENT_STANDARD$/.test(row.comparison_category || "") ? "掲載金利・特定年限の比較対象外" : institutionDetailRate(row) == null && quotedFormula ? "上乗せ式・比較金利未算出" : row.reference_only ? "参考" + (referenceTags.length ? "・" + referenceTags.join(" / ") : "・条件付きの掲載値") : row.comparison_category === "CURRENT_STANDARD" ? "標準金利の比較対象" : row.comparison_category === "CURRENT_CONDITIONAL" ? "条件付き金利の比較対象" : institutionDetailText(row.current_ranking_eligible) === "1" ? "標準比較対象" : "条件付き・履歴";
+    return `<tr><td data-label="基準日">${esc(baseRateDateLabel(row) || "日付不明")}</td><td data-label="商品分類">${esc(institutionDetailProductCategory(row))}</td><td data-label="商品名">${esc(row.product_label || "—")}</td><td data-label="年限">${esc(institutionDetailTermLabel(row) || "—")}</td><td data-label="金利" class="rate">${institutionDetailRate(row) == null && quotedFormula ? esc(quotedFormula) : institutionDetailPercent(institutionDetailRate(row), 5)}${row.effective_annual_yield_percent != null ? `<br><small>税前実質利回り ${institutionDetailPercent(row.effective_annual_yield_percent, 5)}</small>` : ""}</td><td data-label="金額・条件">${esc(institutionDetailAmountLabel(row))}${row.eligibility_conditions ? `<br><small>${esc(row.eligibility_conditions)}</small>` : ""}</td><td data-label="比較区分">${esc(eligible)}</td><td data-label="公式資料">${institutionDetailUrl(row.source_url)}</td></tr>`;
   }).join("") : `<tr><td colspan="8" class="table-empty">普通預金・店頭金利の履歴はありません。</td></tr>`;
 }
 

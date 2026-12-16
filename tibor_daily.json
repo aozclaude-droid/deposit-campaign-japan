@@ -4,8 +4,8 @@
     "series": "JBA Japanese Yen TIBOR daily observations",
     "unit": "percent_per_annum",
     "period_start": "2015-01-05",
-    "period_end": "2026-12-11",
-    "record_count": 2917,
+    "period_end": "2026-12-16",
+    "record_count": 2920,
     "created_at": "2026-11-14T16:51:29+09:00",
     "source_page": "https://www.jbatibor.or.jp/rate/log.html",
     "current_month_page": "https://www.jbatibor.or.jp/rate/",
@@ -113,6 +113,15 @@
         "last_date": "2026-12-10"
       },
       {
+        "source_type": "current_month",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261211.pdf",
+        "source_sha256": "91217ae497a373edddd3a43a753deee304e80168e7104a97a11c0905c177e9e1",
+        "daily_rows_used": 9,
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-11"
+      },
+      {
         "source_type": "annual_history",
         "year": 2026,
         "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
@@ -124,17 +133,17 @@
       {
         "source_type": "current_month",
         "year": 2026,
-        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261211.pdf",
-        "source_sha256": "91217ae497a373edddd3a43a753deee304e80168e7104a97a11c0905c177e9e1",
-        "daily_rows_used": 9,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261216.pdf",
+        "source_sha256": "415ed58343331d5a567e58784ba1831d891eab1129bf19149ee9722dfb8547c9",
+        "daily_rows_used": 12,
         "first_date": "2026-12-01",
-        "last_date": "2026-12-11"
+        "last_date": "2026-12-16"
       }
     ],
-    "updated_at": "2026-12-12T07:08:22+09:00",
-    "latest_official_publication_date": "2026-12-11",
-    "latest_fetch_manifest": "TIBOR_LATEST_20261212",
-    "publication_version": "20261212-1"
+    "updated_at": "2026-12-16T19:16:02+09:00",
+    "latest_official_publication_date": "2026-12-16",
+    "latest_fetch_manifest": "TIBOR_LATEST_20261215",
+    "publication_version": "20261216-1"
   },
   "records": [
     {
@@ -20554,6 +20563,27 @@
       "one_month": 1.60664,
       "three_month": 1.91036,
       "six_month": 2.03091,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-14",
+      "one_month": 1.60664,
+      "three_month": 1.91036,
+      "six_month": 2.03091,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-15",
+      "one_month": 1.62664,
+      "three_month": 1.92464,
+      "six_month": 2.04391,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-16",
+      "one_month": 1.62964,
+      "three_month": 1.92464,
+      "six_month": 2.04391,
       "twelve_month": 1.78391
     }
   ]
