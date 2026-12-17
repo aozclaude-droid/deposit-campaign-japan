@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T03:02:29+09:00",
+  "generated_at": "2026-12-18T03:51:45+09:00",
   "population": 1017,
   "latest_complete_session": "collect_20261031_113741",
   "summary": [
@@ -9,7 +9,7 @@
       "url_configured": 478,
       "normal_fetch": 479,
       "structured_success": 479,
-      "production_recorded": 399,
+      "production_recorded": 400,
       "unacquired": 4,
       "inaccessible": 4
     },
@@ -942,7 +942,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -4946,7 +4946,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
@@ -5296,8 +5296,8 @@
       "url_configured": true,
       "normal_fetch": true,
       "structured_success": true,
-      "production_recorded": false,
-      "campaign_recorded": false,
+      "production_recorded": true,
+      "campaign_recorded": true,
       "ordinary_recorded": false,
       "unacquired": false,
       "inaccessible": false
@@ -6649,7 +6649,7 @@
       "normal_fetch": true,
       "structured_success": true,
       "production_recorded": true,
-      "campaign_recorded": false,
+      "campaign_recorded": true,
       "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
