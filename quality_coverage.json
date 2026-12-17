@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:30:55+09:00",
+  "generated_at": "2026-12-18T05:27:23+09:00",
   "population": 1017,
   "latest_complete_session": "collect_20261031_113741",
   "summary": [
@@ -9,7 +9,7 @@
       "url_configured": 478,
       "normal_fetch": 479,
       "structured_success": 479,
-      "production_recorded": 400,
+      "production_recorded": 401,
       "unacquired": 4,
       "inaccessible": 4
     },
@@ -5933,9 +5933,9 @@
       "url_configured": true,
       "normal_fetch": true,
       "structured_success": true,
-      "production_recorded": false,
+      "production_recorded": true,
       "campaign_recorded": false,
-      "ordinary_recorded": false,
+      "ordinary_recorded": true,
       "unacquired": false,
       "inaccessible": false
     },
