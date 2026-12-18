@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0",
   "storage": "partitioned-base-rate-history",
-  "record_count": 68184,
+  "record_count": 68301,
   "updated_at": "2026-12-18",
   "parts": [
     {
-      "path": "base_rate_history_parts/00-d845c9ed6e4d425c612e.json",
-      "sha256": "d845c9ed6e4d425c612e47b06e386fb1cd84d6b187f61a8f024f73737537ed26",
-      "record_count": 3949,
-      "bytes": 12100553
+      "path": "base_rate_history_parts/00-5283af8622a71adbe30e.json",
+      "sha256": "5283af8622a71adbe30e2361e21d785b9f2ea7ebf241714573936a5315af8cc1",
+      "record_count": 3953,
+      "bytes": 12121663
     },
     {
       "path": "base_rate_history_parts/01-afa6f8eb3e127d38ea64.json",
@@ -17,16 +17,16 @@
       "bytes": 15420801
     },
     {
-      "path": "base_rate_history_parts/02-f771d531ec0fee0468bc.json",
-      "sha256": "f771d531ec0fee0468bcf711cda8f436bc4d5ad7351775ffc662332a94c89094",
-      "record_count": 5059,
-      "bytes": 15496321
+      "path": "base_rate_history_parts/02-c4ca3af48b06731be9f6.json",
+      "sha256": "c4ca3af48b06731be9f62118e4221af4e31c4c9efc46ade40c95c654ace4c04e",
+      "record_count": 5062,
+      "bytes": 15508630
     },
     {
-      "path": "base_rate_history_parts/03-44113bc64ba2a1752d8c.json",
-      "sha256": "44113bc64ba2a1752d8cad2e3ecb8543216f8d0b4060a4c3ee53da2e23457d04",
-      "record_count": 3937,
-      "bytes": 11547729
+      "path": "base_rate_history_parts/03-eb76c480119f773e1515.json",
+      "sha256": "eb76c480119f773e1515ab2f7cea273a24ca5b2ead1d12f7a0151b8fbec716e5",
+      "record_count": 3939,
+      "bytes": 11555651
     },
     {
       "path": "base_rate_history_parts/04-e053829eccc3ba3b7b33.json",
@@ -53,10 +53,10 @@
       "bytes": 10854501
     },
     {
-      "path": "base_rate_history_parts/08-da23052faf69afe79638.json",
-      "sha256": "da23052faf69afe7963896dc25721ca64f2087372a213801e3f8eae84c6f4114",
-      "record_count": 4054,
-      "bytes": 11961557
+      "path": "base_rate_history_parts/08-f5d5e947c317601656d3.json",
+      "sha256": "f5d5e947c317601656d3f812f458ee2d6c285ba7bf31aef1aab05ef000308ee3",
+      "record_count": 4059,
+      "bytes": 11986339
     },
     {
       "path": "base_rate_history_parts/09-c25172d4c274e1f093d3.json",
@@ -65,28 +65,28 @@
       "bytes": 9127350
     },
     {
-      "path": "base_rate_history_parts/0a-889dd49f73399a597554.json",
-      "sha256": "889dd49f73399a59755459c88f7392ae3652ad0901dfa5f55811fafff9394449",
-      "record_count": 5266,
-      "bytes": 15699084
+      "path": "base_rate_history_parts/0a-d7e2157440684f94f5d7.json",
+      "sha256": "d7e2157440684f94f5d7c4a642a55f154e4226c47dea13fe22ebfd7c621ecb6c",
+      "record_count": 5272,
+      "bytes": 15727519
     },
     {
-      "path": "base_rate_history_parts/0b-f8e00679d58f50f039f4.json",
-      "sha256": "f8e00679d58f50f039f45e0003da2e64d201e252048262a66c9f252e434f3268",
-      "record_count": 4972,
-      "bytes": 14496627
+      "path": "base_rate_history_parts/0b-3775187bc6818e3fafcf.json",
+      "sha256": "3775187bc6818e3fafcf523f9fa69189ca7871d018c01d7a0ab1886c726bb5aa",
+      "record_count": 4973,
+      "bytes": 14501857
     },
     {
-      "path": "base_rate_history_parts/0c-b3f5c5f97b8974591fbb.json",
-      "sha256": "b3f5c5f97b8974591fbba23c1b47cb5e08046f239cbe92985d54839c0250a601",
-      "record_count": 4576,
-      "bytes": 13542776
+      "path": "base_rate_history_parts/0c-3ea1bf526bd9e90425a0.json",
+      "sha256": "3ea1bf526bd9e90425a0d9ac1f3428dc07b3b7ab1a25e2209e10c8fc98e56603",
+      "record_count": 4666,
+      "bytes": 13931085
     },
     {
-      "path": "base_rate_history_parts/0d-adc011035970d33a2a95.json",
-      "sha256": "adc011035970d33a2a9587287eb830921f971981c31adcf95a5861d020a13947",
-      "record_count": 4482,
-      "bytes": 13630028
+      "path": "base_rate_history_parts/0d-77eb1d40b4a003225ded.json",
+      "sha256": "77eb1d40b4a003225ded1052cde708676a09875666098a938458349a34d752a1",
+      "record_count": 4488,
+      "bytes": 13661315
     },
     {
       "path": "base_rate_history_parts/0e-4f8d54774e47240b5631.json",
