@@ -48,7 +48,7 @@
     const nation=new Set(history.filter(r=>r.ranking_scope==='NATIONWIDE_ONLY'||r.prefecture_aggregation_eligible==='0').map(r=>r.institution_name));
     const offers=new Map(),missing={campaignStart:0,excludedCampaign:0,unusableNormal:0};
     for(const r of campaign.records||[]){
-      if((r.history_only&&!r.preserve_historical_analytics)||r.currency&&!/^(JPY|YEN|円)$/i.test(r.currency)||!r.currency&&/外貨|米ドル|豪ドル|NZドル|人民元|ユーロ/.test(text(r.campaign_name))||r.tax_basis==='AFTER_TAX'||r.ranking_eligible===false&&r.record_classification==='NORMAL_CONDITIONAL_LEGACY_HISTORY'){missing.excludedCampaign++;continue;}
+      if(r.requires_foreign_currency_deposit===true||(r.history_only&&!r.preserve_historical_analytics)||r.currency&&!/^(JPY|YEN|円)$/i.test(r.currency)||!r.currency&&/外貨|米ドル|豪ドル|NZドル|人民元|ユーロ/.test(text(r.campaign_name))||r.tax_basis==='AFTER_TAX'||r.ranking_eligible===false&&r.record_classification==='NORMAL_CONDITIONAL_LEGACY_HISTORY'){missing.excludedCampaign++;continue;}
       const start=iso(r.campaign_start_date);if(!start){missing.campaignStart++;continue;}if(Number(start.slice(0,4))<comparisonMinYear||Number(start.slice(0,4))>maxYear)continue;
       const type=institutionType(r.institution_type,r.institution_name),end=r.campaign_end_date_basis==='PLANNED_SCHEDULE_END'?iso(r.campaign_end_date):iso(r.campaign_actual_end_date)||iso(r.campaign_closed_by_date)||iso(r.campaign_end_date),key=[norm(r.institution_name),norm(r.campaign_name),start,end].join('|');
       if(!offers.has(key))offers.set(key,{id:offers.size,bank:r.institution_name,type,region:region(r,type,nation.has(r.institution_name)),name:r.campaign_name,start,end,variants:[]});

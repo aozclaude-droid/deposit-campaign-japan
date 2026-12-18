@@ -9,6 +9,8 @@ def build(source,output=None,as_of=None):
  if events.exists():rows+=read(events)['records']
  grouped={};excluded=collections.Counter();decisions=[]
  for i,r in enumerate(rows):
+  if r.get('scenario_only') is True:
+   excluded['conditional_rate_scenario_not_new_campaign']+=1;continue
   if r.get('history_only') is True or str(r.get('record_classification','')).startswith('HISTORICAL'):
    excluded['historical_price_version']+=1;continue
   started=str(r.get('campaign_start_date') or '')
