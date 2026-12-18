@@ -1,7 +1,7 @@
 "use strict";
 
-const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261218-31";
-const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261218-31";
+const INSTITUTION_TIBOR_URL = "tibor_monthly.json?v=20261218-32";
+const INSTITUTION_TIBOR_DAILY_URL = "tibor_daily.json?v=20261218-32";
 const institutionDetailState = {
   institution: "",
   tiborMetadata: {},
