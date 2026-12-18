@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "storage": "partitioned-base-rate-history",
-  "record_count": 69821,
+  "record_count": 69923,
   "updated_at": "2026-12-19",
   "parts": [
     {
@@ -47,10 +47,10 @@
       "bytes": 10559129
     },
     {
-      "path": "base_rate_history_parts/07-1105056d19fdd3ce5038.json",
-      "sha256": "1105056d19fdd3ce5038cc90f6baff594f66afb669a24e540f92373a4c35909d",
-      "record_count": 3795,
-      "bytes": 11018014
+      "path": "base_rate_history_parts/07-981d5a41506a6666af6f.json",
+      "sha256": "981d5a41506a6666af6f1a1a0ecdd76a952e39a519b30cc3a7738118edc9fe0f",
+      "record_count": 3835,
+      "bytes": 11164349
     },
     {
       "path": "base_rate_history_parts/08-30529680b5029d8dac58.json",
@@ -95,10 +95,10 @@
       "bytes": 9682946
     },
     {
-      "path": "base_rate_history_parts/0f-3033ba03d6d623a9e505.json",
-      "sha256": "3033ba03d6d623a9e5052156a147493d601a8b85d2948ec03124e7725aaec667",
-      "record_count": 4588,
-      "bytes": 14009353
+      "path": "base_rate_history_parts/0f-87620d5a3ef111ec9614.json",
+      "sha256": "87620d5a3ef111ec96149039b61fa5e3bbe77eccd31f4badd9f9bd62661dfc46",
+      "record_count": 4650,
+      "bytes": 14247837
     }
   ]
 }
