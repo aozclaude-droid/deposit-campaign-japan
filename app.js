@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.19.2";
+const APP_VERSION = "2026.12.19.3";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -67,37 +67,39 @@ function ensureBaseRateView() {
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-19",
   "label": "2026年12月15日 全国巡回・追加照査（12月19日反映）",
-  "expectedTotalRecords": 23523,
+  "expectedTotalRecords": 23530,
   "addedStartIndex": 20854,
-  "addedCount": 2606,
-  "updatedCount": 1060,
+  "addedCount": 2613,
+  "updatedCount": 1074,
   "movedToBaseHistoryCount": 0,
-  "ordinaryCampaignRetainedCount": 164,
-  "ordinaryBaseAddedCount": 9109,
-  "baseHistoryTotalCount": 69539,
+  "ordinaryCampaignRetainedCount": 169,
+  "ordinaryBaseAddedCount": 9148,
+  "baseHistoryTotalCount": 69578,
   "reviewedInstitutionCount": 1017,
   "withheldInstitutionCount": 0,
   "segmentLabel": "全国のキャンペーン・普通預金・通常定期",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "追加・改定・履歴補完",
-  "leadText": "12月15日の全国差分巡回で確認したキャンペーン等2,606条件、通常金利9,109観測を、追加照査の確定分まで累計で反映しています。新商品の件数や金利改定件数とは区別しています。",
+  "leadText": "12月15日の全国差分巡回で確認したキャンペーン等2,613条件、通常金利9,148観測を、追加照査の確定分まで累計で反映しています。新商品の件数や金利改定件数とは区別しています。",
   "compactText": "今回取得した公式資料で、金利・年限・対象条件を照合できた新規・更新情報を反映。通常金利とキャンペーン、現在値と過去履歴を分けて保持しています。",
   "featuredInstitutions": [
+    "JA湘南",
+    "瀧野川信用金庫",
+    "米子信用金庫",
+    "大分みらい信用金庫",
+    "北海道労働金庫",
+    "JA山口県",
     "JA筑紫",
     "四国銀行",
     "中央労働金庫",
     "神戸信用金庫",
     "島根銀行",
-    "高岡信用金庫",
-    "空知信用金庫",
-    "大分みらい信用金庫",
-    "東海労働金庫",
-    "瀧野川信用金庫",
-    "JA新すながわ",
-    "伊予銀行"
+    "高岡信用金庫"
   ],
   "ordinaryAddedInstitutions": [
-    "JA筑紫"
+    "北海道銀行",
+    "しまね信用金庫",
+    "米子信用金庫"
   ],
   "updatedRecordIndexes": [
     0,
@@ -115,6 +117,9 @@ const LATEST_UPDATE = {
     125,
     469,
     470,
+    520,
+    521,
+    522,
     856,
     857,
     858,
@@ -420,6 +425,8 @@ const LATEST_UPDATE = {
     13720,
     13906,
     13916,
+    13918,
+    13919,
     14041,
     14043,
     14049,
@@ -540,6 +547,9 @@ const LATEST_UPDATE = {
     16936,
     16937,
     16938,
+    16950,
+    16951,
+    16988,
     16989,
     16990,
     16993,
@@ -599,6 +609,12 @@ const LATEST_UPDATE = {
     17294,
     17295,
     17303,
+    17329,
+    17330,
+    17331,
+    17332,
+    17333,
+    17334,
     17338,
     17339,
     17340,
@@ -1158,8 +1174,8 @@ const LATEST_UPDATE = {
     20846,
     20849,
     20850,
-    23367,
-    23416
+    23369,
+    23418
   ],
   "addedRecordIndexes": [
     20854,
@@ -3667,8 +3683,8 @@ const LATEST_UPDATE = {
     23356,
     23357,
     23358,
-    23422,
-    23423,
+    23359,
+    23360,
     23424,
     23425,
     23426,
@@ -3767,7 +3783,14 @@ const LATEST_UPDATE = {
     23519,
     23520,
     23521,
-    23522
+    23522,
+    23523,
+    23524,
+    23525,
+    23526,
+    23527,
+    23528,
+    23529
   ]
 };
 let TODAY_ISO = localIso(new Date());
