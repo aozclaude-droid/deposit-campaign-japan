@@ -49,6 +49,8 @@
  function campaignAt(r,asOf,parseRate){
   const t=r._temporal||r,start=iso(r.original_campaign_start_date||t.campaign_start_date||r.campaign_start_date),rateFrom=iso(r.rate_effective_from||r.rate_confirmed_from||t.rate_revision_date),rateTo=iso(r.rate_valid_to),replaced=iso(t.period_version_replaced_on);
   if(!start)return{status:'要確認',reason:'開始日不明'};
+  if(r.customer_type==='CORPORATE'||r.individual_comparison_eligible===false||r.individual_comparison_eligible==='false')return{status:'対象外',reason:'法人等の個人比較対象外'};
+  if(r.term_kind==='CUSTOM')return{status:'対象外',reason:'満期日指定を固定年限として比較しない'};
   if(r.currency&&!/^(JPY|YEN|円|円貨)$/i.test(r.currency)||r.tax_basis==='AFTER_TAX'||Number(r.renewal_stage||1)>1)return{status:'対象外',reason:'円貨の初回適用金利ではない'};
   if(/NORMAL_|RENEWAL|HISTORICAL_NORMAL/.test(r.record_classification||''))return{status:'要確認',reason:'通常金利・継続専用'};
   if(r.history_only&&!flag(r.preserve_historical_analytics))return{status:'要確認',reason:'過去条件の比較未承認'};
