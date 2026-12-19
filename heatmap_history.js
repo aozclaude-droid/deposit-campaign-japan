@@ -42,8 +42,11 @@
   // A newly captured version of the same source replaces its older table,
   // including renamed condition labels. Do not keep an old high-rate column.
   const sourceKey=r=>[r.institution_name,r.product_family,text(r.source_url).split('#')[0]].join('|'),latest=new Map();
-  for(const r of candidates){const k=sourceKey(r);if(!latest.has(k)||r._historical_source_date>latest.get(k))latest.set(k,r._historical_source_date);}
-  return{candidates:candidates.filter(r=>!r.source_url||r._historical_source_date===latest.get(sourceKey(r))),stats};
+  // A verified product-only re-extraction cannot erase other rows of the same full table.
+  // Its quote is retained until a later complete table observation supersedes it.
+  const partial=r=>r.historical_source_scope==='PARTIAL_PRODUCT_REEXTRACTION';
+  for(const r of candidates){if(partial(r))continue;const k=sourceKey(r);if(!latest.has(k)||r._historical_source_date>latest.get(k))latest.set(k,r._historical_source_date);}
+  return{candidates:candidates.filter(r=>!r.source_url||(partial(r)?r._historical_source_date>=(latest.get(sourceKey(r))||''):r._historical_source_date===latest.get(sourceKey(r)))),stats};
  }
  function select(rows,options){const prepared=cleanAt(rows,options.asOf),selected=root.DepositRateComparison.select(prepared.candidates,{family:options.family,basis:options.basis,termMonths:options.termMonths,today:options.asOf});return{rows:selected,stats:{...prepared.stats,selected_institutions:selected.length}};}
  function campaignAt(r,asOf,parseRate){
