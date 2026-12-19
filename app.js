@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.20.1";
+const APP_VERSION = "2026.12.20.2";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -57,7 +57,7 @@ const DATA_URL = "campaign_all.json?v=20261204-6";
 const BASE_RATE_HISTORY_URL = "r1_data/base_rate_history.json?v=20261203-5";
 let baseRateViewPromise;
 function ensureBaseRateView() {
-  if (!baseRateViewPromise) baseRateViewPromise = window.DepositData.historyView().then(rows => {
+  if (!baseRateViewPromise) baseRateViewPromise = window.DepositData.comparisonView().then(rows => {
     state.baseRateHistory = filterSupersededBaseRateRowsV20261119(rows);
     document.dispatchEvent(new Event('deposit-base-view-ready'));
     return state.baseRateHistory;
@@ -6238,25 +6238,15 @@ function renderMetadataHistory() {
 
 async function loadData() {
   try {
-    const [response,eventsResponse] = await Promise.all([
-      fetch(DATA_URL, { cache: "no-cache" }),
-      fetch("r1_data/ordinary_campaign_events.json?v=20261120-4", { cache: "no-cache" })
-    ]);
-    if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
-    if (!eventsResponse.ok) throw new Error("普通預金キャンペーン情報を読み込めません");
-    let payload;
-    try {
-      payload = await response.json();
-
-    }
-    catch (error) { throw new Error(`JSONの解析に失敗しました: ${error.message}`); }
+    const payload = await window.DepositData.campaigns();
     if (!payload || !Array.isArray(payload.records)) throw new Error("JSONに records 配列がありません。");
-
-    const eventPayload = await eventsResponse.json();
-    const eventRecords = Array.isArray(eventPayload.records) ? eventPayload.records : [];
-    payload.records = [...payload.records, ...eventRecords];
     state.metadata = {...(payload.metadata || {}), record_count: payload.records.length};
-    state.records = payload.records.map(normalizeRecord);
+    state.records = [];
+    for (let n=0;n<payload.records.length;n++) {
+      state.records.push(normalizeRecord(payload.records[n],n));
+      if(n%1000===999)await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    window.DepositData.releaseCampaignSearch();
     markLatestUpdateRecords();
     initializeUi();
 

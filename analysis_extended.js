@@ -14,7 +14,7 @@ function fiscal(data,opts={}){
 function pooledGroups(launches,rows,kind,names){return names.map(name=>{const os=launches.filter(o=>o[kind]===name);return {name,count:os.length,banks:new Set(os.map(o=>o.bank)).size,rates:T.map(t=>{const rs=rows[t].filter(r=>r.offer[kind]===name);return {term:t,value:avg(rs.map(r=>r.rate)),count:rs.length};})};}).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));}
 root.ExtendedReport=Object.freeze({fiscal,pooledGroups});if(typeof document==='undefined')return;
 const $=s=>document.querySelector(s);let benchmark=[],daily=[],fiscalData,fiscalAllData,fy,fyOpts,fyFamily='campaign',fyGroup='type',fyQuarter=3,monthlyFamily='campaign',monthlyGroup='type',cacheData,resizeTimer;
-const json=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(url+' '+r.status);return root.DepositHistory?root.DepositHistory.read(r):r.json();};
+const json=async url=>{if(/^r1_data\/deposit_analysis\.json(?:[?#]|$)/.test(url)&&root.DepositData)return root.DepositData.analysis();const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error(url+' '+r.status);return root.DepositHistory?root.DepositHistory.read(r):r.json();};
 const benchmarks=Promise.all([json('tibor_monthly.json?v=20261220-1').catch(()=>null),json('tibor_daily.json?v=20261220-1').catch(()=>null)]).then(([m,d])=>{benchmark=m?.records||[];daily=d?.records||[];});
 function table(headers,rows){return '<div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th>'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+e(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 function calc(el,headers,rows,note){$(el).innerHTML='<summary>数値・対象数・計算方法</summary><p>'+e(note)+'</p>'+table(headers,rows);}

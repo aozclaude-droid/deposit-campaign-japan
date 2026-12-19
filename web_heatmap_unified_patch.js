@@ -43,6 +43,7 @@
   const style = document.createElement("style");
   style.id = "unifiedHeatmapV4Style";
   style.textContent = `
+    #prefectureHeatmapPanel[data-history-unavailable] :is(.heatmap-main-grid,#heatmapPrefectureDetail,.online-bank-card,#nationalMunicipalMap){visibility:hidden}
     #r1BridgeShell{display:none!important}
     .heatmap-national-scope-toggle{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;color:#52627a;font-size:.78rem}
     .heatmap-national-scope-toggle input{accent-color:#245fd1}
@@ -703,6 +704,11 @@
 
   function renderUnifiedSafe() {
     try {
+      if (currentMode() !== 'campaign' && window.HeatmapHistory?.isPast() && !R1.fullHistoryReady) {
+        loadHistoricalRates();
+        return false;
+      }
+      q('#prefectureHeatmapPanel')?.removeAttribute('data-history-unavailable');
       renderUnified();
       return true;
     } catch (error) {
@@ -966,6 +972,26 @@
     if (state.activeView === 'heatmap') activate();
   }
   let loading;
+  let historicalLoading;
+  async function loadHistoricalRates() {
+    if (historicalLoading) return historicalLoading;
+    const summary=q('#heatmapSummary');
+    if(summary)summary.textContent='指定日の金利履歴を読み込み中です。現在の金利で過去の地図を補完しません。';
+    if(q('#heatmapRanking'))q('#heatmapRanking').innerHTML='<p role="status">指定日の金利履歴を読み込み中…</p>';
+    const panel=q('#prefectureHeatmapPanel');if(panel){panel.setAttribute('aria-busy','true');panel.setAttribute('data-history-unavailable','');}
+    historicalLoading=(async()=>{
+      try {
+        R1.rawHistoryRows=await window.DepositData.historyView();
+        R1.fullHistoryReady=true;
+        if(panel)panel.setAttribute('aria-busy','false');
+        if(state.activeView==='heatmap')renderUnifiedSafe();
+      }catch(error){
+        if(summary)summary.textContent='指定日の金利履歴を取得できませんでした。日付を選び直して再試行してください。'+error.message;
+        if(panel)panel.setAttribute('aria-busy','false');
+      }finally{historicalLoading=null;}
+    })();
+    return historicalLoading;
+  }
   async function activate() {
     if (state.activeView !== 'heatmap') return;
     if (R1.loaded) { renderUnifiedSafe(); return; }
@@ -975,7 +1001,7 @@
   }
   async function loadRates() {
     try {
-      [R1.rows, R1.historyRows, R1.rawHistoryRows] = await Promise.all([window.DepositData.current(), ensureBaseRateView(), window.DepositData.historyView()]);
+      [R1.rows, R1.historyRows] = await Promise.all([window.DepositData.current(), ensureBaseRateView()]);
       R1.historyReady = true;
       R1.error = R1.historyError = '';
     } catch (error) {

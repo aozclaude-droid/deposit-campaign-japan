@@ -77,6 +77,13 @@ def build(source, output):
     receipt={'history_records':len(rows),'institutions':len(groups),'history_view_bytes':index['history_view']['bytes'],
              'full_history_bytes':sum(p.get('bytes',0) for p in manifest.get('parts',[])) if isinstance(manifest,dict) else len(manifest_bytes),
              'omitted_from_view_only':sorted(omitted),'canonical_unchanged':True,'rate_consistency':consistency_receipt}
+    fast_script=Path(__file__).with_name('build_fast_views.py')
+    if fast_script.exists():
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('fast_views',fast_script)
+        fast=importlib.util.module_from_spec(spec);spec.loader.exec_module(fast)
+        receipt['fast_views']=fast.build(source,output,rows,view,omitted,pack_rows,save,index)
+        (output/'r1_data/browser_data_index.json').write_bytes(dump(index))
     news_script=Path(__file__).with_name('build_campaign_news.py')
     if news_script.exists():
         import importlib.util
