@@ -1,1 +1,4 @@
 *.before_*
+__pycache__/
+*.py[cod]
+/comparison_candidate_receipt.json

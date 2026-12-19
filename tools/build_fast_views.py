@@ -2,6 +2,26 @@
 from pathlib import Path
 import json,hashlib,re,subprocess,os
 
+SOURCE_FILES=['campaign_all.json','r1_data/ordinary_campaign_events.json',
+ 'r1_data/base_rate_history.json','r1_data/current_default_ranking.json',
+ 'r1_data/deposit_analysis.json','r1_data/release_status.json',
+ 'app.js','base_rate_comparison.js','official_rate_authorization.js',
+ 'heatmap_history.js','analysis_model.js','tools/build_fast_views.py',
+ 'tools/build_browser_data.py','tools/select_comparison_candidates.cjs',
+ 'tools/compile_browser_report.cjs','deposit_data.js','web_heatmap_unified_patch.js',
+ 'index.html','analysis.html','analysis_fiscal.html','analysis_editorial.js','analysis_extended.js']
+
+def fingerprint_sources(source):
+    result={}
+    for name in SOURCE_FILES:
+        p=source/name
+        if name.endswith('.json'):
+            raw=json.dumps(json.loads(p.read_text('utf-8-sig')),ensure_ascii=False,separators=(',',':')).encode('utf-8')
+        else:
+            raw=p.read_text('utf-8-sig').replace('\r\n','\n').encode('utf-8')
+        result[name]=hashlib.sha256(raw).hexdigest()
+    return result
+
 def build(source,output,history,view,omitted,pack_rows,save,index):
     dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).encode('utf-8')
     # Every field read by normalizeRecord is retained exactly, including all
@@ -49,6 +69,7 @@ def build(source,output,history,view,omitted,pack_rows,save,index):
     index['analysis_view']=save(analysis_encoded,'analysis-report',len(analysis['offers'])+len(analysis['normals']))
     index['analysis_metadata']=analysis['metadata']
     index['browser_view_version']=2
+    index['source_fingerprints']=fingerprint_sources(source)
     # Keep a receipt outside publication assets for reproducibility and review.
     return {'campaign_search_records':len(visible),'campaign_search_bytes':index['campaign_view']['bytes'],
         'comparison_records':len(comparison),'comparison_bytes':index['comparison_view']['bytes'],

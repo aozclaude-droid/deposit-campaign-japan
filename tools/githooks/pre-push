@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python tools/maintain_browser_views.py --before-push
