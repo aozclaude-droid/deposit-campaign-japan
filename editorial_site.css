@@ -32,7 +32,7 @@ body.editorial-database,body.editorial-coverage{--bg:#fff;--card:#fff;--ink:#333
 .editorial-database .panel-header h2{font-size:22px;font-weight:700;color:#333;line-height:1.6}
 .editorial-database .panel-body{padding:22px 0}
 .editorial-database .panel-body.no-pad{padding:0}
-.editorial-database .latest-update-panel{margin:0 0 26px;padding:22px 0;border-top:2px solid #0f5499}
+.editorial-database .latest-update-panel{margin:0 0 26px;padding:22px 0;border-top:0}
 .editorial-database .latest-update-heading h2{color:#333;font-size:23px;letter-spacing:-.02em}
 .editorial-database .latest-update-lead{color:#666;font-size:14px;line-height:1.8}
 .editorial-database :is(.latest-update-date,.latest-update-details,.latest-update-compact){background:#fff;border-color:#e5e5e5;border-radius:0;color:#666;box-shadow:none}
