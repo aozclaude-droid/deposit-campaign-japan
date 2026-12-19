@@ -18,7 +18,7 @@ function filterSupersededBaseRateRowsV20261119(rows) {
 }
 
 
-const APP_VERSION = "2026.12.19.28";
+const APP_VERSION = "2026.12.19.29";
 const PREFECTURE_ORDER = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
   "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -67,38 +67,36 @@ function ensureBaseRateView() {
 const LATEST_UPDATE = {
   "publishedOn": "2026-12-19",
   "label": "2026年12月15日 全国巡回・追加照査（12月19日反映）",
-  "expectedTotalRecords": 24401,
+  "expectedTotalRecords": 24411,
   "addedStartIndex": 20854,
-  "addedCount": 3484,
-  "updatedCount": 1324,
+  "addedCount": 3494,
+  "updatedCount": 1333,
   "movedToBaseHistoryCount": 0,
   "ordinaryCampaignRetainedCount": 195,
-  "ordinaryBaseAddedCount": 12382,
-  "baseHistoryTotalCount": 72812,
+  "ordinaryBaseAddedCount": 12454,
+  "baseHistoryTotalCount": 72884,
   "reviewedInstitutionCount": 1017,
   "withheldInstitutionCount": 0,
   "segmentLabel": "全国のキャンペーン・普通預金・通常定期",
   "segmentMetricLabel": "巡回対象の金融機関",
   "primaryMetricLabel": "追加・改定・履歴補完",
-  "leadText": "12月15日の全国差分巡回で確認したキャンペーン等3,484条件、通常金利12,382観測を、追加照査の確定分まで累計で反映しています。新商品の件数や金利改定件数とは区別しています。",
+  "leadText": "12月15日の全国差分巡回で確認したキャンペーン等3,494条件、通常金利12,454観測を、追加照査の確定分まで累計で反映しています。新商品の件数や金利改定件数とは区別しています。",
   "compactText": "今回取得した公式資料で、金利・年限・対象条件を照合できた新規・更新情報を反映。通常金利とキャンペーン、現在値と過去履歴を分けて保持しています。",
   "featuredInstitutions": [
-    "山梨中央銀行",
-    "関信用金庫",
-    "長野県信用組合",
-    "栃木銀行",
-    "東日本銀行",
-    "銚子信用金庫",
-    "JAおおいた",
-    "徳島信用金庫",
-    "和歌山県医師信用組合",
-    "富士宮信用金庫",
-    "しまなみ信用金庫",
-    "朝日信用金庫"
+    "足立成和信用金庫",
+    "香川銀行",
+    "信用組合広島商銀",
+    "三井住友銀行",
+    "広島県信用組合",
+    "西日本シティ銀行",
+    "富士信用金庫",
+    "佐野信用金庫",
+    "大分県信用組合",
+    "桐生信用金庫",
+    "遠州信用金庫",
+    "山梨中央銀行"
   ],
-  "ordinaryAddedInstitutions": [
-    "スルガ銀行"
-  ],
+  "ordinaryAddedInstitutions": [],
   "updatedRecordIndexes": [
     0,
     32,
@@ -308,6 +306,7 @@ const LATEST_UPDATE = {
     8293,
     8316,
     8317,
+    8320,
     8364,
     8462,
     8465,
@@ -460,6 +459,7 @@ const LATEST_UPDATE = {
     9586,
     9587,
     9588,
+    9892,
     9970,
     9979,
     9992,
@@ -585,7 +585,13 @@ const LATEST_UPDATE = {
     15323,
     15324,
     15343,
+    15357,
     15367,
+    15368,
+    15369,
+    15370,
+    15371,
+    15372,
     15408,
     15455,
     15456,
@@ -1136,6 +1142,7 @@ const LATEST_UPDATE = {
     19134,
     19135,
     19136,
+    19147,
     19156,
     19211,
     19252,
@@ -1422,8 +1429,8 @@ const LATEST_UPDATE = {
     20846,
     20849,
     20850,
-    24214,
-    24263
+    24224,
+    24273
   ],
   "addedRecordIndexes": [
     20854,
@@ -4778,16 +4785,16 @@ const LATEST_UPDATE = {
     24203,
     24204,
     24205,
-    24269,
-    24270,
-    24271,
-    24272,
-    24273,
-    24274,
-    24275,
-    24276,
-    24277,
-    24278,
+    24206,
+    24207,
+    24208,
+    24209,
+    24210,
+    24211,
+    24212,
+    24213,
+    24214,
+    24215,
     24279,
     24280,
     24281,
@@ -4909,7 +4916,17 @@ const LATEST_UPDATE = {
     24397,
     24398,
     24399,
-    24400
+    24400,
+    24401,
+    24402,
+    24403,
+    24404,
+    24405,
+    24406,
+    24407,
+    24408,
+    24409,
+    24410
   ]
 };
 let TODAY_ISO = localIso(new Date());
@@ -5202,7 +5219,9 @@ function parseComparableInterestRate(rateText) {
     .replace(/＋/g, "+")
     .replace(/×/g, "x")
     .replace(/＝/g, "=");
-  const formulaLike = /店頭金利|上乗せ|加算|プラス|\+|\bx\s*\d|倍/.test(normalized);
+  // Structured annual-percent fields can be numeric strings; do not fall back to a margin.
+  if (/^\d+(?:\.\d+)?$/.test(normalized)) return { value: Number(normalized), reason: "", source: `${normalized}%（構造化年率）` };
+  const formulaLike = /店頭(?:表示)?金利|上乗せ|加算|プラス|差引|減算|マイナス|\+|\bx\s*\d|倍/.test(normalized);
   const percentRegex = /([0-9]+(?:\.[0-9]+)?)\s*%/g;
   if (formulaLike) {
     const equalIndex = normalized.lastIndexOf("=");
