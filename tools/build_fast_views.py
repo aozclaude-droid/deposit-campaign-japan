@@ -9,7 +9,7 @@ SOURCE_FILES=['campaign_all.json','r1_data/ordinary_campaign_events.json',
  'heatmap_history.js','analysis_model.js','tools/build_fast_views.py',
  'tools/build_browser_data.py','tools/select_comparison_candidates.cjs',
  'tools/compile_browser_report.cjs','deposit_data.js','web_heatmap_unified_patch.js',
- 'index.html','analysis.html','analysis_fiscal.html','analysis_editorial.js','analysis_extended.js']
+ 'index.html','analysis.html','analysis_fiscal.html','analysis_editorial.js','analysis_extended.js','analysis_research.js','tools/refresh_analysis_supplements.py']
 
 def fingerprint_sources(source):
     result={}
@@ -68,10 +68,13 @@ def build(source,output,history,view,omitted,pack_rows,save,index):
     analysis_encoded={**analysis,'encoding':'dictionary-report-v2','offers':pack_rows(offers),'variants':pack_rows(variants),'normals':pack_rows(analysis['normals'])}
     index['analysis_view']=save(analysis_encoded,'analysis-report',len(analysis['offers'])+len(analysis['normals']))
     index['analysis_metadata']=analysis['metadata']
+    from refresh_analysis_supplements import refresh,FILES as SUPPLEMENTS
+    supplement_receipt=refresh(source,output,history)
+    index['analysis_supplement_fingerprints']={n:hashlib.sha256(dump(json.loads((output/n).read_text('utf-8-sig')))).hexdigest()for n in SUPPLEMENTS}
     index['browser_view_version']=2
     index['source_fingerprints']=fingerprint_sources(source)
     # Keep a receipt outside publication assets for reproducibility and review.
-    return {'campaign_search_records':len(visible),'campaign_search_bytes':index['campaign_view']['bytes'],
+    return {'analysis_supplements':supplement_receipt,'campaign_search_records':len(visible),'campaign_search_bytes':index['campaign_view']['bytes'],
         'comparison_records':len(comparison),'comparison_bytes':index['comparison_view']['bytes'],
         'current_rows':len(current),'current_bytes':index['current_view']['bytes'],
         'report_bytes':index['analysis_view']['bytes'],'historical_comparison_bytes':index['historical_comparison_view']['bytes'],'selection_verification':selection,

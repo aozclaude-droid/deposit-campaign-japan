@@ -3,9 +3,9 @@
     "schemaVersion": 1,
     "fiscalFrom": "2026-04-01",
     "fiscalTo": "2027-03-31",
-    "dataAsOf": "2026-12-13",
+    "dataAsOf": "2026-12-20",
     "verifiedOn": "2026-12-13",
-    "releaseVersion": "20261213-3",
+    "releaseVersion": "20261220-1",
     "scope": "子ども本人の口座・こどもNISAを起点とする定期特典の収録紹介例。商品名だけでなく年齢・名義・普通預金口座の必要条件も照合。保護者名義の一般子育て支援は別掲。市場の網羅統計ではない。",
     "taxSource": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2230.htm",
     "dayAssumptions": {
@@ -21,7 +21,9 @@
       "親子・クーポン別の上限は別明細にする。",
       "開始予定は年度開始済み件数・利息ランキングへ加えない。"
     ],
-    "selectionRevision": "20261213-10"
+    "selectionRevision": "20261213-10",
+    "sourceDataRefreshedOn": "2026-12-20",
+    "sourceRelease": "20261220-1"
   },
   "records": [
     {

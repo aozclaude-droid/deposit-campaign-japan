@@ -5,6 +5,7 @@ This changes derived browser/report files only. Raw financial JSON is read-only.
 from pathlib import Path
 import argparse,hashlib,json,subprocess,sys,tempfile,shutil
 from build_fast_views import fingerprint_sources,SOURCE_FILES
+from refresh_analysis_supplements import FILES as SUPPLEMENTS
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args],text=True,encoding='utf-8').strip()
@@ -27,6 +28,9 @@ def verify(root):
     if ix.get('source_fingerprints')!=actual:
         changed=[n for n,h in actual.items()if ix.get('source_fingerprints',{}).get(n)!=h]
         raise RuntimeError('Browser data must be regenerated after final changes: '+', '.join(changed))
+    for n in SUPPLEMENTS:
+        h=hashlib.sha256(json.dumps(read(root/n),ensure_ascii=False,separators=(',',':')).encode('utf-8')).hexdigest()
+        if ix.get('analysis_supplement_fingerprints',{}).get(n)!=h:raise RuntimeError('Stale analysis supplement: '+n)
     for d in descriptors(ix):
         p=root/'r1_data'/d['path']
         b=p.read_bytes()
@@ -37,6 +41,8 @@ def verify(root):
     assert report['metadata']['campaignRawCount']==len(campaign['records'])
     assert report['metadata']['normalRawCount']==manifest['record_count']
     assert report['metadata']['releaseVersion']==release['release_version']
+    products=read(root/'analysis_research.json')['products']
+    assert all('\x1f'.join([o['bank'],o['name'],o['start']or'',o['end']or''])in products for o in report['offers']),'Missing report product classification'
     assert ix['analysis_view']['record_count']==len(report['offers'])+len(report['normals'])
     assert ix['campaign_view']['bytes']<=25_000_000,'Initial browser view exceeds the 25 MB budget; partition it before publication.'
     total=sum(ix[k]['bytes']for k in ['campaign_view','current_view','comparison_view'])
@@ -47,7 +53,7 @@ def verify(root):
     return ix
 
 def generated_names(ix):
-    return ['r1_data/browser_data_index.json','r1_data/deposit_analysis.json','r1_data/campaign_news.json']+['r1_data/'+d['path']for d in descriptors(ix)]
+    return SUPPLEMENTS+['r1_data/browser_data_index.json','r1_data/deposit_analysis.json','r1_data/campaign_news.json']+['r1_data/'+d['path']for d in descriptors(ix)]
 
 def stage_names(root,names):
     with tempfile.NamedTemporaryFile(suffix='.paths',delete=False)as f:
