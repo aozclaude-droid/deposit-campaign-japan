@@ -9,7 +9,8 @@ SOURCE_FILES=['campaign_all.json','r1_data/ordinary_campaign_events.json',
  'heatmap_history.js','analysis_model.js','tools/build_fast_views.py',
  'tools/build_browser_data.py','tools/select_comparison_candidates.cjs',
  'tools/compile_browser_report.cjs','deposit_data.js','web_heatmap_unified_patch.js',
- 'index.html','analysis.html','analysis_fiscal.html','analysis_editorial.js','analysis_extended.js','analysis_research.js','tools/refresh_analysis_supplements.py']
+ 'index.html','analysis.html','analysis_fiscal.html','analysis_editorial.js','analysis_extended.js','analysis_research.js','tools/refresh_analysis_supplements.py','tools/html_indexing.py',
+ 'tools/maintain_browser_views.py','campaign_news.html','QUALITY_COVERAGE_DASHBOARD.html']
 
 def fingerprint_sources(source):
     result={}

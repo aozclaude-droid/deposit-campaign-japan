@@ -6,6 +6,7 @@ from pathlib import Path
 import argparse,hashlib,json,subprocess,sys,tempfile,shutil
 from build_fast_views import fingerprint_sources,SOURCE_FILES
 from refresh_analysis_supplements import FILES as SUPPLEMENTS
+from html_indexing import verify_noindex
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args],text=True,encoding='utf-8').strip()
@@ -17,6 +18,7 @@ def descriptors(index):
     return [index[k]for k in names]+list(index['institutions'].values())
 
 def verify(root):
+    verify_noindex(root)
     ix=read(root/'r1_data/browser_data_index.json')
     if ix.get('browser_view_version')!=2:raise RuntimeError('Lightweight browser views are missing.')
     app=(root/'app.js').read_text('utf-8-sig')
@@ -88,13 +90,14 @@ def prepare(root,stage=False):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--prepare',action='store_true');ap.add_argument('--before-commit',action='store_true');ap.add_argument('--before-push',action='store_true');args=ap.parse_args();root=args.root.resolve()
+    verify_noindex(root)
     if args.prepare:ix=prepare(root)
     elif args.before_commit:
         try:ix=verify(root)
         except Exception:ix=prepare(root,stage=True)
     else:ix=verify(root)
     if args.before_push:
-        names=SOURCE_FILES+generated_names(ix)+['deposit_data.js','web_heatmap_unified_patch.js']
+        names=SOURCE_FILES+generated_names(ix)+verify_noindex(root)+['deposit_data.js','web_heatmap_unified_patch.js']
         relevant=set(names)
         dirty=[n for n in git(root,'diff','HEAD','--name-only').splitlines()if n in relevant]
         if dirty:raise RuntimeError('Commit the final browser data before pushing: '+', '.join(dirty))
