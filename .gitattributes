@@ -1,2 +1,4 @@
-
+
 tools/githooks/* text eol=lf
+r1_data/base_rate_history_parts/*.json -text
+r1_data/browser_data/*.json -text

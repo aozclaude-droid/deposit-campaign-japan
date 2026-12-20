@@ -3,7 +3,7 @@
     "version": 1,
     "createdAt": "2026-12-20",
     "asOf": "2026-12-20",
-    "sourceRelease": "20261220-1",
+    "sourceRelease": "20261220-2",
     "donationScope": "収録済みの2023年以降の募集開始商品。終了済みも含む。当該商品の寄付の具体的記載と公式URLがあるもの。共通広告・募集期間の条件違いは統合。市場の全商品を網羅する統計ではない。",
     "closureScope": "公式の実終了日と当初予定日を収録した42企画。募集額到達の予定条項だけでは採用しない。",
     "daysMethod": "受付日数は開始日と終了日の両日を含む暦日。営業時間・休業日・チャネル差は調整しない。30日以内は本レポート上の区分。",
@@ -171,12 +171,38 @@
       }
     ],
     "termScope": "期間構成・金利差と上位10位は定期預金・定期貯金を対象。積金・定期積金・積立定期は給付補てん率や積立期間を一括預入の金利・満期と混同するため対象外。",
-    "productClassificationSourceRelease": "20261220-1",
+    "productClassificationSourceRelease": "20261220-2",
     "campaignClosureIntegratedOn": "2026-12-20",
     "closureDatePrecisionNote": "早期終了事例は実終了日と当初予定日を確認できたもの。終了確認日のみ判明した商品と区別し、募集額到達・早期終了予定の条項だけでは事例へ追加しない。",
-    "productClassificationCount": 4930
+    "productClassificationCount": 4981
   },
   "donations": [
+    {
+      "id": "donation-5b13f4736829f6",
+      "sourceIds": [
+        4979
+      ],
+      "bank": "高松信用金庫",
+      "type": "信用金庫",
+      "region": "四国",
+      "name": "第5回たかしんSDGs応援定期預金「共助」",
+      "aliases": [
+        "第5回たかしんSDGs応援定期預金「共助」"
+      ],
+      "start": "2023-10-02",
+      "end": "2023-12-20",
+      "theme": "環境",
+      "funding": "金融機関等が負担",
+      "conditional": false,
+      "product": "定期預金・貯金",
+      "evidence": "銀行が契約総額.01％を香川県社会福祉協議会へ寄付（上限50万円）、顧客負担なし。",
+      "urls": [
+        "https://www.takashin.co.jp/individual/campaign/img/ongaeshi/cp_paper_03-2.jpg"
+      ],
+      "rates": [
+        "金利数値未公表"
+      ]
+    },
     {
       "id": "donation-76a095c1ad7e3f",
       "sourceIds": [
@@ -1013,6 +1039,32 @@
       ],
       "rates": [
         "年0.55%"
+      ]
+    },
+    {
+      "id": "donation-f5ff14ddabc534",
+      "sourceIds": [
+        4943
+      ],
+      "bank": "山陰合同銀行",
+      "type": "地方銀行",
+      "region": "中国",
+      "name": "ごうぎんこどもみらい応縁定期預金（事業者向け2026年夏）",
+      "aliases": [
+        "ごうぎんこどもみらい応縁定期預金（事業者向け2026年夏）"
+      ],
+      "start": "2026-06-01",
+      "end": "2026-09-30",
+      "theme": "子ども・子育て",
+      "funding": "金融機関等が負担",
+      "conditional": false,
+      "product": "定期預金・貯金",
+      "evidence": "9/30残高の0.02％相当、合計上限600万円を銀行負担で子供食堂へ寄付。",
+      "urls": [
+        "https://www.gogin.co.jp/campaign/timedeposit-km.html"
+      ],
+      "rates": [
+        "預入時の店頭表示金利"
       ]
     },
     {
@@ -39536,7 +39588,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "JAなごや\u001f冬のまごころキャンペーン2026 暮らし応援コース\u001f2026-11-25\u001f2027-01-31": {
+    "JAなごや\u001f冬のまごころキャンペーン2026 暮らし応援コース\u001f2026-11-25\u001f2026-12-17": {
       "types": [
         "定期貯金"
       ],
@@ -39891,6 +39943,363 @@
         "その他"
       ],
       "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAあいら\u001fウィンターキャンペーン2025\u001f2025-11-17\u001f2026-01-30": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAあいら\u001fサマーキャンペーン2025\u001f2025-06-02\u001f2025-08-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAあいら\u001fサマーキャンペーン2024\u001f2024-07-01\u001f2024-08-30": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAあいら\u001fサマーキャンペーン2026\u001f2026-06-15\u001f2026-08-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "青い森信用金庫\u001f投資信託セットプラン 青い森しんきん預け上手（2026年度）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "青い森信用金庫\u001f青い森しんきん子育て応援定期積金（2026年度）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期積金"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fプレミアム金利円定期預金 募集26006（最長10年）\u001f2026-12-16\u001f2026-12-22": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fプレミアム金利円定期預金 募集26047（最長15年）\u001f2026-12-16\u001f2026-12-22": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fスイッチ円定期預金（円仕組預金）募集26040／USD\u001f2026-12-16\u001f2026-12-22": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fスイッチ円定期預金（円仕組預金）募集26040／AUD\u001f2026-12-16\u001f2026-12-22": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "銚子信用金庫\u001f相続定期預金（2026年度下期募集）\u001f2026-10-01\u001f2027-09-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "大垣西濃信用金庫\u001fだいしんウインターキャンペーン（2025年冬）\u001f2025-12-05\u001f2026-02-27": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "大垣西濃信用金庫\u001f100周年特別企画 だいしん資産づくりキャンペーン\u001f2025-06-11\u001f2025-09-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "山陰合同銀行\u001fごうぎんこどもみらい応縁定期預金（事業者向け2026年夏）\u001f2026-06-01\u001f2026-09-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "萩山口信用金庫\u001f相続専用定期預金 つなぐ\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "愛媛銀行\u001fひめぎんアプリキャンペーン定期預金（2023年夏）\u001f2023-06-12\u001f2023-08-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "愛媛銀行\u001fひめぎんアプリキャンペーン定期預金（2023年冬）\u001f2023-12-01\u001f2024-02-29": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "愛媛銀行\u001fひめぎんアプリキャンペーン定期預金（2024年夏）\u001f2024-06-10\u001f2024-07-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "兵庫県信用組合\u001f相続定期預金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "兵庫県信用組合\u001fけんしん年金 悠々定期預金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA東京みなみ\u001f年金口座指定特典 みなみすこやか定期貯金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAかながわ西湘\u001f冬の金利上乗せ定期貯金 ありがとうキャンペーン 第2弾 ～ともに未来へ～\u001f2026-11-02\u001f2026-12-30": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "観音寺信用金庫\u001fキャンペーン定期預金「還元」（2025年・延長後）\u001f2025-04-21\u001f2025-08-15": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "紀陽銀行\u001f新たなご資金限定金利上乗せ定期預金\u001f2025-12-01\u001f2026-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "紀陽銀行\u001fカイロス応援定期預金\u001f2025-11-25\u001f2026-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "紀陽銀行\u001f第2弾130周年定期\u001f2025-10-01\u001f2026-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "紀陽銀行\u001f第2弾NEWマネー定期\u001f2025-07-01\u001f2025-09-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "紀陽銀行\u001f130周年定期\u001f2025-05-01\u001f2025-12-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA高知県\u001f冬の貯めドキ ATM定期貯金\u001f2026-12-01\u001f2027-01-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA高知県\u001f冬の貯めドキ JAネットバンク定期貯金\u001f2026-12-01\u001f2027-01-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAこまち\u001f投信セット型定期貯金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "熊本銀行\u001fホークス応援定期預金 2026\u001f2026-03-16\u001f2026-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "九州労働金庫\u001f投信・定期ツカエルパック（2026年度）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA東京みなみ\u001fR8ブルーベリー摘み取り券付き定期積金\u001f2026-07-01\u001f2026-09-30": {
+      "types": [
+        "定期積金"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA東京みなみ\u001fR8サツマイモ収穫体験付き定期積金\u001f2026-07-01\u001f2026-09-30": {
+      "types": [
+        "定期積金"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA長野県信連\u001f懸賞品付定期貯金 Slow風土デジタル2026\u001f2026-10-01\u001f2026-12-30": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA秋田なまはげ\u001f年金定期＋キャンペーン（2026年上期）\u001f2026-01-05\u001f2026-06-30": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "大分県信用組合\u001f公的年金受給者特別金利定期預金 やすらぎプラス\u001f2026-03-02\u001f2026-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "楽天銀行\u001f円定期預金 冬のボーナスキャンペーン（3か月追加）\u001f2026-12-19\u001f2027-02-19": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "しまね信用金庫\u001f創立100周年記念特別金利定期預金 おかげさまネクストII\u001f2024-12-23\u001f2025-02-14": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "しまね信用金庫\u001f創立100周年記念特別金利定期預金 おかげさまネクストIII\u001f2025-02-17\u001f2025-05-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "しまね信用金庫\u001f創立100周年記念特別金利定期預金 おかげさま\u001f2024-01-04\u001f2024-12-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "しまね信用金庫\u001f創立100周年記念特別金利定期預金 おかげさまネクスト\u001f2024-10-01\u001f2024-12-20": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001f退職金専用定期預金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001f相続専用定期預金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001fNISA成長枠プラン\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001f基本プラン\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001f退職金プラン\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "湘南信用金庫\u001fつみたてNISAプラン\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "高松信用金庫\u001f第5回たかしんSDGs応援定期預金「共助」\u001f2023-10-02\u001f2023-12-20": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "米沢信用金庫\u001f年金定期（2026年度）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     }
   }
