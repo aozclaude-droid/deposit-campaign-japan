@@ -6,7 +6,7 @@
     "period_start": "2015-01",
     "period_end": "2026-12",
     "month_count": 144,
-    "daily_observations_used": 2920,
+    "daily_observations_used": 2923,
     "created_at": "2026-11-14T16:51:29+09:00",
     "source_page": "https://www.jbatibor.or.jp/rate/log.html",
     "methodology": "Calendar-month arithmetic mean of unique official daily observations, rounded to 5 decimal places. Current incomplete month uses published days only; missing observations are never carried forward or replaced with zero.",
@@ -138,13 +138,22 @@
         "daily_rows_used": 12,
         "first_date": "2026-12-01",
         "last_date": "2026-12-16"
+      },
+      {
+        "source_type": "current_month",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261221.pdf",
+        "source_sha256": "ae9902d1300dbb2ad34cf66c46b5af74f82d0d4ece1c041a2391f9f1cb4587be",
+        "daily_rows_used": 15,
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-21"
       }
     ],
-    "updated_at": "2026-12-16T19:16:02+09:00",
+    "updated_at": "2026-12-21T20:58:35+09:00",
     "current_month_page": "https://www.jbatibor.or.jp/rate/",
-    "latest_official_publication_date": "2026-12-16",
+    "latest_official_publication_date": "2026-12-21",
     "latest_fetch_manifest": "TIBOR_LATEST_20261215",
-    "publication_version": "20261216-1",
+    "publication_version": "20261221-1",
     "rounding_decimal_places": 5
   },
   "records": [
@@ -1294,11 +1303,11 @@
     },
     {
       "month": "2026-12",
-      "one_month": 1.5596,
-      "three_month": 1.89374,
-      "six_month": 2.00016,
-      "twelve_month": 1.75058,
-      "daily_observations": 12
+      "one_month": 1.57994,
+      "three_month": 1.90311,
+      "six_month": 2.00891,
+      "twelve_month": 1.75724,
+      "daily_observations": 15
     }
   ]
 }
