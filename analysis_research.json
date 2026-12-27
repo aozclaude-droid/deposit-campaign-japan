@@ -1,169 +1,169 @@
 {
   "metadata": {
     "version": 1,
-    "createdAt": "2026-12-22",
-    "asOf": "2026-12-22",
-    "sourceRelease": "20261222-1",
+    "createdAt": "2026-12-28",
+    "asOf": "2026-12-28",
+    "sourceRelease": "20261228-1",
     "donationScope": "収録済みの2023年以降の募集開始商品。終了済みも含む。当該商品の寄付の具体的記載と公式URLがあるもの。共通広告・募集期間の条件違いは統合。市場の全商品を網羅する統計ではない。",
-    "closureScope": "公式の実終了日と当初予定日を収録した44企画。募集額到達の予定条項だけでは採用しない。",
+    "closureScope": "公式の実終了日と当初予定日を収録した48企画。募集額到達の予定条項だけでは採用しない。",
     "daysMethod": "受付日数は開始日と終了日の両日を含む暦日。営業時間・休業日・チャネル差は調整しない。30日以内は本レポート上の区分。",
     "donationExclusions": [
       {
-        "id": 459,
+        "id": 460,
         "bank": "帯広信用金庫",
         "name": "創業110周年記念寄付つき定期預金「とかちミライエール110」",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 2042,
+        "id": 2040,
         "bank": "北陸労働金庫",
         "name": "特別金利定期預金キャンペーン第2弾",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 2789,
+        "id": 2787,
         "bank": "JAみやぎ仙南",
         "name": "グッドな冬の定期貯金キャンペーン（通常金利上乗せコース）",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 2790,
+        "id": 2788,
         "bank": "JAみやぎ仙南",
         "name": "こども食堂応援定期貯金『ほのかなみのり』",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 2940,
+        "id": 2938,
         "bank": "JA筑紫",
         "name": "JA貯金王Super2026",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 3412,
+        "id": 3410,
         "bank": "JAオホーツク網走",
         "name": "秋冬定期貯金キャンペーン",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 3494,
+        "id": 3493,
         "bank": "JA加美よつば",
         "name": "グッドな冬の定期貯金キャンペーン 通常金利上乗せコース",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 3828,
+        "id": 3827,
         "bank": "巣鴨信用金庫",
         "name": "熊本地震復興応援定期積金",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 3932,
+        "id": 3931,
         "bank": "四国労働金庫",
         "name": "ウインターキャンペーン2026",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4048,
+        "id": 4047,
         "bank": "京都信用金庫",
         "name": "京信ソーシャル・グッド預金（個人）",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4058,
+        "id": 4057,
         "bank": "沼津信用金庫",
         "name": "地域応援定期預金",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4103,
+        "id": 4102,
         "bank": "沼津信用金庫",
         "name": "地域応援定期預金plus",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4114,
+        "id": 4113,
         "bank": "京都信用金庫",
         "name": "京信ソーシャル・グッド預金（法人）",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4259,
+        "id": 4258,
         "bank": "紀陽銀行",
         "name": "見舞金付定期預金「レジリエンス預金」",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4282,
+        "id": 4281,
         "bank": "三条信用金庫",
         "name": "熊本地震復興応援定期積金 つみたてエール～YELL～",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4288,
+        "id": 4287,
         "bank": "JA愛知西",
         "name": "運転免許積立「らくらくライセンス」",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4292,
+        "id": 4291,
         "bank": "JA愛知東",
         "name": "冬の定期貯金キャンペーン",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4298,
+        "id": 4297,
         "bank": "JA新潟かがやき",
         "name": "投資信託セット型定期貯金",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4580,
+        "id": 4579,
         "bank": "JAみどり",
         "name": "ウインターキャンペーン2026 農業応援定期貯金",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4646,
+        "id": 4645,
         "bank": "両備信用組合",
         "name": "2025 リョーシンサンフレッチェ広島応援定期預金",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4685,
+        "id": 4684,
         "bank": "横浜信用金庫",
         "name": "2026年も熱戦をありがとう！横浜DeNAベイスターズ定期",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4728,
+        "id": 4727,
         "bank": "結城信用金庫",
         "name": "地方創生支援定期預金（125周年）",
         "decision": "EXCLUDED",
         "reason": "当該商品の具体的な寄付条件又は公式URLを確認できない"
       },
       {
-        "id": 4865,
+        "id": 4864,
         "bank": "清水銀行",
         "name": "2023清水エスパルス応援定期預金",
         "decision": "EXCLUDED",
@@ -171,16 +171,16 @@
       }
     ],
     "termScope": "期間構成・金利差と上位10位は定期預金・定期貯金を対象。積金・定期積金・積立定期は給付補てん率や積立期間を一括預入の金利・満期と混同するため対象外。",
-    "productClassificationSourceRelease": "20261222-1",
-    "campaignClosureIntegratedOn": "2026-12-22",
+    "productClassificationSourceRelease": "20261228-1",
+    "campaignClosureIntegratedOn": "2026-12-28",
     "closureDatePrecisionNote": "早期終了事例は実終了日と当初予定日を確認できたもの。終了確認日のみ判明した商品と区別し、募集額到達・早期終了予定の条項だけでは事例へ追加しない。",
-    "productClassificationCount": 4993
+    "productClassificationCount": 5026
   },
   "donations": [
     {
       "id": "donation-5b13f4736829f6",
       "sourceIds": [
-        4980
+        4979
       ],
       "bank": "高松信用金庫",
       "type": "信用金庫",
@@ -206,7 +206,7 @@
     {
       "id": "donation-76a095c1ad7e3f",
       "sourceIds": [
-        4393
+        4392
       ],
       "bank": "諏訪信用金庫",
       "type": "信用金庫",
@@ -233,7 +233,7 @@
     {
       "id": "donation-118cdb59ccf1c4",
       "sourceIds": [
-        4575
+        4574
       ],
       "bank": "はくさん信用金庫",
       "type": "信用金庫",
@@ -259,7 +259,7 @@
     {
       "id": "donation-5953a2ab559e59",
       "sourceIds": [
-        4772
+        4771
       ],
       "bank": "大和ネクスト銀行",
       "type": "ネット銀行",
@@ -294,7 +294,7 @@
     {
       "id": "donation-7ba8ef99972067",
       "sourceIds": [
-        4425
+        4424
       ],
       "bank": "東予信用金庫",
       "type": "信用金庫",
@@ -320,7 +320,7 @@
     {
       "id": "donation-66f38f3a464a71",
       "sourceIds": [
-        4710
+        4709
       ],
       "bank": "会津信用金庫",
       "type": "信用金庫",
@@ -346,7 +346,7 @@
     {
       "id": "donation-d574b63972821d",
       "sourceIds": [
-        4764
+        4763
       ],
       "bank": "新発田信用金庫",
       "type": "信用金庫",
@@ -402,7 +402,7 @@
     {
       "id": "donation-cdb738ba61c534",
       "sourceIds": [
-        2041
+        2039
       ],
       "bank": "北陸労働金庫",
       "type": "労働金庫",
@@ -457,7 +457,7 @@
     {
       "id": "donation-f941e3bf6e792f",
       "sourceIds": [
-        3628
+        3627
       ],
       "bank": "JAみどり",
       "type": "JA等",
@@ -483,7 +483,7 @@
     {
       "id": "donation-6bb2785cc7bb64",
       "sourceIds": [
-        1995
+        1993
       ],
       "bank": "JAみなみ魚沼",
       "type": "JA等",
@@ -509,7 +509,7 @@
     {
       "id": "donation-b230bc2b6e918b",
       "sourceIds": [
-        4232
+        4231
       ],
       "bank": "JA新潟かがやき",
       "type": "JA等",
@@ -541,7 +541,7 @@
     {
       "id": "donation-90a30d8b5fbf4a",
       "sourceIds": [
-        4537
+        4536
       ],
       "bank": "JA新潟市",
       "type": "JA等",
@@ -569,7 +569,7 @@
     {
       "id": "donation-b025fdac9d2b26",
       "sourceIds": [
-        3536
+        3535
       ],
       "bank": "しまなみ信用金庫",
       "type": "信用金庫",
@@ -623,7 +623,7 @@
     {
       "id": "donation-6dbcb12227d8d0",
       "sourceIds": [
-        4631
+        4630
       ],
       "bank": "巣鴨信用金庫",
       "type": "信用金庫",
@@ -650,7 +650,7 @@
     {
       "id": "donation-d8c41bb5f12245",
       "sourceIds": [
-        3552
+        3551
       ],
       "bank": "広島信用金庫",
       "type": "信用金庫",
@@ -676,7 +676,7 @@
     {
       "id": "donation-c77c4871af39a5",
       "sourceIds": [
-        3613
+        3612
       ],
       "bank": "旭川信用金庫",
       "type": "信用金庫",
@@ -704,7 +704,7 @@
     {
       "id": "donation-2200dd98d4a6ff",
       "sourceIds": [
-        4860
+        4859
       ],
       "bank": "東日本銀行",
       "type": "地方銀行",
@@ -730,7 +730,7 @@
     {
       "id": "donation-36ebf669cc63c5",
       "sourceIds": [
-        4857
+        4856
       ],
       "bank": "東日本銀行",
       "type": "地方銀行",
@@ -756,7 +756,7 @@
     {
       "id": "donation-7df1aa112ec112",
       "sourceIds": [
-        3556
+        3555
       ],
       "bank": "東海労働金庫",
       "type": "労働金庫",
@@ -780,7 +780,7 @@
     {
       "id": "donation-7dae0bb2c70b32",
       "sourceIds": [
-        3327
+        3325
       ],
       "bank": "横浜幸銀信用組合",
       "type": "信用組合",
@@ -807,7 +807,7 @@
     {
       "id": "donation-ef76665434fa70",
       "sourceIds": [
-        4815
+        4814
       ],
       "bank": "秋田銀行",
       "type": "地方銀行",
@@ -833,7 +833,7 @@
     {
       "id": "donation-757238d0ea7bb6",
       "sourceIds": [
-        3564
+        3563
       ],
       "bank": "米沢信用金庫",
       "type": "信用金庫",
@@ -857,7 +857,7 @@
     {
       "id": "donation-5df77410c8b6f2",
       "sourceIds": [
-        512
+        513
       ],
       "bank": "米沢信用金庫",
       "type": "信用金庫",
@@ -883,7 +883,7 @@
     {
       "id": "donation-3f0d29a30b6314",
       "sourceIds": [
-        673
+        674
       ],
       "bank": "高知銀行",
       "type": "地方銀行",
@@ -911,7 +911,7 @@
     {
       "id": "donation-d2b69b5fd238c1",
       "sourceIds": [
-        1587
+        1585
       ],
       "bank": "百五銀行",
       "type": "地方銀行",
@@ -937,7 +937,7 @@
     {
       "id": "donation-572c801cdf840f",
       "sourceIds": [
-        3839
+        3838
       ],
       "bank": "京都中央信用金庫",
       "type": "信用金庫",
@@ -964,7 +964,7 @@
     {
       "id": "donation-ba8f27e2919a0b",
       "sourceIds": [
-        4192
+        4191
       ],
       "bank": "JA東びわこ",
       "type": "JA等",
@@ -990,7 +990,7 @@
     {
       "id": "donation-e7855c2e8ebb49",
       "sourceIds": [
-        4228
+        4227
       ],
       "bank": "JA東びわこ",
       "type": "JA等",
@@ -1018,7 +1018,7 @@
     {
       "id": "donation-8e6932b3a8afe5",
       "sourceIds": [
-        2670
+        2668
       ],
       "bank": "たちばな信用金庫",
       "type": "信用金庫",
@@ -1044,7 +1044,7 @@
     {
       "id": "donation-f5ff14ddabc534",
       "sourceIds": [
-        4944
+        4943
       ],
       "bank": "山陰合同銀行",
       "type": "地方銀行",
@@ -1070,7 +1070,7 @@
     {
       "id": "donation-1e7ee3d5922ade",
       "sourceIds": [
-        2489
+        2487
       ],
       "bank": "湘南農業協同組合（JA湘南）",
       "type": "JA等",
@@ -1097,7 +1097,7 @@
     {
       "id": "donation-a906947a8f71b2",
       "sourceIds": [
-        635
+        636
       ],
       "bank": "観音寺信用金庫",
       "type": "信用金庫",
@@ -1124,8 +1124,8 @@
     {
       "id": "donation-5ef81886ad946a",
       "sourceIds": [
-        4052,
-        4099
+        4051,
+        4098
       ],
       "bank": "きらやか銀行",
       "type": "地方銀行",
@@ -1150,7 +1150,7 @@
     {
       "id": "donation-4f561dd299250f",
       "sourceIds": [
-        4542
+        4541
       ],
       "bank": "JA東京スマイル",
       "type": "JA等",
@@ -1236,7 +1236,7 @@
     {
       "id": "donation-ab39847c746f16",
       "sourceIds": [
-        4899
+        4898
       ],
       "bank": "足立成和信用金庫",
       "type": "信用金庫",
@@ -1262,7 +1262,7 @@
     {
       "id": "donation-4eba1602f3ba03",
       "sourceIds": [
-        4073
+        4072
       ],
       "bank": "上越信用金庫",
       "type": "信用金庫",
@@ -1286,7 +1286,7 @@
     {
       "id": "donation-9f53a41d1f03ab",
       "sourceIds": [
-        3166
+        3164
       ],
       "bank": "小浜信用金庫",
       "type": "信用金庫",
@@ -1312,8 +1312,8 @@
     {
       "id": "donation-334b062f172ca0",
       "sourceIds": [
-        2051,
-        2052
+        2049,
+        2050
       ],
       "bank": "小浜信用金庫",
       "type": "信用金庫",
@@ -1340,9 +1340,9 @@
     {
       "id": "donation-f9d657ee36421c",
       "sourceIds": [
-        4654,
-        4657,
-        4664
+        4653,
+        4656,
+        4663
       ],
       "bank": "広島県信用組合",
       "type": "信用組合",
@@ -1381,7 +1381,7 @@
     {
       "id": "donation-ae940f5b9fa51f",
       "sourceIds": [
-        3682
+        3681
       ],
       "bank": "高知銀行",
       "type": "地方銀行",
@@ -1405,7 +1405,7 @@
     {
       "id": "donation-3976ea3f100624",
       "sourceIds": [
-        3542
+        3541
       ],
       "bank": "信用組合広島商銀",
       "type": "信用組合",
@@ -1431,7 +1431,7 @@
     {
       "id": "donation-df1c16102127b3",
       "sourceIds": [
-        3676
+        3675
       ],
       "bank": "JAほこた",
       "type": "JA等",
@@ -1457,7 +1457,7 @@
     {
       "id": "donation-8e5d481d5f15fb",
       "sourceIds": [
-        3594
+        3593
       ],
       "bank": "JA岩井",
       "type": "JA等",
@@ -1483,7 +1483,7 @@
     {
       "id": "donation-27ac073ea6549c",
       "sourceIds": [
-        2534
+        2532
       ],
       "bank": "JA常総ひかり",
       "type": "JA等",
@@ -1509,7 +1509,7 @@
     {
       "id": "donation-5efe2a3097c767",
       "sourceIds": [
-        3398
+        3396
       ],
       "bank": "JA新ひたち野",
       "type": "JA等",
@@ -1535,7 +1535,7 @@
     {
       "id": "donation-c6a06929a83436",
       "sourceIds": [
-        3595
+        3594
       ],
       "bank": "JA日立市多賀",
       "type": "JA等",
@@ -1561,7 +1561,7 @@
     {
       "id": "donation-c0bd74f444ff77",
       "sourceIds": [
-        2601
+        2599
       ],
       "bank": "JA東びわこ",
       "type": "JA等",
@@ -1587,7 +1587,7 @@
     {
       "id": "donation-6e609631b544dd",
       "sourceIds": [
-        3603
+        3602
       ],
       "bank": "JA茨城むつみ",
       "type": "JA等",
@@ -1614,7 +1614,7 @@
     {
       "id": "donation-708dbe1cdf99b9",
       "sourceIds": [
-        4659
+        4658
       ],
       "bank": "広島県信用組合",
       "type": "信用組合",
@@ -1669,7 +1669,7 @@
     {
       "id": "donation-044f29e2613621",
       "sourceIds": [
-        4635
+        4634
       ],
       "bank": "山陰合同銀行",
       "type": "地方銀行",
@@ -1725,7 +1725,7 @@
     {
       "id": "donation-0647b6e65b4c9f",
       "sourceIds": [
-        3389
+        3387
       ],
       "bank": "玉島信用金庫",
       "type": "信用金庫",
@@ -1751,7 +1751,7 @@
     {
       "id": "donation-ad5ff42f98fec6",
       "sourceIds": [
-        3302
+        3300
       ],
       "bank": "JAあかし",
       "type": "JA等",
@@ -1777,7 +1777,7 @@
     {
       "id": "donation-5481e41ffadf84",
       "sourceIds": [
-        4759
+        4758
       ],
       "bank": "いちい信用金庫",
       "type": "信用金庫",
@@ -1803,8 +1803,8 @@
     {
       "id": "donation-eeda944797b95b",
       "sourceIds": [
-        4040,
-        4065
+        4039,
+        4064
       ],
       "bank": "上越信用金庫",
       "type": "信用金庫",
@@ -1831,7 +1831,7 @@
     {
       "id": "donation-b74e8e1252986f",
       "sourceIds": [
-        2040
+        2038
       ],
       "bank": "北陸労働金庫",
       "type": "労働金庫",
@@ -1863,7 +1863,7 @@
     {
       "id": "donation-f535b477954054",
       "sourceIds": [
-        4410
+        4409
       ],
       "bank": "埼玉りそな銀行",
       "type": "都市銀行",
@@ -1889,7 +1889,7 @@
     {
       "id": "donation-bce1e652afae4f",
       "sourceIds": [
-        3477
+        3476
       ],
       "bank": "大阪厚生信用金庫",
       "type": "信用金庫",
@@ -1915,7 +1915,7 @@
     {
       "id": "donation-d08db12aa2272c",
       "sourceIds": [
-        4428
+        4427
       ],
       "bank": "天草信用金庫",
       "type": "信用金庫",
@@ -1942,7 +1942,7 @@
     {
       "id": "donation-87c3f2d7b68cc3",
       "sourceIds": [
-        4329
+        4328
       ],
       "bank": "愛媛信用金庫",
       "type": "信用金庫",
@@ -1968,7 +1968,7 @@
     {
       "id": "donation-c9f765c23abf55",
       "sourceIds": [
-        4388
+        4387
       ],
       "bank": "新潟信用金庫",
       "type": "信用金庫",
@@ -1994,7 +1994,7 @@
     {
       "id": "donation-73dc017b4e8df4",
       "sourceIds": [
-        4074
+        4073
       ],
       "bank": "新発田信用金庫",
       "type": "信用金庫",
@@ -2018,7 +2018,7 @@
     {
       "id": "donation-220d535e8dd395",
       "sourceIds": [
-        3814
+        3813
       ],
       "bank": "旭川信用金庫",
       "type": "信用金庫",
@@ -2046,7 +2046,7 @@
     {
       "id": "donation-ff31a31912eaf1",
       "sourceIds": [
-        4049
+        4048
       ],
       "bank": "村上信用金庫",
       "type": "信用金庫",
@@ -2072,7 +2072,7 @@
     {
       "id": "donation-87d9429c4fa529",
       "sourceIds": [
-        4379
+        4378
       ],
       "bank": "津山信用金庫",
       "type": "信用金庫",
@@ -2098,7 +2098,7 @@
     {
       "id": "donation-3b219a5b3c0ea8",
       "sourceIds": [
-        4610
+        4609
       ],
       "bank": "浜松いわた信用金庫",
       "type": "信用金庫",
@@ -2124,7 +2124,7 @@
     {
       "id": "donation-38ea44d613f8fd",
       "sourceIds": [
-        3757
+        3756
       ],
       "bank": "浜松いわた信用金庫",
       "type": "信用金庫",
@@ -2150,7 +2150,7 @@
     {
       "id": "donation-4fb3e473938593",
       "sourceIds": [
-        3005
+        3003
       ],
       "bank": "石巻商工信用組合",
       "type": "信用組合",
@@ -2178,7 +2178,7 @@
     {
       "id": "donation-b804d5fd381c2c",
       "sourceIds": [
-        511
+        512
       ],
       "bank": "米沢信用金庫",
       "type": "信用金庫",
@@ -2205,7 +2205,7 @@
     {
       "id": "donation-71fddd50f10dc2",
       "sourceIds": [
-        4319
+        4318
       ],
       "bank": "紀北信用金庫",
       "type": "信用金庫",
@@ -2231,7 +2231,7 @@
     {
       "id": "donation-5d33a902fe2bb6",
       "sourceIds": [
-        2703
+        2701
       ],
       "bank": "西武信用金庫",
       "type": "信用金庫",
@@ -2258,7 +2258,7 @@
     {
       "id": "donation-9960ac5922b22c",
       "sourceIds": [
-        4051
+        4050
       ],
       "bank": "足利銀行",
       "type": "地方銀行",
@@ -2285,8 +2285,8 @@
     {
       "id": "donation-b653187d317523",
       "sourceIds": [
-        3505,
-        3506
+        3504,
+        3505
       ],
       "bank": "阿波銀行",
       "type": "地方銀行",
@@ -2314,7 +2314,7 @@
     {
       "id": "donation-b8e97ee26be0a1",
       "sourceIds": [
-        3457
+        3455
       ],
       "bank": "高知銀行",
       "type": "地方銀行",
@@ -2340,8 +2340,8 @@
     {
       "id": "donation-7ccfe8790d4fd1",
       "sourceIds": [
-        3948,
-        4013
+        3947,
+        4012
       ],
       "bank": "日本海信用金庫",
       "type": "信用金庫",
@@ -2369,7 +2369,7 @@
     {
       "id": "donation-7deee4f1d636ee",
       "sourceIds": [
-        4890
+        4889
       ],
       "bank": "しずおか焼津信用金庫",
       "type": "信用金庫",
@@ -2395,7 +2395,7 @@
     {
       "id": "donation-5c17b489d1b56c",
       "sourceIds": [
-        3774
+        3773
       ],
       "bank": "川之江信用金庫",
       "type": "信用金庫",
@@ -2421,7 +2421,7 @@
     {
       "id": "donation-816990ddf44f3a",
       "sourceIds": [
-        3834
+        3833
       ],
       "bank": "高岡信用金庫",
       "type": "信用金庫",
@@ -2447,7 +2447,7 @@
     {
       "id": "donation-dac4dcc7b1b5df",
       "sourceIds": [
-        4614
+        4613
       ],
       "bank": "二本松信用金庫",
       "type": "信用金庫",
@@ -2473,7 +2473,7 @@
     {
       "id": "donation-333e1f44438e7b",
       "sourceIds": [
-        4625
+        4624
       ],
       "bank": "二本松信用金庫",
       "type": "信用金庫",
@@ -2501,7 +2501,7 @@
       "id": "donation-e6bc9b0259cde1",
       "sourceIds": [
         379,
-        3433
+        3431
       ],
       "bank": "鹿児島信用金庫",
       "type": "信用金庫",
@@ -2531,7 +2531,7 @@
     {
       "id": "donation-368d8cca786895",
       "sourceIds": [
-        2949
+        2947
       ],
       "bank": "鹿児島信用金庫",
       "type": "信用金庫",
@@ -2557,9 +2557,9 @@
     {
       "id": "donation-88bbced5c3c3ba",
       "sourceIds": [
-        4059,
-        4082,
-        4120
+        4058,
+        4081,
+        4119
       ],
       "bank": "三島信用金庫",
       "type": "信用金庫",
@@ -2588,8 +2588,8 @@
     {
       "id": "donation-7761ebacf99c00",
       "sourceIds": [
-        4067,
-        4081
+        4066,
+        4080
       ],
       "bank": "京都信用金庫",
       "type": "信用金庫",
@@ -2617,7 +2617,7 @@
     {
       "id": "donation-8f4a4336052a9b",
       "sourceIds": [
-        3215
+        3213
       ],
       "bank": "半田信用金庫",
       "type": "信用金庫",
@@ -2644,8 +2644,8 @@
     {
       "id": "donation-1a38a56e8fd5ff",
       "sourceIds": [
-        4047,
-        4093
+        4046,
+        4092
       ],
       "bank": "沼津信用金庫",
       "type": "信用金庫",
@@ -2672,7 +2672,7 @@
     {
       "id": "donation-6ecf751fde1c94",
       "sourceIds": [
-        4464
+        4463
       ],
       "bank": "JAさいたま",
       "type": "JA等",
@@ -2700,7 +2700,7 @@
     {
       "id": "donation-5ae10be4a374c1",
       "sourceIds": [
-        4644
+        4643
       ],
       "bank": "JAふくおか八女",
       "type": "JA等",
@@ -2727,7 +2727,7 @@
     {
       "id": "donation-4149ea3c2d6b93",
       "sourceIds": [
-        3493
+        3492
       ],
       "bank": "JAみやぎ仙南",
       "type": "JA等",
@@ -2753,7 +2753,7 @@
     {
       "id": "donation-1ca858083fa7a4",
       "sourceIds": [
-        3495
+        3494
       ],
       "bank": "JA加美よつば",
       "type": "JA等",
@@ -2779,7 +2779,7 @@
     {
       "id": "donation-14e74ec39184e0",
       "sourceIds": [
-        3315
+        3313
       ],
       "bank": "JA南彩",
       "type": "JA等",
@@ -2806,7 +2806,7 @@
     {
       "id": "donation-a7bed32f60b1dd",
       "sourceIds": [
-        2777
+        2775
       ],
       "bank": "JA古川",
       "type": "JA等",
@@ -2832,7 +2832,7 @@
     {
       "id": "donation-b499cc392c13a6",
       "sourceIds": [
-        2702
+        2700
       ],
       "bank": "のと共栄信用金庫",
       "type": "信用金庫",
@@ -2858,7 +2858,7 @@
     {
       "id": "donation-cb5ddc5432ad0d",
       "sourceIds": [
-        4092
+        4091
       ],
       "bank": "北日本銀行",
       "type": "地方銀行",
@@ -2886,7 +2886,7 @@
     {
       "id": "donation-f39a0afe9fbece",
       "sourceIds": [
-        3488
+        3487
       ],
       "bank": "大分銀行",
       "type": "地方銀行",
@@ -2912,7 +2912,7 @@
     {
       "id": "donation-033acc7d29cc11",
       "sourceIds": [
-        4584
+        4583
       ],
       "bank": "宇和島信用金庫",
       "type": "信用金庫",
@@ -2938,7 +2938,7 @@
     {
       "id": "donation-f3e31f53cdaa0d",
       "sourceIds": [
-        4389
+        4388
       ],
       "bank": "徳島信用金庫",
       "type": "信用金庫",
@@ -2964,7 +2964,7 @@
     {
       "id": "donation-57b2121c0cf2d4",
       "sourceIds": [
-        4238
+        4237
       ],
       "bank": "昭和信用金庫",
       "type": "信用金庫",
@@ -2990,7 +2990,7 @@
     {
       "id": "donation-a3a273692dc52c",
       "sourceIds": [
-        4385
+        4384
       ],
       "bank": "氷見伏木信用金庫",
       "type": "信用金庫",
@@ -3016,7 +3016,7 @@
     {
       "id": "donation-430fd1ef43c3e6",
       "sourceIds": [
-        4798
+        4797
       ],
       "bank": "淡路信用金庫",
       "type": "信用金庫",
@@ -3042,7 +3042,7 @@
     {
       "id": "donation-c852aa945d5000",
       "sourceIds": [
-        4387
+        4386
       ],
       "bank": "熊本信用金庫",
       "type": "信用金庫",
@@ -3068,7 +3068,7 @@
     {
       "id": "donation-8682b7a53ff78e",
       "sourceIds": [
-        3916
+        3915
       ],
       "bank": "碧海信用金庫",
       "type": "信用金庫",
@@ -3094,7 +3094,7 @@
     {
       "id": "donation-67d720e06fa6bb",
       "sourceIds": [
-        2943
+        2941
       ],
       "bank": "福岡ひびき信用金庫",
       "type": "信用金庫",
@@ -3120,7 +3120,7 @@
     {
       "id": "donation-854f4b6274830b",
       "sourceIds": [
-        4887
+        4886
       ],
       "bank": "米沢信用金庫",
       "type": "信用金庫",
@@ -3146,7 +3146,7 @@
     {
       "id": "donation-f1e74ed9400619",
       "sourceIds": [
-        3318
+        3316
       ],
       "bank": "紀陽銀行",
       "type": "地方銀行",
@@ -3174,7 +3174,7 @@
     {
       "id": "donation-b110547437438e",
       "sourceIds": [
-        4382
+        4381
       ],
       "bank": "結城信用金庫",
       "type": "信用金庫",
@@ -3200,7 +3200,7 @@
     {
       "id": "donation-edd484aeed4c01",
       "sourceIds": [
-        2850
+        2848
       ],
       "bank": "遠賀信用金庫",
       "type": "信用金庫",
@@ -3226,7 +3226,7 @@
     {
       "id": "donation-6b16592afce07a",
       "sourceIds": [
-        3868
+        3867
       ],
       "bank": "JAひろしま",
       "type": "JA等",
@@ -3252,7 +3252,7 @@
     {
       "id": "donation-4d4b8f542ea8fc",
       "sourceIds": [
-        4721
+        4720
       ],
       "bank": "倉吉信用金庫",
       "type": "信用金庫",
@@ -3279,7 +3279,7 @@
     {
       "id": "donation-246ba45586125e",
       "sourceIds": [
-        2752
+        2750
       ],
       "bank": "七十七銀行",
       "type": "地方銀行",
@@ -3305,7 +3305,7 @@
     {
       "id": "donation-9685b655b05fa8",
       "sourceIds": [
-        3867
+        3866
       ],
       "bank": "米子信用金庫",
       "type": "信用金庫",
@@ -3331,7 +3331,7 @@
     {
       "id": "donation-59470c2df4ec71",
       "sourceIds": [
-        4397
+        4396
       ],
       "bank": "東京信用金庫",
       "type": "信用金庫",
@@ -3357,7 +3357,7 @@
     {
       "id": "donation-28323a40011e0e",
       "sourceIds": [
-        2980
+        2978
       ],
       "bank": "飯能信用金庫",
       "type": "信用金庫",
@@ -3383,7 +3383,7 @@
     {
       "id": "donation-7525414018ed0d",
       "sourceIds": [
-        2889
+        2887
       ],
       "bank": "中栄信用金庫",
       "type": "信用金庫",
@@ -3410,7 +3410,7 @@
     {
       "id": "donation-7340dcb7524689",
       "sourceIds": [
-        3907
+        3906
       ],
       "bank": "島田掛川信用金庫",
       "type": "信用金庫",
@@ -3436,8 +3436,8 @@
     {
       "id": "donation-afb578d5b8eea9",
       "sourceIds": [
-        4035,
-        4068
+        4034,
+        4067
       ],
       "bank": "東濃信用金庫",
       "type": "信用金庫",
@@ -3464,8 +3464,8 @@
     {
       "id": "donation-47d3408cd2d310",
       "sourceIds": [
-        4057,
-        4133
+        4056,
+        4132
       ],
       "bank": "気仙沼信用金庫",
       "type": "信用金庫",
@@ -3492,7 +3492,7 @@
     {
       "id": "donation-ca49795529111c",
       "sourceIds": [
-        4816
+        4815
       ],
       "bank": "秋田銀行",
       "type": "地方銀行",
@@ -3518,7 +3518,7 @@
     {
       "id": "donation-484bbb194fd64b",
       "sourceIds": [
-        4896
+        4895
       ],
       "bank": "長野県信用組合",
       "type": "信用組合",
@@ -3544,9 +3544,9 @@
     {
       "id": "donation-ab677e90d2a4ee",
       "sourceIds": [
-        4080,
-        4105,
-        4113
+        4079,
+        4104,
+        4112
       ],
       "bank": "京都銀行",
       "type": "地方銀行",
@@ -3572,7 +3572,7 @@
     {
       "id": "donation-a25af831ad75b9",
       "sourceIds": [
-        2969
+        2967
       ],
       "bank": "川口信用金庫",
       "type": "信用金庫",
@@ -3598,7 +3598,7 @@
     {
       "id": "donation-e360f6c7ba302b",
       "sourceIds": [
-        2807
+        2805
       ],
       "bank": "南日本銀行",
       "type": "地方銀行",
@@ -3625,7 +3625,7 @@
     {
       "id": "donation-42081dd4eba498",
       "sourceIds": [
-        2858
+        2856
       ],
       "bank": "のぞみ信用組合",
       "type": "信用組合",
@@ -3656,7 +3656,7 @@
     {
       "id": "donation-88b30a1953271d",
       "sourceIds": [
-        3887
+        3886
       ],
       "bank": "京都中央信用金庫",
       "type": "信用金庫",
@@ -3682,7 +3682,7 @@
     {
       "id": "donation-3254e9dee1fe4b",
       "sourceIds": [
-        3857
+        3856
       ],
       "bank": "大分みらい信用金庫",
       "type": "信用金庫",
@@ -3708,8 +3708,8 @@
     {
       "id": "donation-05e849dbb1649c",
       "sourceIds": [
-        4066,
-        4111
+        4065,
+        4110
       ],
       "bank": "山形信用金庫",
       "type": "信用金庫",
@@ -3736,8 +3736,8 @@
     {
       "id": "donation-89f29fc3497d6f",
       "sourceIds": [
-        4010,
-        4026
+        4009,
+        4025
       ],
       "bank": "島根中央信用金庫",
       "type": "信用金庫",
@@ -3769,7 +3769,7 @@
     {
       "id": "donation-3c0dd4413fc2af",
       "sourceIds": [
-        4372
+        4371
       ],
       "bank": "伊予銀行",
       "type": "地方銀行",
@@ -3796,7 +3796,7 @@
     {
       "id": "donation-f7d8af8a88f438",
       "sourceIds": [
-        3338
+        3336
       ],
       "bank": "伊予銀行",
       "type": "地方銀行",
@@ -3826,7 +3826,7 @@
     {
       "id": "donation-9bbfac9f034924",
       "sourceIds": [
-        3028
+        3026
       ],
       "bank": "熊本県信用組合",
       "type": "信用組合",
@@ -3852,7 +3852,7 @@
     {
       "id": "donation-558753e6cd66b0",
       "sourceIds": [
-        3291
+        3289
       ],
       "bank": "JA稲敷",
       "type": "JA等",
@@ -3878,7 +3878,7 @@
     {
       "id": "donation-2e87560e655ef9",
       "sourceIds": [
-        4811
+        4810
       ],
       "bank": "さがみ信用金庫",
       "type": "信用金庫",
@@ -3904,7 +3904,7 @@
     {
       "id": "donation-89b5b9d1099b55",
       "sourceIds": [
-        3077
+        3075
       ],
       "bank": "埼玉りそな銀行",
       "type": "都市銀行",
@@ -3931,7 +3931,7 @@
     {
       "id": "donation-537e1aa107720a",
       "sourceIds": [
-        3136
+        3134
       ],
       "bank": "奈良信用金庫",
       "type": "信用金庫",
@@ -3959,7 +3959,7 @@
     {
       "id": "donation-63203e10e34c49",
       "sourceIds": [
-        3164
+        3162
       ],
       "bank": "小浜信用金庫",
       "type": "信用金庫",
@@ -3985,8 +3985,8 @@
     {
       "id": "donation-88ae1ae5531a5b",
       "sourceIds": [
-        4036,
-        4071
+        4035,
+        4070
       ],
       "bank": "巣鴨信用金庫",
       "type": "信用金庫",
@@ -4014,7 +4014,7 @@
     {
       "id": "donation-adc5c761ee95af",
       "sourceIds": [
-        4757
+        4756
       ],
       "bank": "空知信用金庫",
       "type": "信用金庫",
@@ -4040,7 +4040,7 @@
     {
       "id": "donation-724b2487b63e81",
       "sourceIds": [
-        3076
+        3074
       ],
       "bank": "紀陽銀行",
       "type": "地方銀行",
@@ -4067,7 +4067,7 @@
     {
       "id": "donation-ecd18181f24d19",
       "sourceIds": [
-        4431
+        4430
       ],
       "bank": "興能信用金庫",
       "type": "信用金庫",
@@ -4093,7 +4093,7 @@
     {
       "id": "donation-88a394ef621ccf",
       "sourceIds": [
-        4673
+        4672
       ],
       "bank": "豊川信用金庫",
       "type": "信用金庫",
@@ -4119,7 +4119,7 @@
     {
       "id": "donation-178eb2cc35f2ff",
       "sourceIds": [
-        3124
+        3122
       ],
       "bank": "高知銀行",
       "type": "地方銀行",
@@ -4147,7 +4147,7 @@
     {
       "id": "donation-51422898d542cf",
       "sourceIds": [
-        3096
+        3094
       ],
       "bank": "鹿児島興業信用組合",
       "type": "信用組合",
@@ -4172,11 +4172,38 @@
       ]
     },
     {
+      "id": "donation-aec561db5916a5",
+      "sourceIds": [
+        5008
+      ],
+      "bank": "長野信用金庫",
+      "type": "信用金庫",
+      "region": "甲信越・北陸",
+      "name": "ためぞう みらい応援定期2026冬",
+      "aliases": [
+        "ためぞう みらい応援定期2026冬"
+      ],
+      "start": "2026-12-02",
+      "end": "2027-02-26",
+      "theme": "子ども・子育て",
+      "funding": "金融機関等が負担",
+      "conditional": false,
+      "product": "定期預金・貯金",
+      "evidence": "銀行が子育て支援へ預入総額0.002％相当を寄付（上限500万円）、顧客負担なし。銀行が子育て支援へ預入総額0.002％相当を寄付（上限500万円）、顧客負担なし。",
+      "urls": [
+        "https://www.nagano-shinkin.jp/files/info/cp_visioningtogether_winter2026.pdf"
+      ],
+      "rates": [
+        "年1.300％",
+        "年1.500％"
+      ]
+    },
+    {
       "id": "donation-c3f8258247d918",
       "sourceIds": [
-        3952,
-        4007,
-        4025
+        3951,
+        4006,
+        4024
       ],
       "bank": "島根銀行",
       "type": "地方銀行",
@@ -4209,7 +4236,7 @@
     {
       "id": "donation-72a5de87177fea",
       "sourceIds": [
-        4172
+        4171
       ],
       "bank": "豊田信用金庫",
       "type": "信用金庫",
@@ -4235,7 +4262,7 @@
     {
       "id": "donation-8ba8860506f966",
       "sourceIds": [
-        4320
+        4319
       ],
       "bank": "豊田信用金庫",
       "type": "信用金庫",
@@ -4256,6 +4283,33 @@
       ],
       "rates": [
         "年1.3％"
+      ]
+    },
+    {
+      "id": "donation-c37833dea1c539",
+      "sourceIds": [
+        4993
+      ],
+      "bank": "伊予銀行",
+      "type": "地方銀行",
+      "region": "四国",
+      "name": "いよの子ども応援定期",
+      "aliases": [
+        "いよの子ども応援定期"
+      ],
+      "start": "2026-12-28",
+      "end": "2027-06-30",
+      "theme": "子ども・子育て",
+      "funding": "金融機関等が負担",
+      "conditional": false,
+      "product": "定期預金・貯金",
+      "evidence": "預入額の0.14％相当額を銀行が子どもの愛顔応援ファンドへ寄付。預金者の寄付負担なし。預入額の0.14％相当額を銀行が子どもの愛顔応援ファンドへ寄付。預金者の寄付負担なし。預入額の0.14％相当額を銀行が子どもの愛顔応援ファンドへ寄付。預金者の寄付負担なし。",
+      "urls": [
+        "https://www.iyobank.co.jp/press-release/2026/__icsFiles/afieldfile/2026/12/25/26-197_1.pdf"
+      ],
+      "rates": [
+        "店頭表示金利＋年0.03％",
+        "店頭表示金利＋年0.10％"
       ]
     }
   ],
@@ -5471,6 +5525,116 @@
       "plannedDays": 88,
       "daysEarly": 70,
       "reasonClass": "募集額到達"
+    },
+    {
+      "id": "closure-3aff6b38fb5ba6",
+      "banks": [
+        "帯広信用金庫"
+      ],
+      "type": "信用金庫",
+      "region": "北海道・東北",
+      "name": "創業110 周年記念定期預金 （愛称）「とかちプレミアム110」",
+      "start": "2026-09-14",
+      "plannedEnd": "2026-12-30",
+      "actualEnd": "2026-12-25",
+      "announced": null,
+      "reason": "TARGET_AMOUNT_REACHED",
+      "target": null,
+      "targetNote": "募集枠は販売実績と区別。自動で金額を推定しない。",
+      "rates": "1年 年1％",
+      "sourceStart": "https://www.shinkin.co.jp/obishin/pdf/news/2026.09.14-tokachipremium110-2026.12.30.pdf",
+      "sourceEnd": "https://www.shinkin.co.jp/obishin/pdf/news/2026.12.25-tokachipremium110_end-2027.1.29.pdf",
+      "note": "保存済み公式資料の終了情報を集約。募集額到達時に終了するという予定条項だけでは採用しない。",
+      "offerKeys": [
+        "帯広信用金庫\u001f創業110 周年記念定期預金 （愛称）「とかちプレミアム110」\u001f2026-09-14\u001f2026-12-25"
+      ],
+      "actualDays": 103,
+      "plannedDays": 108,
+      "daysEarly": 5,
+      "reasonClass": "その他・理由の詳細は原文参照"
+    },
+    {
+      "id": "closure-e1f45f598a4352",
+      "banks": [
+        "JA新潟市"
+      ],
+      "type": "JA等",
+      "region": "甲信越・北陸",
+      "name": "合併10周年ありがとう定期貯金",
+      "start": "2026-10-01",
+      "plannedEnd": "2026-12-30",
+      "actualEnd": "2026-12-24",
+      "announced": null,
+      "reason": "TARGET_AMOUNT_REACHED",
+      "target": null,
+      "targetNote": "募集枠は販売実績と区別。自動で金額を推定しない。",
+      "rates": "1年 1.0%",
+      "sourceStart": "https://www2.ja-niigatashi.or.jp/wp-content/uploads/thankyou-10years-since_20261001.jpg",
+      "sourceEnd": "https://www2.ja-niigatashi.or.jp/information/topics/topic20261223/",
+      "note": "保存済み公式資料の終了情報を集約。募集額到達時に終了するという予定条項だけでは採用しない。",
+      "offerKeys": [
+        "JA新潟市\u001f合併10周年ありがとう定期貯金\u001f2026-10-01\u001f2026-12-24"
+      ],
+      "actualDays": 85,
+      "plannedDays": 91,
+      "daysEarly": 6,
+      "reasonClass": "その他・理由の詳細は原文参照"
+    },
+    {
+      "id": "closure-2553006dbad279",
+      "banks": [
+        "山陰合同銀行"
+      ],
+      "type": "地方銀行",
+      "region": "中国",
+      "name": "ごうぎん冬の特別金利定期預金キャンペーン（ごうぎんメインで特別金利コース）",
+      "start": "2026-12-07",
+      "plannedEnd": "2027-03-31",
+      "actualEnd": "2026-12-25",
+      "announced": null,
+      "reason": "TARGET_AMOUNT_REACHED",
+      "target": null,
+      "targetNote": "募集枠は販売実績と区別。自動で金額を推定しない。",
+      "rates": "1年 年1.6％／3年 年2.1％",
+      "sourceStart": "https://www.gogin.co.jp/campaign/teiki-fuyu-202612.html",
+      "sourceEnd": "https://www.gogin.co.jp/campaign/teiki-fuyu-202612.html",
+      "note": "保存済み公式資料の終了情報を集約。募集額到達時に終了するという予定条項だけでは採用しない。",
+      "offerKeys": [
+        "山陰合同銀行\u001fごうぎん冬の特別金利定期預金キャンペーン（ごうぎんメインで特別金利コース）\u001f2026-12-07\u001f2026-12-25",
+        "山陰合同銀行\u001fごうぎん冬の特別金利定期預金キャンペーン（ごうぎんメインで特別金利コース）\u001f2026-12-07\u001f2026-12-25"
+      ],
+      "actualDays": 19,
+      "plannedDays": 115,
+      "daysEarly": 96,
+      "reasonClass": "その他・理由の詳細は原文参照"
+    },
+    {
+      "id": "closure-52b6bdacd2a6f8",
+      "banks": [
+        "JA東京中央"
+      ],
+      "type": "JA等",
+      "region": "東京",
+      "name": "特別金利定期 新規資金限定",
+      "start": "2026-12-01",
+      "plannedEnd": "2027-03-31",
+      "actualEnd": "2026-12-22",
+      "announced": null,
+      "reason": "OFFICIAL_SUBSCRIPTION_ENDED",
+      "target": null,
+      "targetNote": "募集枠は販売実績と区別。自動で金額を推定しない。",
+      "rates": "1年 年1.8％／3年 年2％",
+      "sourceStart": "https://www.ja-tokyochuo.or.jp/wp/wp-content/uploads/2026/11/6619a0d2e7c1670c08c33956c031bad4-pdf.jpg",
+      "sourceEnd": "https://www.ja-tokyochuo.or.jp/wp/wp-content/uploads/2026/12/4f5c02addf4149e11c199a312a15f6db.pdf",
+      "note": "保存済み公式資料の終了情報を集約。募集額到達時に終了するという予定条項だけでは採用しない。",
+      "offerKeys": [
+        "JA東京中央\u001f特別金利定期 新規資金限定\u001f2026-12-01\u001f2026-12-22",
+        "JA東京中央\u001f特別金利定期 新規資金限定\u001f2026-12-01\u001f2026-12-22"
+      ],
+      "actualDays": 22,
+      "plannedDays": 121,
+      "daysEarly": 99,
+      "reasonClass": "その他・理由の詳細は原文参照"
     }
   ],
   "onga": {
@@ -8688,7 +8852,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "帯広信用金庫\u001f創業110 周年記念定期預金 （愛称）「とかちプレミアム110」\u001f2026-09-14\u001f2026-12-30": {
+    "帯広信用金庫\u001f創業110 周年記念定期預金 （愛称）「とかちプレミアム110」\u001f2026-09-14\u001f2026-12-25": {
       "types": [
         "定期預金"
       ],
@@ -8696,6 +8860,13 @@
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
     "帯広信用金庫\u001f創業110周年記念定期積金「とかちスマイル110」\u001f2026-07-06\u001f2027-03-31": {
+      "types": [
+        "定期積金"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "帯広信用金庫\u001f創業110周年記念定期積金「とかちスマイル110」\u001f2026-07-06\u001f2026-12-27": {
       "types": [
         "定期積金"
       ],
@@ -14533,13 +14704,6 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "ソニー銀行\u001fソニー銀行 ウェルカム定期\u001f2026-07-01\u001f": {
-      "types": [
-        "定期預金"
-      ],
-      "termDeposit": true,
-      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
-    },
     "ソニー銀行\u001fソニー銀行 円定期キャンペーン金利\u001f2023-09-04\u001f2023-11-30": {
       "types": [
         "定期預金"
@@ -14751,13 +14915,6 @@
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
     "ソニー銀行\u001fソニー銀行 夏の特別金利CP 6ヵ月1年!\u001f2026-06-22\u001f2026-08-31": {
-      "types": [
-        "定期預金"
-      ],
-      "termDeposit": true,
-      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
-    },
-    "ソニー銀行\u001fソニー銀行 新規口座限定ウェルカム定期\u001f2026-07-01\u001f": {
       "types": [
         "定期預金"
       ],
@@ -16031,13 +16188,6 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "東京スター銀行\u001f東京スター銀行 相続資金専用 スターワン円定期預金\u001f2026-05-01\u001f": {
-      "types": [
-        "定期預金"
-      ],
-      "termDeposit": true,
-      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
-    },
     "東京スター銀行\u001f東京スター銀行 退職金運用プラン 退職金専用 スターワン円定期預金\u001f2025-04-01\u001f2026-03-31": {
       "types": [
         "定期預金"
@@ -16409,14 +16559,14 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "足立成和信用金庫\u001f創立100周年記念 定期積金「コツコツ」\u001f2026-09-01\u001f2026-12-30": {
+    "足立成和信用金庫\u001f創立100周年記念 定期積金「コツコツ」\u001f2026-09-01\u001f2026-12-22": {
       "types": [
         "定期積金"
       ],
       "termDeposit": false,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "足立成和信用金庫\u001f創立100周年記念 定期預金「フクフク」\u001f2026-09-01\u001f2027-01-29": {
+    "足立成和信用金庫\u001f創立100周年記念 定期預金「フクフク」\u001f2026-09-01\u001f2026-12-22": {
       "types": [
         "定期預金"
       ],
@@ -18839,7 +18989,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "静岡中央銀行\u001f「しずちゅうプレ100周年記念定期預金」の販売開始について\u001f2025-11-20\u001f2026-01-30": {
+    "静岡中央銀行\u001f「しずちゅうプレ100周年記念定期預金」の販売開始について\u001f2025-11-20\u001f2026-01-15": {
       "types": [
         "定期預金"
       ],
@@ -19483,7 +19633,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "JA新潟市\u001f合併10周年ありがとう定期貯金\u001f2026-10-01\u001f2026-12-30": {
+    "JA新潟市\u001f合併10周年ありがとう定期貯金\u001f2026-10-01\u001f2026-12-24": {
       "types": [
         "定期貯金"
       ],
@@ -24231,7 +24381,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "長野県労働金庫\u001f特別金利定期預金プレミアムキャンペーン\u001f2026-10-19\u001f2027-03-31": {
+    "長野県労働金庫\u001f特別金利定期預金プレミアムキャンペーン\u001f2026-10-19\u001f2026-12-30": {
       "types": [
         "定期預金"
       ],
@@ -26331,7 +26481,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "JA東京中央\u001f特別金利定期 新規資金限定\u001f2026-12-01\u001f2027-03-31": {
+    "JA東京中央\u001f特別金利定期 新規資金限定\u001f2026-12-01\u001f2026-12-22": {
       "types": [
         "定期貯金"
       ],
@@ -26345,7 +26495,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "湘南信用金庫\u001fウインター湘南2026 定期預金\u001f2026-11-24\u001f2027-03-31": {
+    "湘南信用金庫\u001fウインター湘南2026 定期預金\u001f2026-11-24\u001f2026-12-30": {
       "types": [
         "定期預金"
       ],
@@ -26387,7 +26537,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "長野県労働金庫\u001f特別金利定期預金 プレミアムキャンペーン2026\u001f2026-10-19\u001f2027-03-31": {
+    "長野県労働金庫\u001f特別金利定期預金 プレミアムキャンペーン2026\u001f2026-10-19\u001f2026-12-30": {
       "types": [
         "定期預金"
       ],
@@ -29705,6 +29855,13 @@
       "termDeposit": false,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
+    "帯広信用金庫\u001f創業110周年記念定期積金とかちスマイル110\u001f2026-07-06\u001f2026-12-27": {
+      "types": [
+        "定期積金"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
     "真岡信用組合\u001f定期預金アップ08冬\u001f2026-11-16\u001f2027-02-26": {
       "types": [
         "定期預金"
@@ -30468,14 +30625,14 @@
       "termDeposit": false,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "足立成和信用金庫\u001f個人向け定期積金 コツコツ\u001f2026-09-01\u001f2026-12-30": {
+    "足立成和信用金庫\u001f個人向け定期積金 コツコツ\u001f2026-09-01\u001f2026-12-22": {
       "types": [
         "定期積金"
       ],
       "termDeposit": false,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "足立成和信用金庫\u001f個人向け定期預金 フクフク\u001f2026-09-01\u001f2026-12-30": {
+    "足立成和信用金庫\u001f個人向け定期預金 フクフク\u001f2026-09-01\u001f2026-12-22": {
       "types": [
         "定期預金"
       ],
@@ -33338,7 +33495,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "三井住友銀行\u001f冬のボーナス定期預金キャンペーン\u001f2026-12-01\u001f2027-01-31": {
+    "三井住友銀行\u001f冬のボーナス定期預金キャンペーン\u001f2026-12-01\u001f2026-12-28": {
       "types": [
         "定期預金"
       ],
@@ -33380,7 +33537,7 @@
       "termDeposit": true,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     },
-    "山陰合同銀行\u001fごうぎん冬の特別金利定期預金キャンペーン（ごうぎんメインで特別金利コース）\u001f2026-12-07\u001f2027-03-31": {
+    "山陰合同銀行\u001fごうぎん冬の特別金利定期預金キャンペーン（ごうぎんメインで特別金利コース）\u001f2026-12-07\u001f2026-12-25": {
       "types": [
         "定期預金"
       ],
@@ -40441,6 +40598,244 @@
         "定期預金"
       ],
       "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "北洋銀行\u001fほくよう資産運用応援定期預金\u001f2026-12-17\u001f2027-08-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "伊予銀行\u001fいよの子ども応援定期\u001f2026-12-28\u001f2027-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "佐賀信用金庫\u001fゴールドライフ定期 退職金定期預金（通常金利）\u001f2027-01-04\u001f2027-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "佐賀信用金庫\u001fゴールドライフ定期 退職金定期預金（特別金利）\u001f2027-01-04\u001f2027-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "福井銀行\u001fこども定期預金\u001f2026-12-25\u001f2027-01-29": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "愛媛銀行\u001f四国八十八カ所支店 新規口座開設限定定期預金キャンペーン\u001f2026-12-24\u001f": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "しまね信用金庫\u001fしましん特別金利定期預金 ウインターチャンス「極撰」\u001f2026-12-22\u001f2027-01-29": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA柳川\u001f退職金・相続金専用定期貯金「あゆみ定期」\u001f2027-01-04\u001f2028-03-31": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "北陸銀行\u001fほくぎんスポーツ応援定期預金 アランマーレ富山\u001f2027-01-04\u001f2027-03-12": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "北陸銀行\u001fほくぎんスポーツ応援定期預金 カターレ富山\u001f2027-01-04\u001f2027-03-12": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "北陸銀行\u001fほくぎんスポーツ応援定期預金 KUROBEアクアフェアリーズ富山\u001f2027-01-04\u001f2027-03-12": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "北陸銀行\u001fほくぎんスポーツ応援定期預金 富山グラウジーズ\u001f2027-01-04\u001f2027-03-12": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "山口県信用組合\u001f創立75周年記念 定期預金プラス（一般）\u001f2026-12-24\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "山口県信用組合\u001f創立75周年記念 定期預金プラス（地域篤志会員）\u001f2026-12-24\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "大垣西濃信用金庫\u001f退職金専用定期預金「悠・悠」\u001f2026-12-25\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JAのと\u001fJAのと 門前支店 冬の感謝祭2026\u001f2026-12-07\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "長野信用金庫\u001fためぞう みらい応援定期2026冬\u001f2026-12-02\u001f2027-02-26": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "警視庁職員信用組合\u001fけいしん75周年記念定期預金\u001f2027-01-12\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "東北労働金庫\u001f福祉目的定期預金\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "東北労働金庫\u001f退職金専用特別金利定期預金 ファーストキープ2026\u001f2026-03-02\u001f2027-02-26": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "東北労働金庫\u001f相続定期預金（単利）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "東北労働金庫\u001f相続定期預金（半年複利）\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "東北労働金庫\u001f相続預金継続専用定期預金 楓\u001f2026-04-01\u001f2027-03-31": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "ソニー銀行\u001f冬の円定期特別金利2026（円定期）\u001f2026-12-01\u001f2027-02-28": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "ソニー銀行\u001f冬の円定期特別金利2026（積み立て定期）\u001f2026-12-01\u001f2027-02-28": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA秋田なまはげ\u001fみのりプラス\u001f2026-12-15\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA秋田なまはげ\u001fみらいプラス\u001f2026-12-15\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA秋田なまはげ\u001fつながりプラス\u001f2026-12-15\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA能美\u001f冬の感謝祭2026 定期貯金（普通貯金振替）\u001f2026-12-01\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA能美\u001f冬の感謝祭2026 新規資金限定定期\u001f2026-12-01\u001f2027-01-29": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "JA東京むさし\u001fいちご摘み取り利用券付定期貯金2027\u001f2027-01-15\u001f2027-03-15": {
+      "types": [
+        "定期貯金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "京都銀行\u001f京銀資産運用 みらいセレクトパック\u001f2027-01-04\u001f2027-06-30": {
+      "types": [
+        "定期預金"
+      ],
+      "termDeposit": true,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fプレミアム金利円定期預金 募集26007\u001f2026-12-23\u001f2026-12-29": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
+      "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
+    },
+    "auじぶん銀行\u001fプレミアム金利円定期預金 募集26048\u001f2026-12-23\u001f2026-12-29": {
+      "types": [
+        "その他"
+      ],
+      "termDeposit": false,
       "classificationBasis": "収録商品の商品区分・払込方式（積金・積立を分離）"
     }
   }
