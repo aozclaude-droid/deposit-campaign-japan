@@ -4,8 +4,8 @@
     "series": "JBA Japanese Yen TIBOR daily observations",
     "unit": "percent_per_annum",
     "period_start": "2015-01-05",
-    "period_end": "2026-12-21",
-    "record_count": 2923,
+    "period_end": "2026-12-28",
+    "record_count": 2928,
     "created_at": "2026-11-14T16:51:29+09:00",
     "source_page": "https://www.jbatibor.or.jp/rate/log.html",
     "current_month_page": "https://www.jbatibor.or.jp/rate/",
@@ -122,15 +122,6 @@
         "last_date": "2026-12-11"
       },
       {
-        "source_type": "annual_history",
-        "year": 2026,
-        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
-        "source_sha256": "37a4b2d072741c35570da03460d09189e6606359547a05a88344b5b9ddfff882",
-        "daily_rows_used": 220,
-        "first_date": "2026-01-05",
-        "last_date": "2026-11-30"
-      },
-      {
         "source_type": "current_month",
         "year": 2026,
         "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261216.pdf",
@@ -147,12 +138,30 @@
         "daily_rows_used": 15,
         "first_date": "2026-12-01",
         "last_date": "2026-12-21"
+      },
+      {
+        "source_type": "annual_history",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYEN2026.pdf",
+        "source_sha256": "37a4b2d072741c35570da03460d09189e6606359547a05a88344b5b9ddfff882",
+        "daily_rows_used": 220,
+        "first_date": "2026-01-05",
+        "last_date": "2026-11-30"
+      },
+      {
+        "source_type": "current_month",
+        "year": 2026,
+        "url": "https://www.jbatibor.or.jp/rate/pdf/JAPANESEYENTIBOR261228.pdf",
+        "source_sha256": "67407bbcdda33b37b2d1fee8357a7d5c6608930fa0798a354e1cbf83300a62d6",
+        "daily_rows_used": 20,
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-28"
       }
     ],
-    "updated_at": "2026-12-21T20:58:35+09:00",
-    "latest_official_publication_date": "2026-12-21",
-    "latest_fetch_manifest": "TIBOR_LATEST_20261215",
-    "publication_version": "20261221-1"
+    "updated_at": "2026-12-28T23:05:36.949990+09:00",
+    "latest_official_publication_date": "2026-12-28",
+    "latest_fetch_manifest": "TIBOR_20261228_SOURCE_MANIFEST",
+    "publication_version": "20261228-3"
   },
   "records": [
     {
@@ -20614,6 +20623,41 @@
       "one_month": 1.66464,
       "three_month": 1.96573,
       "six_month": 2.04391,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-22",
+      "one_month": 1.68382,
+      "three_month": 1.99191,
+      "six_month": 2.09391,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-23",
+      "one_month": 1.68382,
+      "three_month": 1.99191,
+      "six_month": 2.09391,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-24",
+      "one_month": 1.68382,
+      "three_month": 1.99191,
+      "six_month": 2.11891,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-25",
+      "one_month": 1.68382,
+      "three_month": 1.99191,
+      "six_month": 2.11891,
+      "twelve_month": 1.78391
+    },
+    {
+      "date": "2026-12-28",
+      "one_month": 1.68382,
+      "three_month": 1.99191,
+      "six_month": 2.11891,
       "twelve_month": 1.78391
     }
   ]

@@ -1,6 +1,6 @@
 {
   "status": "R1_RELEASE_CURRENT",
-  "release_version": "20261228-2",
+  "release_version": "20261228-3",
   "r1_collection_complete": true,
   "resolved_campaign_count": 468,
   "unresolved_campaign_count": 1316,
@@ -147,7 +147,7 @@
     "campaign_added": 3,
     "installment_formula_added": 1
   },
-  "tibor_updated_at": "2026-12-17",
+  "tibor_updated_at": "2026-12-28T23:05:36.991451+09:00",
   "tibor_daily_period_end": "2026-12-16",
   "tibor_daily_record_count": 2920,
   "tibor_monthly_period_end": "2026-12",
@@ -769,5 +769,8 @@
   "analysis_updated_at": "2026-12-28T22:13:54.694359+09:00",
   "analysis_data_as_of": "2026-12-28",
   "analysis_financial_data_unchanged": true,
-  "analysis_update_note": "12月速報を年度冒頭の比較へ反映。福井銀行こども定期と受取利息例を追加。"
+  "analysis_update_note": "12月速報を年度冒頭の比較へ反映。福井銀行こども定期と受取利息例を追加。",
+  "tibor_latest_official_publication_date": "2026-12-28",
+  "tibor_added_business_days": 5,
+  "analysis_benchmark_updated_at": "2026-12-28T23:05:36.991451+09:00"
 }
