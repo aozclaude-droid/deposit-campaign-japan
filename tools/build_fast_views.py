@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,re,subprocess,os
 
-SOURCE_FILES=['campaign_all.json','r1_data/ordinary_campaign_events.json',
+SOURCE_FILES=['analysis_rate_gap.js','analysis_rate_gap.css','campaign_all.json','r1_data/ordinary_campaign_events.json',
  'r1_data/base_rate_history.json','r1_data/current_default_ranking.json',
  'r1_data/deposit_analysis.json','r1_data/release_status.json',
  'app.js','base_rate_comparison.js','official_rate_authorization.js',
