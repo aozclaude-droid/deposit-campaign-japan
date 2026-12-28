@@ -5,8 +5,8 @@
     "fiscalTo": "2027-03-31",
     "dataAsOf": "2026-12-28",
     "verifiedOn": "2026-12-13",
-    "releaseVersion": "20261228-1",
-    "scope": "子ども本人の口座・こどもNISAを起点とする定期特典の収録紹介例。商品名だけでなく年齢・名義・普通預金口座の必要条件も照合。保護者名義の一般子育て支援は別掲。市場の網羅統計ではない。",
+    "releaseVersion": "20261228-2",
+    "scope": "子ども本人向けと保護者・親族向けを分離した収録紹介例。福井銀行の少額6か月特典を追加し、年率・上限・満期までの概算利息を併記。市場の網羅統計ではない。",
     "taxSource": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2230.htm",
     "dayAssumptions": {
       "1": 30,
@@ -21,9 +21,10 @@
       "親子・クーポン別の上限は別明細にする。",
       "開始予定は年度開始済み件数・利息ランキングへ加えない。"
     ],
-    "selectionRevision": "20261213-10",
+    "selectionRevision": "20261228-2-analysis",
     "sourceDataRefreshedOn": "2026-12-28",
-    "sourceRelease": "20261228-1"
+    "sourceRelease": "20261228-2",
+    "latestExampleReviewedOn": "2026-12-27"
   },
   "records": [
     {
@@ -47,7 +48,7 @@
       "rateKind": "addition",
       "rateLabel": "通常金利＋21.3％",
       "rateAsOf": "2026-08-24",
-      "condition": "SBIハイパー預金保有後の初回1か月。パワーフレックスは1,000円以上、パワーダイレクトは30万円以上。",
+      "condition": "SBIハイパー預金保有後の初回1か月。パワーフレックスは1,000円以上、パワーダイレクトは30万円以上。 オンライン・アプリの口座開設は停止中。店舗・電話での申込方法を公式案内で確認。キャンペーン金利又は既存参加者への適用の終了を意味しない。",
       "amountLabel": "1,000円以上（パワーフレックス）または30万円以上（パワーダイレクト）、上乗せ対象60万円まで",
       "calculationNote": "上乗せ分のみ。通常金利の利息・口座開設の現金特典は含めない。上乗せ分は一律30日計算、満期利息と別時期に入金。",
       "sourceUrl": "https://www.sbishinseibank.co.jp/campaign/junior_nisa_2608/",
@@ -61,7 +62,8 @@
         "nationalTax": 1608,
         "localTax": 525,
         "net": 8371
-      }
+      },
+      "serviceNoticeAsOf": "2026-12-27"
     },
     {
       "key": "ama_child",
@@ -764,6 +766,46 @@
         "net": 1965
       },
       "verifiedSourceUrl": "https://jahiroshima.or.jp/22792/"
+    },
+    {
+      "key": "fukui_child_20261225",
+      "programKey": "fukui_child_2026",
+      "offerId": 4996,
+      "variantIndex": 0,
+      "bank": "福井銀行",
+      "type": "地方銀行",
+      "region": "甲信越・北陸",
+      "name": "こども定期預金",
+      "start": "2026-12-25",
+      "end": "2027-01-29",
+      "holder": "子ども",
+      "category": "child",
+      "capYen": 50000,
+      "minYen": 10000,
+      "termMonths": 6,
+      "days": 180,
+      "annualRate": 10,
+      "rateKind": "applied",
+      "rateLabel": "年10％（税引前）",
+      "rateAsOf": "2026-12-27",
+      "rateDateBasis": "SOURCE_OBSERVATION",
+      "condition": "当行に普通預金口座を持つ15歳以下の子ども本人。預入当日の口座開設可。預入前2か月から当日までの新規入金資金。全店窓口（コンサルティングプラザ・ふくぎんプラザ除く）。",
+      "amountLabel": "1万円以上5万円以内",
+      "calculationNote": "6か月を180日と仮定した単利概算。実際の預入日・満期日、付利単位、税額端数処理により異なる。年率10％を6か月の受取利回りとみなさない。",
+      "sourceUrl": "https://www.fukuibank.co.jp/campaign/kodomoteiki/",
+      "sourceRate": "年10％",
+      "sourceEligibility": "当行に普通預金口座を持つ15歳以下の子ども本人。預入当日の口座開設可。預入前2か月から当日までの新規入金資金。全店窓口（コンサルティングプラザ・ふくぎんプラザ除く）。",
+      "sourceSha256": "2d55cc7713eda140d9c5dab4752035e2bc99490d5d46974a6995338d686ca2d1",
+      "verifiedOn": "2026-12-27",
+      "capEstimate": {
+        "principal": 50000,
+        "days": 180,
+        "annualRate": 10,
+        "gross": 2465,
+        "nationalTax": 377,
+        "localTax": 123,
+        "net": 1965
+      }
     }
   ]
 }

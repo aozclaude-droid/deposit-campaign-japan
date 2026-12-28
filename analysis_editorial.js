@@ -140,7 +140,7 @@ function evidence(){
 }
 function render(){
  opts=options();c=I.compare(data,opts);current=c.now.summary;page=0;$('#filterDigest').textContent=`${longMonth(opts.month)} / ${term(opts.term)} / ${opts.type||'全業態'} / ${opts.region||'全地域'}`;
- $('#periodNote').textContent=`集計：${current.bounds.from}〜${current.bounds.to}${current.bounds.partial?' / 月途中の速報':current.bounds.future?' / 募集予定':' / 月全体'}。データ基準日 ${data.metadata.asOf}。`;
+ $('#periodNote').textContent=`集計：${current.bounds.from}〜${current.bounds.to}${current.bounds.partial?' / 月途中の速報':current.bounds.future?' / 募集予定':' / 月全体'}。データ基準日 ${data.metadata.asOf}。${tiborMonthly?.metadata?.latest_official_publication_date?" 3M TIBORは公表済み"+tiborMonthly.metadata.latest_official_publication_date+"まで。":""}`;
  const latest=data.metadata.asOf.slice(0,7),latestBounds=M.monthBounds(latest,data.metadata.asOf),isLatest=opts.month===latest,isPrevious=opts.month===defaultMonth;
  const latestLabel=`${month(latest)}${latestBounds.partial?'速報':'の月次分析'}`;
  $('#editionNavigationTitle').textContent=`${longMonth(latest)}${latestBounds.partial?'速報':'の月次分析'}${isLatest?'を表示中':''}`;
