@@ -29,7 +29,7 @@ function dots(id,rows,{unit='％',minZero=false,maxValue=null,precision=3}={}){
 }
 function leading(){
  const n=c.now.metrics,p=c[comparison].metrics,old=c[comparison],delta=n.median!=null&&p.median!=null?n.median-p.median:null,available=old.available;
- $('#editionLabel').textContent=`${longMonth(opts.month)} / ${opts.type||'全業態'} / ${opts.region||'全地域'}`;
+ $('#editionLabel').textContent=`${longMonth(opts.month)}${current.bounds.partial?' 速報':current.bounds.future?' 募集予定':' 確定版'} / ${opts.type||'全業態'} / ${opts.region||'全地域'}`;
  const medianClaim=n.rateCount&&p.rateCount&&available;
  let claim,deck;
  if(medianClaim){claim=`${term(opts.term)}物の中央値は${rate(n.median)}${Math.abs(delta)<1e-9?'、同水準。':`へ${delta>0?'上昇':'低下'}。`}`;deck=`${old.label}の${rate(p.median)}に対して${pt(delta)}。平均は${rate(p.average)}から${rate(n.average)}へ。${(n.average-p.average)*delta< -1e-9?'平均と中央値は逆方向に動いています。':'同じ年限でも、商品・対象先の構成によって水準は異なります。'}`;}
@@ -54,13 +54,13 @@ function timeline(){
   rect+=`<rect x="${xx-bw*.30}" y="${y(s.count)}" width="${bw*.60}" height="${ph*s.count/max}" fill="${s.future?'white':BLUE}"${s.future?` stroke="${BLUE}"`:''}/><rect x="${xx-step/2+1}" y="${top}" width="${step-2}" height="${ph+20}" fill="transparent"/>`;b+=hit(tip,rect,`role="button" data-month="${s.month}" aria-label="${esc(tip)}"`);
   if(w>440||(i%2===0&&i!==10)||i===11)b+=txt(xx,h-bottom+22,month(s.month)+(s.partial?'*':s.future?'予':''),{size:12,color:i===11?BLUE:MUTED,anchor:'middle',bold:i===11});
  });
- const last=series.at(-1),lastX=left+step*11.5,selectedBounds=last.c.now.summary.bounds,periodLabel=selectedBounds.partial?`1〜${Number(selectedBounds.to.slice(8))}日・速報`:selectedBounds.future?'募集予定':'月全体';b+=txt(w-right,16,`${longMonth(last.month)} ${fmt(last.count)}商品`,{size:13,color:BLUE,anchor:'end',bold:true});b+=txt(w-right,34,`前年同月 ${last.before==null?'比較不可':fmt(last.before)+'商品'}`,{size:12,color:MUTED,anchor:'end'});
+ const last=series.at(-1),lastX=left+step*11.5,selectedBounds=last.c.now.summary.bounds,periodLabel=selectedBounds.partial?`1〜${Number(selectedBounds.to.slice(8))}日・速報`:selectedBounds.future?'募集予定':'確定版・月全体';b+=txt(w-right,16,`${longMonth(last.month)} ${fmt(last.count)}商品`,{size:13,color:BLUE,anchor:'end',bold:true});b+=txt(w-right,34,`前年同月 ${last.before==null?'比較不可':fmt(last.before)+'商品'}`,{size:12,color:MUTED,anchor:'end'});
  b+=txt(w-right,53,`${periodLabel}${selectedBounds.partial?'／前年も同期間':''}`,{size:12,color:MUTED,anchor:'end'});
  $('#timeSeriesCount').innerHTML=svg(w,h,b,'募集開始商品の月別推移。青が各月、灰色が前年同月。棒は0起点。');
- $('#countClaim').textContent=`${month(opts.month)}${selectedBounds.partial?'速報：募集開始は':'の募集開始は'}${fmt(current.launchProducts)}商品。`;
+ $('#countClaim').textContent=`${month(opts.month)}${selectedBounds.partial?'速報：募集開始は':'確定：募集開始は'}${fmt(current.launchProducts)}商品。`;
  $('#countScope').textContent=`${selectedBounds.from}〜${selectedBounds.to}の募集開始商品数／灰色は前年同月${selectedBounds.partial?'の同期間':''}`;
  const latestCount=data.metadata.asOf.slice(0,7);
- $('#latestCountMonth').textContent=`${month(latestCount)}${M.monthBounds(latestCount,data.metadata.asOf).partial?'速報':'月次'}${opts.month===latestCount?'を表示中':'をグラフで見る →'}`;
+ $('#latestCountMonth').textContent=`${month(latestCount)}${M.monthBounds(latestCount,data.metadata.asOf).partial?'速報':'確定版'}${opts.month===latestCount?'を表示中':'をグラフで見る →'}`;
  $('#latestCountMonth').setAttribute('aria-pressed',String(opts.month===latestCount));
  $('#previousCountMonth').textContent=`${month(defaultMonth)}月次${opts.month===defaultMonth?'を表示中':'を見る'}`;
  $('#previousCountMonth').setAttribute('aria-pressed',String(opts.month===defaultMonth));
@@ -140,14 +140,14 @@ function evidence(){
 }
 function render(){
  opts=options();c=I.compare(data,opts);current=c.now.summary;page=0;$('#filterDigest').textContent=`${longMonth(opts.month)} / ${term(opts.term)} / ${opts.type||'全業態'} / ${opts.region||'全地域'}`;
- $('#periodNote').textContent=`集計：${current.bounds.from}〜${current.bounds.to}${current.bounds.partial?' / 月途中の速報':current.bounds.future?' / 募集予定':' / 月全体'}。データ基準日 ${data.metadata.asOf}。${tiborMonthly?.metadata?.latest_official_publication_date?" 3M TIBORは公表済み"+tiborMonthly.metadata.latest_official_publication_date+"まで。":""}`;
+ $('#periodNote').textContent=`集計：${current.bounds.from}〜${current.bounds.to}${current.bounds.partial?' / 月途中の速報':current.bounds.future?' / 募集予定':' / 確定版・月全体'}。データ基準日 ${data.metadata.asOf}。${tiborMonthly?.metadata?.latest_official_publication_date?" 3M TIBORは公表済み"+tiborMonthly.metadata.latest_official_publication_date+"まで。":""}`;
  const latest=data.metadata.asOf.slice(0,7),latestBounds=M.monthBounds(latest,data.metadata.asOf),isLatest=opts.month===latest,isPrevious=opts.month===defaultMonth;
- const latestLabel=`${month(latest)}${latestBounds.partial?'速報':'の月次分析'}`;
- $('#editionNavigationTitle').textContent=`${longMonth(latest)}${latestBounds.partial?'速報':'の月次分析'}${isLatest?'を表示中':''}`;
- $('#editionNavigationDescription').textContent=`${longMonth(latest)}1日〜${Number(data.metadata.asOf.slice(8))}日までの金利・募集動向。${latestBounds.partial?'速報は月途中の集計です。':''}${month(defaultMonth)}の月次分析と切り替えて確認できます。`;
+ const latestLabel=`${month(latest)}${latestBounds.partial?'速報':'確定版'}`;
+ $('#editionNavigationTitle').textContent=`${longMonth(latest)}${latestBounds.partial?'速報':'確定版'}${isLatest?'を表示中':''}`;
+ $('#editionNavigationDescription').textContent=`${longMonth(latest)}1日〜${Number(data.metadata.asOf.slice(8))}日までの金利・募集動向。${latestBounds.partial?'速報は月途中の集計です。':''}${month(defaultMonth)}の月次分析と切り替えて確認できます。${latestBounds.partial?'':'月末までの収録データによる確定集計です。'}`;
  $('#latestMonth').textContent=latestLabel+(isLatest?'を表示中':'を見る →');
  $('#latestMonth').setAttribute('aria-pressed',String(isLatest));
- $('#latestMonth').setAttribute('aria-label',`${longMonth(latest)}${latestBounds.partial?'速報':'の月次分析'}${isLatest?'を表示中':'を見る'}`);
+ $('#latestMonth').setAttribute('aria-label',`${longMonth(latest)}${latestBounds.partial?'速報':'確定版'}${isLatest?'を表示中':'を見る'}`);
  $('#previousMonth').textContent=`${month(defaultMonth)}の月次分析${isPrevious?'を表示中':'を見る'}`;
  $('#previousMonth').setAttribute('aria-pressed',String(isPrevious));
  leading();timeline();conditions();groups();spotlights();normals();evidence();
@@ -160,8 +160,8 @@ async function json(url){if(/^r1_data\/deposit_analysis\.json(?:[?#]|$)/.test(ur
 async function start(){try{if(!await window.DepositResearch.loaded)throw Error("商品区分の照合資料を読み込めません");
  const [compiled,release,tibor,tiborDays]=await Promise.all([json('r1_data/deposit_analysis.json?v=20261204-6'),json('r1_data/release_status.json?analysis='+Date.now()),json('tibor_monthly.json?v=20261228-3').catch(()=>null),json('tibor_daily.json?v=20261228-3').catch(()=>null)]);data=compiled;tiborMonthly=tibor;tiborDaily=tiborDays;
  if(compiled.metadata.schemaVersion!==3||release.release_version!==compiled.metadata.releaseVersion||release.campaign_record_count!==compiled.metadata.campaignRawCount||release.base_rate_history_record_count!==compiled.metadata.normalRawCount){$('#dataStatus').textContent='最新の収録データから再集計しています…';const [campaign,history]=await Promise.all([json('campaign_all.json?analysis='+release.release_version),json('r1_data/base_rate_history.json?analysis='+release.release_version)]);data=M.buildData(campaign,history,release,new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date()));}
- defaultMonth=I.monthShift(data.metadata.asOf.slice(0,7),-1);const q=new URLSearchParams(location.search);baseData=data;$('#productScope').value=q.get('product')==='all'?'all':'term';data=$('#productScope').value==='all'?baseData:window.DepositResearch.termData(baseData);
- $('#yearSelect').innerHTML=Array.from({length:data.metadata.maxYear-data.metadata.minYear+1},(_,i)=>`<option value="${data.metadata.minYear+i}">${data.metadata.minYear+i}年</option>`).join('');$('#monthSelect').innerHTML=Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">${i+1}月</option>`).join('');$('#typeSelect').insertAdjacentHTML('beforeend',data.types.map(t=>`<option>${esc(t)}</option>`).join(''));$('#regionSelect').insertAdjacentHTML('beforeend',data.regions.map(t=>`<option>${esc(t)}</option>`).join(''));
+ defaultMonth=I.monthShift(data.metadata.asOf.slice(0,7),-1);const q=new URLSearchParams(location.search);const requestedMonth=(q.get('year')||data.metadata.asOf.slice(0,4))+'-'+(q.get('month')||data.metadata.asOf.slice(5,7));if(requestedMonth>data.metadata.asOf.slice(0,7)){q.set('year',data.metadata.asOf.slice(0,4));q.set('month',data.metadata.asOf.slice(5,7));}baseData=data;$('#productScope').value=q.get('product')==='all'?'all':'term';data=$('#productScope').value==='all'?baseData:window.DepositResearch.termData(baseData);
+ $('#yearSelect').innerHTML=Array.from({length:Math.min(data.metadata.maxYear,Number(data.metadata.asOf.slice(0,4)))-data.metadata.minYear+1},(_,i)=>`<option value="${data.metadata.minYear+i}">${data.metadata.minYear+i}年</option>`).join('');$('#monthSelect').innerHTML=Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">${i+1}月</option>`).join('');$('#typeSelect').insertAdjacentHTML('beforeend',data.types.map(t=>`<option>${esc(t)}</option>`).join(''));$('#regionSelect').insertAdjacentHTML('beforeend',data.regions.map(t=>`<option>${esc(t)}</option>`).join(''));
  const set=(id,v,fallback)=>{$(id).value=v;if(!$(id).value)$(id).value=fallback;};set('#yearSelect',q.get('year')||baseData.metadata.asOf.slice(0,4),defaultMonth.slice(0,4));set('#monthSelect',q.get('month')||baseData.metadata.asOf.slice(5,7),defaultMonth.slice(5));set('#termSelect',q.get('term')||12,12);set('#basisSelect',q.get('basis')||'standard','standard');set('#typeSelect',q.get('type')||'','');set('#regionSelect',q.get('region')||'','');comparison=q.get('compare')==='year'?'year':'previous';
  document.querySelectorAll('[data-comparison]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.comparison===comparison)));
  $('#dataStatus').textContent=`データ基準日 ${data.metadata.asOf} / 公式資料の収録ベース`;

@@ -4,12 +4,12 @@
     "edition": "2026年後半",
     "dataAsOf": "2026-12-31",
     "verifiedOn": "2026-12-04",
-    "sourceRelease": "20261231-2",
+    "sourceRelease": "20270102-1",
     "scope": "公式資料を個別照合した紹介7商品。市場全体の件数・販売実績・増加率を表す統計ではない。",
     "selection": "こども本人向けの初回特典3例、金融機関負担の寄付3例、地域スポーツ応援1例。年限と金額上限を分け、名称だけで寄付型としない。",
     "filters": "独立した編集特集。上部の月・年限・地域・業態フィルターとは連動しない。",
     "sourceDataRefreshedOn": "2026-12-31",
-    "releaseVersion": "20261231-2",
+    "releaseVersion": "20270102-1",
     "latestExampleReviewedOn": "2026-12-27"
   },
   "records": [

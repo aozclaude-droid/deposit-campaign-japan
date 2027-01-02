@@ -5,7 +5,7 @@
     "fiscalTo": "2027-03-31",
     "dataAsOf": "2026-12-31",
     "verifiedOn": "2026-12-13",
-    "releaseVersion": "20261231-2",
+    "releaseVersion": "20270102-1",
     "scope": "子ども本人向けと保護者・親族向けを分離した収録紹介例。福井銀行の少額6か月特典を追加し、年率・上限・満期までの概算利息を併記。市場の網羅統計ではない。",
     "taxSource": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2230.htm",
     "dayAssumptions": {
@@ -23,7 +23,7 @@
     ],
     "selectionRevision": "20261228-2-analysis",
     "sourceDataRefreshedOn": "2026-12-31",
-    "sourceRelease": "20261231-2",
+    "sourceRelease": "20270102-1",
     "latestExampleReviewedOn": "2026-12-27"
   },
   "records": [

@@ -3,7 +3,7 @@
     "version": 1,
     "createdAt": "2026-12-31",
     "asOf": "2026-12-31",
-    "sourceRelease": "20261231-2",
+    "sourceRelease": "20270102-1",
     "donationScope": "収録済みの2023年以降の募集開始商品。終了済みも含む。当該商品の寄付の具体的記載と公式URLがあるもの。共通広告・募集期間の条件違いは統合。市場の全商品を網羅する統計ではない。",
     "closureScope": "公式の実終了日と当初予定日を収録した49企画。募集額到達の予定条項だけでは採用しない。",
     "daysMethod": "受付日数は開始日と終了日の両日を含む暦日。営業時間・休業日・チャネル差は調整しない。30日以内は本レポート上の区分。",
@@ -164,7 +164,7 @@
       }
     ],
     "termScope": "期間構成・金利差と上位10位は定期預金・定期貯金を対象。積金・定期積金・積立定期は給付補てん率や積立期間を一括預入の金利・満期と混同するため対象外。",
-    "productClassificationSourceRelease": "20261231-2",
+    "productClassificationSourceRelease": "20270102-1",
     "campaignClosureIntegratedOn": "2026-12-31",
     "closureDatePrecisionNote": "早期終了事例は実終了日と当初予定日を確認できたもの。終了確認日のみ判明した商品と区別し、募集額到達・早期終了予定の条項だけでは事例へ追加しない。",
     "productClassificationCount": 5066
